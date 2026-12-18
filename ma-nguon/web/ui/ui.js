@@ -1,14 +1,16 @@
-import {figures} from '/library.js'
+import {figures} from '/library.js?fig=05a2'
 const by=id=>document.getElementById(id)
 const icon=k=>`<svg class="ico" aria-hidden="true"><use href="/icons.svg#${k}"/></svg>`
+const figureRef=f=>(f[0].startsWith('F.')?'Mục ':'Hình ')+f[0]
+const figureSrc=k=>'/'+k+'.webp?v='+figures[k][7]
 function picture(key){
  const f=figures[key]
- return `<button type="button" class="picture" data-zoom="${key}" aria-label="Phóng to ${f[1]}"><img src="/${key}.webp" alt="${f[1]}" loading="lazy"><span>${icon('expand')}</span></button>`
+ return `<button type="button" class="picture" data-zoom="${key}" aria-label="Phóng to ${f[1]}"><img src="${figureSrc(key)}" alt="${f[1]}" loading="lazy"><span>${icon('expand')}</span></button>`
 }
 function thumbs(keys){
  return keys.map(k=>{
   const f=figures[k]
-  return `<button type="button" class="thumb" data-zoom="${k}"><span class="thumb-img"><img loading="lazy" src="/${k}.webp" alt="">${icon('expand')}</span><span class="source">Hình ${f[0]} · ${f[2]}</span><strong>${f[1]}</strong></button>`
+  return `<button type="button" class="thumb" data-zoom="${k}"><span class="thumb-img"><img loading="lazy" src="${figureSrc(k)}" alt="">${icon('expand')}</span><span class="source">${figureRef(f)} · tr. ${f[5]||f[3].split('tr. ')[1]}</span><strong>${f[1]}</strong></button>`
  }).join('')
 }
 function label(m,i){
@@ -27,4 +29,4 @@ function download(data,name){
  link.href=url;link.download=name;link.click()
  setTimeout(()=>URL.revokeObjectURL(url),1500)
 }
-export {by,icon,picture,thumbs,label,cell,time,download}
+export {figureRef,figureSrc,by,icon,picture,thumbs,label,cell,time,download}

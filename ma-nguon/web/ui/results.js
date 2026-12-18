@@ -1,5 +1,5 @@
 import {table510,table511,table520} from '/tables.js'
-import {icon,picture,thumbs} from '/ui.js'
+import {icon,picture,thumbs} from '/ui.js?fig=05a2'
 const panel=()=>document.getElementById('resultsBody')
 const ref='https://elsa9999.github.io/voltis-t18-tai-lieu/#bang-'
 function reference(id){
@@ -51,7 +51,7 @@ function showResults(sub){
    <p class="copy">Có ba lượt lệch công suất trên 1%, gồm hai lượt chỉ bật đèn và một lượt quạt nấc 1. Bộ sạc laptop dao động quá mức nên không có trong tập 21 lượt này.</p>
    <p class="note-box">PZEM là thiết bị đối chiếu. Kết quả mô tả các điểm đã thử, chưa đủ để xác định độ chính xác trên toàn dải.</p></section>
    <aside>${picture('pzem')}<p class="source">Hình G.2 · Hai biến dòng cùng đo dây pha cấp cho bốn tải. Cả hai thiết bị lấy điện áp tại X1 sau RCBO.</p></aside></div>
-   <div class="more"><h2>Bố trí và kết quả đo</h2><div class="thumbs">${thumbs(['compare','delta','wiring'])}</div></div>`
+   <div class="more"><h2>Bố trí và kết quả đo</h2><div class="thumbs">${thumbs(['compare','sampling','delta','pzem','fanscore','voltage'])}</div></div>`
  }else{
   node.innerHTML=`<div class="split-content limits"><section>
     <h2>Khi nào kết quả có thể thay đổi?</h2>

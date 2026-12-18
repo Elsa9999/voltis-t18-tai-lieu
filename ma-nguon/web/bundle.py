@@ -10,7 +10,7 @@ def icon(m):
     if k not in symbols: raise ValueError('Chưa có biểu tượng '+k)
     return f'<svg class="ico" aria-hidden="true"><use href="/icons.svg#{k}"/></svg>'
 for f in sorted(ui.iterdir()):
-    if not f.is_file() or f.name in ['paths.webp','inside.css']: continue
+    if not f.is_file() or f.name=='inside.css': continue
     if f.suffix in ('.woff2','.webp','.png'):
         text = base64.b64encode(f.read_bytes()).decode('ascii')
     elif f.suffix in ('.js','.css','.svg','.html','.txt'):

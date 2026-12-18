@@ -9,7 +9,7 @@ Một điểm đo dùng để nhận dạng trạng thái của quạt, đèn LE
 | Nội dung cần tìm | Nơi tra cứu |
 |---|---|
 | HS-01 · Dữ liệu nhận dạng | [Tra từng tổ hợp phụ tải](https://elsa9999.github.io/voltis-t18-tai-lieu/#to-hop) và [bảng kết quả](du-lieu/) |
-| HS-02 · Phần cứng | [Bản vẽ và ảnh tủ đo](du-lieu/Hinh-3-5.png) · [Sơ đồ và danh mục hình](https://elsa9999.github.io/voltis-t18-tai-lieu/#hinh) |
+| HS-02 · Phần cứng | [Bản vẽ và ảnh tủ đo](du-lieu/Hinh-3-5.png) · [Xem 32 hình theo số trang báo cáo](https://elsa9999.github.io/voltis-t18-tai-lieu/#hinh) |
 | HS-03 · Mã nguồn | [Python, hệ số T18, ESP32-S3, web và chương trình đối chiếu](ma-nguon/) |
 | HS-04 · Kiểm tra đo điện | [21 cặp số đo ổn định](du-lieu/pzem-21.csv) và [phạm vi các lượt đã đo](du-lieu/pzem-68.csv) |
 | Tài liệu tham khảo | [46 nguồn bên ngoài và vị trí trích dẫn trong hai bản](https://elsa9999.github.io/voltis-t18-tai-lieu/#nguon) |

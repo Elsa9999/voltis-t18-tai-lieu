@@ -264,3 +264,12 @@ details p{max-width:850px;color:var(--muted);font-size:15px;margin-bottom:21px}
 .pointer.mcu{right:calc(80% - 7px);padding-right:7px}
 .pointer.mcu:before{right:0}
 @media(max-width:365px){.cabinet .pin{min-width:24px;height:24px}}
+
+.fig-info{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0 22px}
+.fig-info p{margin:0}
+#clearFigures{white-space:nowrap}
+#figureFilters{flex-wrap:wrap}
+#figureGrid .source{font-variant-numeric:tabular-nums}
+#figureGrid .thumb strong{line-height:1.4}
+#zoomTitle{line-height:1.3}
+@media(max-width:600px){.fig-info{margin:4px 0 18px}.fig-info p{font-size:13px}.viewerbar .source{font-size:12px}#zoomTitle{font-size:15px}}

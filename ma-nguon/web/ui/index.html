@@ -9,8 +9,8 @@
 <link rel="icon" href="/favicon.svg">
 <link rel="preload" as="font" crossorigin href="/latin.woff2" type="font/woff2">
 <link rel="preload" as="font" crossorigin href="/vietnamese.woff2" type="font/woff2">
-<link rel="stylesheet" href="/style.css">
-<script type="module" src="/common.js"></script>
+<link rel="stylesheet" href="/style.css?fig=05a2">
+<script type="module" src="/common.js?fig=05a2"></script>
 <!--private-->
 </head>
 <body data-mode="<!--mode-->">
@@ -52,8 +52,8 @@
  </dl></div>
  <div class="wrap home-lab section-gap">
   <div class="home-image">
-   <button class="picture" data-zoom="bench" aria-label="Mở ảnh tủ đo"><img src="/bench.webp" alt="Tủ đo dùng trong thử nghiệm bốn phụ tải" loading="lazy" width="1320" height="990"><span>{{expand}}</span></button>
-   <p class="source">Tủ đo VOLTIS · Ảnh minh họa của bản công khai</p>
+   <button class="picture" data-zoom="bench" aria-label="Mở ảnh bốn tải ở bàn thử"><img src="/bench.webp?v=d23314cf80" alt="Quạt bàn, đèn LED, sạc laptop và máy sấy tóc dùng chung một ổ điện" loading="lazy" width="1080" height="902"><span>{{expand}}</span></button>
+   <p class="source">Bàn thử của nhóm · Ảnh gốc Hình 5.1</p>
   </div>
   <div>
    <div class="eyebrow"><span></span>Phụ tải trên bàn thử</div>
@@ -112,9 +112,10 @@
   <a href="https://github.com/Elsa9999/voltis-t18-tai-lieu" target="_blank" rel="noopener">{{git-branch}}<div><strong>GitHub của nhóm</strong><p>Dữ liệu công khai của đồ án</p></div>{{arrow-up-right}}</a>
  </div>
  <!--repo-->
- <div class="filter-row"><h2>Thư viện hình</h2><label class="search">{{search}}<input id="figureQuery" aria-label="Tìm hình" type="search" placeholder="Tìm tên hình, số hình, linh kiện…"></label></div>
+ <div class="filter-row"><h2>Thư viện hình</h2><label class="search">{{search}}<input id="figureQuery" aria-label="Tìm hình" type="search" placeholder="Tìm hình, linh kiện hoặc trang…"></label></div>
  <div class="tabs" id="figureFilters"></div>
- <div id="figureGrid" class="thumbs"></div>
+ <div class="fig-info"><p id="figureCount" class="source" role="status"></p><button id="clearFigures" type="button" class="textlink" hidden>Xóa bộ lọc</button></div>
+ <div id="figureGrid"  class="thumbs"></div>
  <div class="howto"><h2>Hướng dẫn sử dụng</h2>
  <details><summary>Xem số liệu từ tủ đo {{plus}}</summary><p>Đăng nhập rồi mở Giám sát. Bật tự đo trên TFT và kiểm tra kết nối Wi-Fi của tủ. Khi đã nối MQTT, trang sẽ chờ bản tin hợp lệ. Sau 15 giây chưa có mẫu mới, trạng thái các tải chuyển về “Chưa rõ”.</p></details>
  <details><summary>Phân biệt công suất và điện năng {{plus}}</summary><p>Công suất (W) phản ánh cả nhánh tại thời điểm đo. Điện năng (Wh) được tính từ công suất theo thời gian. Bộ đếm trên tủ bắt đầu lại khi khởi động bo. Máy chủ đọc bộ đếm tự động qua MQTT mỗi phút, kể cả khi bạn đóng trang. Để ghi điện năng, tủ cần có nguồn, kết nối Internet và bật Tự đo.</p></details>
