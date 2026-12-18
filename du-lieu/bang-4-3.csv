@@ -1,0 +1,6 @@
+﻿Chế độ,Đặc trưng chính,Cách kiểm tra nấc
+0,Mười hài lẻ của dòng,So hai cặp mẫu quạt theo trạng thái đèn và bộ sạc.
+"1, 3, 5",Phổ trên nửa chu kỳ,Kết hợp điểm ban đầu với điểm từ phổ lấy dòng cơ bản làm mốc khi quạt được nhận là bật.
+2,"Dòng cơ bản, phần dư và phổ áp",Dùng thêm thành phần vuông pha với điện áp khi bộ sạc tắt.
+4,Phổ trên nửa chu kỳ và phổ của cả lượt,Dùng hai ước lượng để quyết định quạt có quay và chọn nấc.
+6,"Hài lẻ, hình dạng phổ áp và dòng",Ghép hai phép chiếu theo khoảng cách tới các mẫu đã học.

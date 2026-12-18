@@ -1,0 +1,42 @@
+{
+  "scope": "Ngoại tuyến. Không gửi MQTT.",
+  "fixture": {
+    "watts": 90,
+    "seconds": 72,
+    "seq": [
+      1,
+      4,
+      16,
+      19
+    ],
+    "wh": 1.8,
+    "label": "Từ khi bật tủ · 1,800 Wh ước tính · 72,0 s đủ mẫu · 0 lần gián đoạn",
+    "lowSignalNoScratchVerified": true,
+    "allRangesMatch": true,
+    "duplicateRestartInvalidChecked": true
+  },
+  "log17": {
+    "seq": [
+      711,
+      714,
+      717,
+      721,
+      724,
+      727,
+      730
+    ],
+    "seconds": [
+      11.893,
+      11.951,
+      15.791,
+      11.872,
+      11.836,
+      11.814
+    ],
+    "strictPairs": 0,
+    "wh": null,
+    "note": "Thiếu mã phiên khởi động và các lượt ADC ở giữa. Hai số nội suy dưới đây chỉ để thử độ nhạy. Không phải điện năng thực đo.",
+    "assumingOneBootAndNoLossEvenOver15s": 1.7557300620319445,
+    "assumingOneBootAndNoLossOnlyUnder15s": 1.3999822114847222
+  }
+}

@@ -1,0 +1,8 @@
+﻿Ký hiệu,Giá trị,Trạng thái đặt trên thiết bị
+F,"0, 1, 2","Quạt tắt, nấc 1, nấc 2"
+L,"0, 1",Đèn tắt hoặc bật
+T,"0, 1",Không dùng hoặc đang dùng bộ sạc máy tính
+D,0,Máy sấy tắt
+D,"1, 2","Gió mát, lần lượt ở hai nấc gió"
+D,"3, 4","Nhiệt vừa, lần lượt ở hai nấc gió"
+D,"5, 6","Nhiệt cao nhất, lần lượt ở hai nấc gió"

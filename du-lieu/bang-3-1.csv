@@ -1,0 +1,7 @@
+﻿Thông số,Giá trị,Ý nghĩa
+Thang đầu vào ADC,"±5 V, 16 bit",Mã có dấu trên mỗi kênh
+Xung SPI trong lượt thu,1 MHz,Tám từ trên một khung
+Khung khởi động,32,Tách khỏi 4.000 mẫu phân tích
+Chu kỳ lấy mẫu,500 µs,2.000 mẫu/s mỗi kênh
+Độ dài bản ghi,4.000 cặp,2 s danh định cho nhận dạng
+Kênh tính đại lượng điện,"V1, V2",2.000 cặp cuối của bản ghi

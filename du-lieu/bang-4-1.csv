@@ -1,0 +1,8 @@
+﻿Kiểm tra,Trường hợp không đạt,Đơn vị
+Kích thước,Khác 4.000 cặp mẫu,Cặp mẫu
+Biên ADC,Trị tuyệt đối của một mã từ 32.760 trở lên,Số đếm
+Chu kỳ,Lệch quá 50 µs so với 500 µs,µs
+Độ trôi lịch,Trị tuyệt đối của độ lệch so với mốc đầu lớn hơn 500 µs,µs
+Kênh áp phẳng,Hiệu lớn nhất và nhỏ nhất không quá 2,Số đếm
+Phân cực dòng,"Không nằm trong khoảng mở (1,5 đến 3,5)",V
+Biến thiên dòng,Khoảng biến thiên RMS nội cửa sổ lớn hơn 500,Số đếm

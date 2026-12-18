@@ -1,0 +1,4 @@
+﻿Phương pháp,Thông tin sử dụng,Điều kiện ảnh hưởng đến kết quả
+Theo sự kiện,"Mức thay đổi trước và sau khi đóng, cắt",Tải đã hoạt động trước khi ghi hoặc nhiều tải cùng thay đổi
+So khớp tổ hợp,Mẫu đại diện của từng tổ hợp,Số mẫu đại diện tăng theo tích số trạng thái của các tải
+Phân loại có điều kiện,"Phổ dòng, phổ áp và trạng thái đã ước lượng",Một dự đoán sai có thể làm các bước sau chọn nhầm bộ hệ số

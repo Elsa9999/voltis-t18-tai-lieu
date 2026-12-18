@@ -1,0 +1,7 @@
+﻿Thành phần,Số byte,Cách sử dụng
+Tham số G4C,48.656,"Các tâm, mẫu dòng và hệ số chiếu."
+Bảng quy đổi,13.440,"84 × 10 số phức, mỗi số 16 byte."
+Trạng thái T18,81.448,"Gồm bộ nhớ vòng 57.352 byte, bản ghi trước và kết quả đã lưu."
+Vùng làm việc,137.600,Dùng lại cho các bước trích phổ và tính điểm.
+Một bản ghi ADC,24.000,"4.000 hàng, ba số nguyên 16 bit mỗi hàng."
+Kết quả một lượt,88,"Mã, điểm và các cờ kiểm tra."
