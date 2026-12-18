@@ -1,0 +1,28 @@
+{
+  "name": "VOLTIS T18",
+  "profile": "extra_0.5_2",
+  "predictor": "T18/relay18_online.py:Monitor.push(adc)[t18]",
+  "init": "one Monitor per episode; reset once before first recording",
+  "train": "ABCDEFG",
+  "n_fit": 7994,
+  "n_available": 7997,
+  "epoch_H": "development only, not used to fit coefficients; reviewed H before choosing rules",
+  "excluded": [
+    "t18r3",
+    "s18",
+    "s18g",
+    "daily tuning"
+  ],
+  "stamp": "2026-12-17T16:11:42.480898+07:00",
+  "source_sha256": {
+    "T18/inference.py": "4f6b5ea4fc6b5f746651a0d93b355c2f6c62a13ee91c9bdc2fb1189bc65ffb2a",
+    "T18/weights.npz": "2550c58177b478411257205d083577f1865cb8a7cec71e6dcb6f55fc32a8bacb",
+    "T18/relay18_online.py": "a436352d0177392d52d6fd1e20f42e713f7a5a96091e0ddd67342ffb09587d63",
+    "T18/transfer.npz": "fb588db5d0e3217e57baca79b34f11f818606df2024f4fc616dcfea93d55f218",
+    "T18/sha256.json": "239dfd9efaa66b037cd8b663b327e1bd7a15d6d60f31cf4a36faf7734589cc09",
+    "s6bench18_final.csv": "c43158b4dccd67ff3991cb9c784f8d529948831b07d41881eb01975e2fc5bc89",
+    "s6bench18_losses.csv": "eb1cdbda7c3c7edc6bc2e2ef2895987511bf28600a473c0fdd9a0b8a44d09b0c"
+  },
+  "archive_sha256": "0b249212e94d2718202b1f92960623e81044823e92eb125704795d4de680f787",
+  "adc_sha256": "9b022f25d1c951f9da6d2a8bbd6d4ce32abd13ff2a3a73c9359ab625e757fa60"
+}

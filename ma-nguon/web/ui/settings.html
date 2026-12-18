@@ -1,0 +1,13 @@
+<details class="paper admin-settings"><summary>{{settings2}} Ngưỡng cảnh báo và đơn giá {{plus}}</summary>
+ <form id="configure" method="post" action="/api/settings">
+  <p>Áp dụng chung cho trạm. Để trống mục muốn tắt. VOLTIS báo khi số đo lớn hơn ngưỡng đã lưu.</p>
+  <div class="set-fields">
+   <label>Điện áp tối đa (V)<input id="vmax" inputmode="decimal" placeholder="Chưa đặt" autocomplete="off" maxlength="12"></label>
+   <label>Dòng điện tối đa (A)<input id="imax" inputmode="decimal" placeholder="Chưa đặt" autocomplete="off" maxlength="12"></label>
+   <label>Đơn giá (đ/kWh)<input id="price" inputmode="decimal" placeholder="Chưa đặt" autocomplete="off" maxlength="12"></label>
+  </div>
+  <div class="set-actions"><label>Mật khẩu quản trị hiện tại<input id="confirmSettings" autocomplete="current-password" type="password" maxlength="96" required></label>
+  <button id="saveConfig" type="submit" class="btn primary" disabled>Lưu cài đặt</button><button type="button" id="resetConfig" class="btn">Đọc lại cài đặt</button></div>
+  <p role="status" id="cfgMsg"></p>
+ </form>
+</details>

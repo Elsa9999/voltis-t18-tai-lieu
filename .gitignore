@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+.env*
+.dev.vars*
+.wrangler/
+node_modules/
+*.key
+*.crt
+*.pem
+*.bin
+*.log
+*.sqlite*
+*.local
+ma-nguon/samples/
+ma-nguon/check/
+ma-nguon/web/assets.mjs
+ma-nguon/web/module_hash.json

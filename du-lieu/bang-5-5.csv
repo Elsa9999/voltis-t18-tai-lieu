@@ -1,7 +1,3 @@
-﻿Hai đầu khoảng hoặc tình huống,Thời gian tính (s),Năng lượng (W·s)
-90 W đến 110 W trong 10 s,10,1.000
-90 W đến 110 W trong 15 s,15,1.500
-"Cách nhau 15,001 s",0,0
-Thiếu số thứ tự trung gian,0,0
-Hai mã phiên khác nhau,0,0
-90 W đến 0 W trong 10 s,10,450
+﻿Điều kiện theo dõi,Đủ mẫu (s),Tăng (Wh)
+"Bốn bản tin, chín cặp đo","35,122","0,159133"
+"Đóng trang, thêm 30 cặp đo","60,120","0,396943"
