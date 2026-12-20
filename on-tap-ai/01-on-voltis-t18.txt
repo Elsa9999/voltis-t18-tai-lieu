@@ -1,0 +1,103 @@
+VOLTIS T18 • TÀI LIỆU ÔN BẢO VỆ TỪ SỐ ĐO THỰC
+Đối chiếu ngày 20/12/2026 • Có thể đọc độc lập, không cần đăng nhập.
+
+CÂU NHẮN GỢI Ý CHO AI
+Hãy giúp tôi ôn bảo vệ đồ án. Hỏi từng câu bằng tiếng Việt, đợi tôi trả lời, sau đó chỉ ra điểm đúng, điểm cần sửa và gợi ý cách trả lời trong 20–30 giây. Hãy bắt đầu bằng việc giải mã lượt 8054, rồi hỏi về cách đo, cách chấm mô hình, sai số PZEM và giới hạn của thiết bị. Khi giải thích, hãy dẫn số liệu, ghi mẫu số và chỉ rõ phép thử. Nếu tệp không cho biết thì nói rõ phần còn thiếu.
+
+1. THIẾT BỊ ĐO GÌ?
+VOLTIS đo điện áp và dòng điện tổng trên một nhánh cấp cho bốn tải. Từ một điểm đo, hệ thống suy ra thiết bị nào đang bật. Đây là bài toán nhận dạng phụ tải không xâm nhập (NILM). Phân biệt nấc quạt và chế độ sấy là mục tiêu mở rộng. Công suất P tính bằng W và điện năng Wh ở đây đều của cả nhánh. Dữ liệu chưa đủ để khẳng định công suất riêng của từng tải khi chúng chạy cùng lúc.
+
+Đọc mã FLTD theo thứ tự quạt F (0–2), đèn LED L (0–1), sạc laptop T (0–1), máy sấy D (0–6). Số 0 ở mỗi vị trí là tắt. Có 3 × 2 × 2 × 7 = 84 tổ hợp. Ví dụ 1106 là quạt số 1, đèn bật, sạc tắt, máy sấy chế độ 6. Mã số nguyên = 28F + 14L + 7T + D. Đọc FLTD như chuỗi bốn ký tự để giữ số 0 đầu. Quyết định bị ẩn (−1 trong mã nguồn, ô dự đoán trống trong CSV) khác 0000 là cả bốn tải tắt.
+
+2. TỪ TÍN HIỆU ĐẾN DỰ ĐOÁN
+Trên bo R6, ZMPT101B cung cấp tín hiệu áp cho V1. SCT013 qua tầng đệm cung cấp tín hiệu dòng cho V2. AD7606 lấy mẫu đồng thời. ESP32-S3 thu 2.000 mẫu/s mỗi kênh, cách nhau 500 µs. Có 32 khung khởi động nằm ngoài bản ghi phân tích. T18 dùng 4.000 cặp trong khoảng 2 s để nhận dạng. Nhánh đo điện dùng 2.000 cặp cuối, tương đương 1 s. Hai kết quả có chung bản ghi và khác thời lượng xử lý.
+
+G4C nhận dạng theo từng lượt. T18 dùng thêm lịch sử trong đợt để hiệu chỉnh quyết định về quạt. Khi phát lại, xóa lịch sử ở đầu mỗi đợt. Nhãn thật dùng để chấm sau khi dự đoán. Phát riêng một lượt với bộ nhớ trống có thể cho kết quả khác với khi phát theo thứ tự ghi.
+
+Tín hiệu gốc có 8.249 bản ghi × 4.000 hàng × 3 cột int16. Ba cột là độ lệch thời gian so với k × 500 µs, mã ADC điện áp và mã ADC dòng điện. Hai mã ADC chưa phải V và A. Tệp chữ này và CSV kết quả không chứa toàn bộ sóng ADC nên không đủ để huấn luyện lại.
+
+3. ĐÁNH GIÁ NHẬN DẠNG • BẢNG 5.1, 5.10 VÀ 5.14
+Các đợt A–H từ 12 đến 17/12 dùng cùng bốn thiết bị ở ba nơi. Bộ hệ số cố định dùng 7.994/7.997 lượt đủ điều kiện của A–G. H có 252 lượt, không dùng để khớp hệ số nhưng đã được xem để chọn quy tắc. Đây là kết quả phát lại trên dữ liệu phát triển. Chưa có phép kiểm độc lập trên bốn thiết bị khác.
+
+Ba dòng sau chấm lại cùng 8.249 lượt. Không cộng ba mẫu số. Khi tách nơi đo, loại toàn bộ dữ liệu nơi đang chấm khỏi tập khớp hệ số. Khi tách đợt, loại đợt đang chấm khỏi A–G. Cấu hình cố định dùng cùng bộ hệ số A–G cho tất cả các lượt.
+Cách chấm | Tổng | Đúng bật/tắt cả bốn tải | Đúng đủ FLTD | Ẩn
+Tách nơi đo | 8249 | 8244 (99,94%) | 8221 (99,66%) | 1
+Tách đợt đo | 8249 | 8241 (99,90%) | 8204 (99,45%) | 1
+Hệ số cố định | 8249 | 8244 (99,94%) | 8237 (99,85%) | 1
+
+Tách nơi đo theo từng đợt
+Đợt | Nơi | Tổng | Đúng bật/tắt | Đúng đủ mã | Ẩn
+A | Công ty | 5429 | 5429 | 5421 | 0
+B | Công ty | 840 | 840 | 837 | 0
+C | Công ty | 420 | 420 | 415 | 0
+D | Nhà ở | 420 | 420 | 419 | 0
+E | Nhà ở | 420 | 417 | 416 | 1
+F | Nơi thứ ba | 252 | 250 | 250 | 0
+G | Nơi thứ ba | 216 | 216 | 212 | 0
+H | Nhà ở | 252 | 252 | 251 | 0
+
+Trong 8.249 lượt tách nơi đo, 8.221 đúng đủ mã, 23 đúng bật/tắt nhưng sai nấc hoặc chế độ, 4 sai bật/tắt và 1 bị ẩn. Lượt bị ẩn vẫn nằm trong mẫu số. Mức tăng so với G4C từ 8.174 lên 8.221 lượt đúng đủ mã tập trung ở H (204 lên 251 trong Bảng 5.10). Bảng 5.9 dùng cấu hình đối chứng khác nên G4C ở H có 205 lượt đúng đủ mã. Đừng trộn các cấu hình.
+
+Một số lượt có thể tra trên web. Chỉ số i bắt đầu từ 0.
+i | Đợt | Thật | G4C tách nơi | T18 tách nơi | T18 tách đợt | T18 cố định | Nhận xét tách nơi
+8054 | H | 1106 | 0106 | 1106 | 1106 | 1106 | Đúng đủ mã
+8148 | H | 2016 | 0016 | 2016 | 1016 | 1016 | Đúng đủ mã
+7386 | E | 0005 | Ẩn | Ẩn | Ẩn | Ẩn | Ẩn
+7460 | E | 0005 | 0000 | 0000 | 0000 | 0000 | Sai bật/tắt
+7543 | F | 0002 | 1002 | 1002 | 1002 | 1002 | Sai bật/tắt
+8189 | H | 1116 | 0116 | 2116 | 1116 | 1116 | Chỉ sai nấc
+Ở i = 8054, G4C bỏ sót quạt. T18 nhận đúng quạt nấc 1. Ở i = 7386, cờ 12 cho biết độ biến thiên dòng vượt ngưỡng kiểm tra chất lượng. Hệ thống ẩn dự đoán. Ở i = 8148, cần nêu rõ đang dùng bộ hệ số nào.
+Ở đợt H, khi bắt đầu với bộ nhớ trống rồi chỉ phát liên tiếp 24 lượt quạt chạy cùng máy sấy chế độ 6, hệ thống đúng 1/24 bật/tắt và 0/24 đủ mã. Phép thử xóa trước từng lượt trên cả đợt H là một hàng khác của Bảng 5.14, đạt 229/252 bật/tắt và 205/252 đủ mã. Đây là một tình huống khởi động bất lợi. Không suy rộng con số này sang toàn bộ 8.249 lượt.
+
+4. ĐỐI CHIẾU VỚI PZEM-004T • BẢNG 5.20
+Ngày 18/12, hai bộ đo quan sát cùng nhánh bốn tải. Ghi nhận 68 lượt, 60 hợp lệ theo quy trình. Bảng sai lệch dùng 21 lượt có tải ổn định sau hiệu chỉnh (18 ở giai đoạn C và 3 ở D, 7 tổ hợp × 3). Ba lượt sạc laptop riêng bị loại do dòng và công suất dao động. Trung bình hai phản hồi PZEM ở 1,20 s và 1,70 s được đối chiếu với giây cuối trên bo. PZEM là thiết bị đối chiếu thương mại. Đây là sai lệch tương đối giữa hai thiết bị trong phạm vi thử nghiệm.
+
+Với X là U, I hoặc P, mỗi cặp có sai lệch tuyệt đối tương đối = 100 × |X_VOLTIS − X_PZEM| / |X_PZEM|. Tính riêng từng cặp rồi lấy trung bình và lớn nhất. Giữ đủ chữ số cho đến bước trình bày.
+Đại lượng | Trung bình | Lớn nhất
+Điện áp U | 0,236% | 0,700%
+Dòng điện I | 0,470% | 0,978%
+Công suất P | 0,681% | 1,795%
+U và I có độ lệch dưới 1% trong cả 21 lượt. P có lượt vượt 1%. Các tỷ lệ này khác với tỷ lệ nhận dạng đúng.
+
+Dưới đây là toàn bộ 21 cặp số đo. Dấu phẩy phân cột, dấu chấm là dấu thập phân. Số chữ số được lưu không thể hiện cấp chính xác của thiết bị.
+Mã tải,PZEM U (V),PZEM I (A),PZEM P (W),VOLTIS U (V),VOLTIS I (A),VOLTIS P (W)
+0100,227.2,0.277,38.8,226.947285194,0.275259346,38.503799181
+0100,227.9,0.276,38.7,226.854183703,0.274291529,38.305029922
+0100,226.95,0.276,38.7,226.420033512,0.273324709,38.005450116
+2000,228.0,0.196,23.7,227.275070939,0.197498355,23.86512064
+2000,225.5,0.1905,23.1,225.094034096,0.191707485,23.183570546
+2000,226.25,0.192,23.200000000000003,226.505703573,0.193876923,23.351899684
+1000,226.85000000000002,0.124,16.9,227.124345971,0.124056931,16.738559653
+1000,225.75,0.1225,16.700000000000003,225.174625395,0.121619015,16.525082424
+1000,225.2,0.122,16.6,225.359260338,0.122996779,16.59563453
+1100,222.25,0.317,53.75,221.667329101,0.314459957,53.340392425
+1100,221.8,0.316,53.6,221.773925711,0.315341654,53.566658508
+1100,223.6,0.316,53.8,222.80271863,0.3139579,53.435542235
+0004,214.5,7.006,1498.6,214.520467593,7.000936705,1491.288423502
+0004,214.7,7.0135000000000005,1501.55,216.2021925,7.045030551,1512.504725147
+0004,215.14999999999998,7.026999999999999,1507.75,215.465030823,7.029890613,1504.012418425
+1004,214.6,7.074,1514.8,214.85074975,7.064476397,1507.296088616
+1004,214.3,7.0634999999999994,1510.35,215.347708305,7.084909673,1515.296032281
+1004,214.4,7.068,1511.8,214.162810484,7.052498923,1499.881857083
+2106,213.85000000000002,8.3925,1794.2,213.345068823,8.37768421,1782.269620345
+2106,213.8,8.388,1792.75,213.044158714,8.357901378,1775.898509745
+2106,213.9,8.39,1793.8,213.264360397,8.366722855,1779.582366309
+
+5. NHỊP CẬP NHẬT TRÊN TỦ
+Có 62 lượt thử không tải (0000) trong hai đợt, tính được 60 khoảng giữa hai lần cập nhật TFT liên tiếp trong cùng đợt. Trung vị 2,0036 s. Khoảng cập nhật khác với độ trễ từ đầu một lượt thu đến khi hiển thị và khác với chu kỳ truyền MQTT. Không dùng phép thử này để khẳng định thời gian cho mọi tổ hợp tải.
+
+6. TRA LẠI NGUỒN CÔNG KHAI
+Tra từng lượt trên web ôn tập, mục MATLAB, chọn Tách nơi đo và nhập chỉ số i
+https://nilm-on-tap-v4.pages.dev/#mt-lab
+Tra từng tổ hợp theo đợt
+https://elsa9999.github.io/voltis-t18-tai-lieu/#to-hop
+Bảng tổng hợp và phép thử khởi động
+https://raw.githubusercontent.com/Elsa9999/voltis-t18-tai-lieu/main/du-lieu/tong-hop.csv
+https://raw.githubusercontent.com/Elsa9999/voltis-t18-tai-lieu/main/du-lieu/bang-5-14.csv
+Dữ liệu đối chiếu và nhịp TFT
+https://raw.githubusercontent.com/Elsa9999/voltis-t18-tai-lieu/main/du-lieu/pzem-21.csv
+https://raw.githubusercontent.com/Elsa9999/voltis-t18-tai-lieu/main/du-lieu/pzem-68.csv
+https://raw.githubusercontent.com/Elsa9999/voltis-t18-tai-lieu/main/du-lieu/62-luot-do-tren-tu.csv
+Mã nguồn và cấu hình hệ số
+https://github.com/Elsa9999/voltis-t18-tai-lieu/tree/main/ma-nguon
+https://raw.githubusercontent.com/Elsa9999/voltis-t18-tai-lieu/main/ma-nguon/LOCK-T18.json
