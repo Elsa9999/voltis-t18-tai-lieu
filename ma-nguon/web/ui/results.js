@@ -1,5 +1,5 @@
 import {table510,table511,table520} from '/tables.js'
-import {icon,picture,thumbs} from '/ui.js?fig=05a2'
+import {icon,picture,thumbs} from '/ui.js?fig=r6-32ab'
 const panel=()=>document.getElementById('resultsBody')
 const ref='https://elsa9999.github.io/voltis-t18-tai-lieu/#bang-'
 function reference(id){

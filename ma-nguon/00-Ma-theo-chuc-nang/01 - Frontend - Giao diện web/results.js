@@ -1,8 +1,8 @@
-// Frontend · Giao diện web   /   Bản 19/12   /   results.js
+// Frontend · Giao diện web   /   Bản 20/12   /   results.js
 // Dựng phần kết quả từ bảng chốt và hình báo cáo. Những số liệu đã đánh giá phải được tách khỏi luồng đang đo.
 // Màn hình trình bày dữ liệu. Khi một giá trị sai, kiểm tra bản tin đầu vào trước khi thay đổi cách vẽ hoặc định dạng.
 import {table510,table511,table520} from '/tables.js'
-import {icon,picture,thumbs} from '/ui.js?fig=05a2'
+import {icon,picture,thumbs} from '/ui.js?fig=r6-32ab'
 const panel=()=>document.getElementById('resultsBody')
 const ref='https://elsa9999.github.io/voltis-t18-tai-lieu/#bang-'
 // Tách tham chiếu bảng khỏi phần dựng giao diện để khi đổi bảng vẫn giữ được đường dẫn về báo cáo.

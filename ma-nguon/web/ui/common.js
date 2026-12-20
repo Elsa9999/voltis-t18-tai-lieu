@@ -1,6 +1,6 @@
-import {figures,components,phases,loads,options,codes} from '/library.js?fig=05a2'
-import {by,icon,picture,thumbs,figureRef,figureSrc} from '/ui.js?fig=05a2'
-import {showResults} from '/results.js?fig=05a2'
+import {figures,components,phases,loads,options,codes} from '/library.js?fig=r6-32ab'
+import {by,icon,picture,thumbs,figureRef,figureSrc} from '/ui.js?fig=r6-32ab'
+import {showResults} from '/results.js?fig=r6-32ab'
 const member=document.body.dataset.mode==='member'
 const pages=['tong-quan','cau-tao','cong-nghe','thuc-nghiem','tai-lieu']
 const titles=['Giám sát điện năng','Cấu tạo thiết bị','Công nghệ T18','Thực nghiệm','Tài liệu']
@@ -122,7 +122,7 @@ function hardware(sub,index){
  document.querySelectorAll('[data-idx]').forEach(el=>el.setAttribute('aria-pressed',+el.dataset.idx===idx))
  const [title,tag,txt,other]=parts[idx].slice(diagram?4:2)
  by('partText').innerHTML=`<div class="eyebrow">${icon(diagram?'network':'cpu')} ${tag}</div><h2>${title}</h2><p>${txt}</p><button class="textlink" data-zoom="${other}">${figures[other][1]} ${icon('expand')}</button>`
- if(!notFirst)by('partsExtra').innerHTML=thumbs(({cabinet:['cabplan','wiring','setup'],board:['assembled','schemeadc','schemetft'],block:['wiring','spi','paths'],tft:['measure','mqttflow','monitor']})[img])
+ if(!notFirst)by('partsExtra').innerHTML=thumbs(({cabinet:['cabplan','wiring','setup'],board:['assembled','schemeadc','schemetft'],block:['zmpt','vmid','spi'],tft:['measure','mqttflow','monitor']})[img])
 }
 function mobileTabs(list,picker){
  const s=by(picker),links=by(list).querySelectorAll('a')
@@ -144,15 +144,20 @@ function figFilter(){
  const simplify=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('đ','d')
  const q=simplify(by('figureQuery').value.trim())
  const pageOnly=q.match(/^(?:tr(?:ang)?\.?)\s*(\d+)$/)
+ // Truy vấn số hình cũ 3.2 mở cả hai kênh. Hậu tố a hoặc b chỉ chọn một sơ đồ.
  const terms=q.split(/\s+/).filter(Boolean)
  const keys=reportKeys.filter(k=>{
   const f=figures[k]
   if(category!=='Tất cả'&&f[2]!==category)return false
   if(pageOnly)return +pageOnly[1]===f[5]
   const text=simplify([figureRef(f),...f.slice(1,5),f[6],'trang '+f[5]].join(' '))
-  return terms.every(t=>/^[2-5fg]\.\d+$/.test(t)?f[0].toLowerCase()===t:text.includes(t))
+  return terms.every(t=>{
+   const number=f[0].toLowerCase()
+   if(t==='3.2')return number==='3.2a'||number==='3.2b'
+   return /^[2-5fg]\.\d+[a-z]?$/.test(t)?number===t:text.includes(t)
+  })
  })
- by('figureCount').textContent=category==='Tất cả'&&!q?'32 hình và 2 sơ đồ nguyên lý · Số trang in trong cả hai bản báo cáo':keys.length+' kết quả'
+ by('figureCount').textContent=category==='Tất cả'&&!q?'33 hình và 2 sơ đồ ở Phụ lục F · Số trang in trong cả hai bản báo cáo':keys.length+' kết quả'
  by('figureGrid').innerHTML=keys.length?thumbs(keys):'<p class="empty">Không tìm thấy hình. Thử số hình, tên linh kiện hoặc số trang.</p>'
  by('clearFigures').hidden=category==='Tất cả'&&!q
 }
@@ -160,7 +165,7 @@ function browse(sub){
  const tabs=['Tất cả',...new Set(reportKeys.map(k=>figures[k][2]))]
  const target=reportKeys.find(k=>figures[k][0].toLowerCase()===sub?.toLowerCase())
  const field=by('figureQuery')
- category='Tất cả';field.value=target?figures[target][0]:''
+ category='Tất cả';field.value=target?figures[target][0]:sub==='3.2'?'3.2':''
  by('figureFilters').innerHTML=tabs.map(t=>'<button aria-pressed="false">'+t+'</button>').join('')
  const buttons=by('figureFilters').querySelectorAll('button')
  function pick(type){

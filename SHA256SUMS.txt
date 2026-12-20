@@ -1,13 +1,16 @@
 8f94a4d0c54c70656542e8c58d187ea99922202c5d4390c7936cab9ef343dbb4  .gitignore
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  .nojekyll
-12794ed76b55a298d29a81db725e72a004f1af656e787febf7d190eaf7d21d6c  README.md
+63178eed9e053273f101df3a2f0daf11bb87dee2c30de6a3df68d8724782683e  README.md
 f2d20945f5e625b34d5da8698957b37b9990edeb357e1a370faccfd2b247ed54  VOLTIS-T18-QR.png
 534b17dc3ca3f75f8e8cb433a8bfed29a3fe50f67e0b9317710791bbf181a426  du-lieu/62-luot-do-tren-tu.csv
 1f3b6b1608ad26bcb33ce358f59911262f55484e8d8218ab8f403654f840ddb5  du-lieu/Hinh-3-5.png
 61ee2fb437fc95afa60cd0a2810f38d65e13662ebeb5927f5f6da7c522a8a8d8  du-lieu/Kiem-tra-1912.md
 117d1c4f0c76658faef0bc7ae4904b569e59e2a988375b0bd900d2365d8ec6dc  du-lieu/Nhip-gui-MQTT.csv
+3de4c588fe404bc94f25114eb526b332360815fd4e1a871775d7d9588b488ef4  du-lieu/R6-SCT013.png
+5502f3c7cc259d1a502988014c6754e833880ef93e2c3a856538855b9d489725  du-lieu/R6-ZMPT101B.png
 073eddd1a843125cb7b5dc6f2935357221f3fb78741342a0f878f64c4b79c6bd  du-lieu/Tai-nho-mo-phong.csv
 3dd75aa7447680b16ea160c6d4f0429459834a8d435927f61a94d55782a6189d  du-lieu/Tinh-huong-kiem-tra.csv
+4c59788ddae74bf9c1b0b57271e5bf8d14e1bb4a6f97735b7e080793955fbc22  du-lieu/VOLTIS-R6-Hinh-3-2.pdf
 51b60f133b0a0b301436e4c4cc0eca73a77f29ef52e35a98d19b3102bdb18256  du-lieu/bang-1-1.csv
 b6069c4228d27b77d2bf6f33915adc026febf41bf243ef24e74e5c6ab5d4e248  du-lieu/bang-1-2.csv
 87a9082031e5e800054f08676815f2f6bd0c80c3cc9b4ed1336884698ee66dad  du-lieu/bang-3-1.csv
@@ -54,15 +57,15 @@ b2c127e6661e8ef913e432f84706323289c6b274afa510611328f4ce64fbfe6d  du-lieu/thu-05
 3e287232dd445f80da4b1110772aecc7f814dfe85d414684009c0b293e9c6666  du-lieu/to-hop-dot.csv
 31d122d7145f66f6ccf72bf44cf02ef29546ae0c62c9dc486e44c7ba316c73cf  du-lieu/to-hop-noi.csv
 e2f3acba0f2cac64859ca143a13afb2efa65892cc94afb1449c576f6562a958f  du-lieu/tong-hop.csv
-a64f4661a1b16070615c6e5fa119ceb8116efb7627cc2f34b66b34fa4cba5b82  index.html
+5c596826e7eab97ca34488cd3df87b60237b8d1aee04b69c791c253bdd95aa8c  index.html
 6ab64bbaf3b786897351f727ed340f47db63c3b3e511a1b45b32ba0a4a4d64e3  ma-nguon/00-Ma-theo-chuc-nang/01 - Frontend - Giao diện web/account.html
 16f891d23efbc05cfc3a20c22748a2f7d8c8d4019a7f9d422a798a562be0ace2  ma-nguon/00-Ma-theo-chuc-nang/01 - Frontend - Giao diện web/capture.html
-5265e89e4461ea8d8396554337cb29957bdc290a233a3912795ebd56c46f13d5  ma-nguon/00-Ma-theo-chuc-nang/01 - Frontend - Giao diện web/common.js
+7a06d1b237775948a5ee96b91b21f061a391aa17d8ac6d783a1a159122071f0e  ma-nguon/00-Ma-theo-chuc-nang/01 - Frontend - Giao diện web/common.js
 cd9d839c8d10dc1df20ff35f39722ef18d2b2af6598a95b0ccfee246f2e45ece  ma-nguon/00-Ma-theo-chuc-nang/01 - Frontend - Giao diện web/controls.js
 f5b849f22b9e295d3d8aa7e5a24c308c571db4fad4bb2cd7705ad14885ec46da  ma-nguon/00-Ma-theo-chuc-nang/01 - Frontend - Giao diện web/energy.js
-a97870300e24a88f82de21ad1e57578da050ec909a2f897b4c64c5f7ec063f80  ma-nguon/00-Ma-theo-chuc-nang/01 - Frontend - Giao diện web/index.html
+739ae85fde0562ecf9ffbe937eabaefadf81e1d3fd8bd7a6a3bc511c1318e64d  ma-nguon/00-Ma-theo-chuc-nang/01 - Frontend - Giao diện web/index.html
 987d956cf8674c8f04638a6bff3ed7d84715598c8b6d1994fae77eea22431395  ma-nguon/00-Ma-theo-chuc-nang/01 - Frontend - Giao diện web/inside.css
-6b65fcc84111b1e4e8e286112df37b1bc019e430735fb9bba8f3134964c381f7  ma-nguon/00-Ma-theo-chuc-nang/01 - Frontend - Giao diện web/library.js
+dc53bf75ed1142d15d92096563ca49255cbc95fd0d91841107d6281dbc92943e  ma-nguon/00-Ma-theo-chuc-nang/01 - Frontend - Giao diện web/library.js
 4c1248c240d9051e0ad35acc3733a6181886044cb48ea54a5c8dfe197b11f5eb  ma-nguon/00-Ma-theo-chuc-nang/01 - Frontend - Giao diện web/login.html
 a3c21abdb9257d135332908b0daed58e6f715b6dda91645edb92089f61115294  ma-nguon/00-Ma-theo-chuc-nang/01 - Frontend - Giao diện web/login.js
 e204ea28e131395006df712b0564a4746f40d54f62d3664144f1bc56d91da837  ma-nguon/00-Ma-theo-chuc-nang/01 - Frontend - Giao diện web/manage.html
@@ -71,11 +74,11 @@ aaa4bc23a36888812d3677201445bb217d34a80e9d22436571587f4d9eacb66c  ma-nguon/00-Ma
 70fc8f9b371c86875b9cc12fd7bb7f723cf5a2e94dc19907c354b33703b51c5a  ma-nguon/00-Ma-theo-chuc-nang/01 - Frontend - Giao diện web/panel.html
 b1c35d29d08940d0210eff8555f22dd94bf72b077a87ea54be257085641b7f27  ma-nguon/00-Ma-theo-chuc-nang/01 - Frontend - Giao diện web/panel.js
 d9525cd8ede57d72997e8acee9e665c4e526bde2b46db152dd6b147fa392290c  ma-nguon/00-Ma-theo-chuc-nang/01 - Frontend - Giao diện web/repo.html
-515c5593a5790732ebbd5fbe8d7be10699a33b8e9ab1fff064c3fadb38726234  ma-nguon/00-Ma-theo-chuc-nang/01 - Frontend - Giao diện web/results.js
+ac4c34005d60edaedd31cbd31bcf8442aa91afe2841563ca53dafb26f31af2d2  ma-nguon/00-Ma-theo-chuc-nang/01 - Frontend - Giao diện web/results.js
 af5ab8745fc37865c8d6f0c485c8dca0cbc6d1782dfd1b87ce818479a1c6cac1  ma-nguon/00-Ma-theo-chuc-nang/01 - Frontend - Giao diện web/settings.html
 4d74b586130ad0bd5c019de86cf491678c3d64d38b903e4d8811a47e210a01d1  ma-nguon/00-Ma-theo-chuc-nang/01 - Frontend - Giao diện web/style.css
 b8579dbdd2f453eab88615e9fb37d7ffac00ab350c89aa55f9dc1740258ad02b  ma-nguon/00-Ma-theo-chuc-nang/01 - Frontend - Giao diện web/tables.js
-6fc7f049107e38845059261891fafeae7012e83330040c91c962d65c5e7792c2  ma-nguon/00-Ma-theo-chuc-nang/01 - Frontend - Giao diện web/ui.js
+60959e5ca395aeccc134b81a0b8b6a24cc01a1c1fb379ebdeaea096b6214804a  ma-nguon/00-Ma-theo-chuc-nang/01 - Frontend - Giao diện web/ui.js
 191e735cc202b9e4765347f992917416a0a798e8cdddc81d0b5bb0f12b3fc40b  ma-nguon/00-Ma-theo-chuc-nang/01 - Frontend - Giao diện web/usb.html
 fffc08778328de8945774af942f56f04c15e738d234cf486f79ac3895bb7a2d7  ma-nguon/00-Ma-theo-chuc-nang/02 - Backend - Máy chủ/archive.mjs
 be86755e6a6fde7f566413b9efee5f0ef5ecc25183d8582c72399a35e1f4fa8d  ma-nguon/00-Ma-theo-chuc-nang/02 - Backend - Máy chủ/assets.mjs
@@ -179,7 +182,7 @@ cdaee83f57aac2afcf36fd62737bda5679ca178f71df14c8403c461ab72e83d1  ma-nguon/00-Ma
 ef12c95a748e7827cfc8cbc692ce3b88b4254ae8720511788f9a3958a3b613ed  ma-nguon/00-Ma-theo-chuc-nang/README.md
 ed5e2d580d263ccf42402980fe416f98a89d84abb070cd0b165f451d1966e150  ma-nguon/LOCK-T18.json
 35ba023fa63fb3a8d738c6e3a72b5c9ac4da13b87e3cfebe0bb3ce0493bd2993  ma-nguon/LOCK-T18.sha256
-528f7e2a9b6ad721a6e61bb99abe9d654f48732f3fe278f0d11ca8e6d294074e  ma-nguon/README.md
+5711d0b5ff2dd75ed4f8d94b65f2a416a5d55d4a411363506f021e776cf3a01a  ma-nguon/README.md
 4f6b5ea4fc6b5f746651a0d93b355c2f6c62a13ee91c9bdc2fb1189bc65ffb2a  ma-nguon/T18/inference.py
 a436352d0177392d52d6fd1e20f42e713f7a5a96091e0ddd67342ffb09587d63  ma-nguon/T18/relay18_online.py
 fb588db5d0e3217e57baca79b34f11f818606df2024f4fc616dcfea93d55f218  ma-nguon/T18/transfer.npz
@@ -282,7 +285,7 @@ d23314cf80bda9464347fdf1a6f305c65d04b67947924d1832681e4d06e40d42  ma-nguon/web/u
 2fae36438f5200435d0273010ecdd89883fd010ed3289fd880b01d667d1fcfbd  ma-nguon/web/ui/cabinet.webp
 de3c5c6f7ef03fd68e9b2f13117445a8d649779daa8360095fe6e749fca1ef26  ma-nguon/web/ui/cabplan.webp
 c5436a08ac0e922f31df9feff55dda34e94b5a684e46fd15baa27898c3779895  ma-nguon/web/ui/capture.html
-021a66a11a1d35cc6a87a2467301eb7199b6242de488179dff4b827c0f33509f  ma-nguon/web/ui/common.js
+006283a3ef09ad9f79d65abcd38cd9f396eb8340590f799751c1a4a38a1d82f9  ma-nguon/web/ui/common.js
 6e25c10779fd4946be0e22c8b017570e6b76d222f7a57ba5ee11a7b6911d965d  ma-nguon/web/ui/compare.webp
 606dab92967d122bab29b7d8fa90a4049f66321e996eed24e431d38465afb6a5  ma-nguon/web/ui/controls.js
 c9067687ea2dd2f2922355e4816109adc0baeb9787decb09790a2962c016bd43  ma-nguon/web/ui/cycle.webp
@@ -298,14 +301,14 @@ b32fc8045c168774a2ad76856ba41bd0c6a7a7e249798839a880eea5940d6a65  ma-nguon/web/u
 55f1310b5aeb06f579e27a9891d9b38cacb9722a4b72e9e1abc126e7ba98df30  ma-nguon/web/ui/harmonic.webp
 d1cc9a62419e4286a9c65135637aca3a5255b2966ff54e58e87fcd24571fbbea  ma-nguon/web/ui/history.webp
 a9578dad6b8fba9eb766ede7ccf7f84655398bc0dba694bfd84cd831a6f1aa51  ma-nguon/web/ui/icons.svg
-76b27ed8e4650ba77e4b6ccd3e65d0ddbf7bd6b839b432837908536aa9a680bb  ma-nguon/web/ui/index.html
+806319f948da54801f3a346d5628973781d9c07e042617bb033f39dd8b768780  ma-nguon/web/ui/index.html
 fe3e84a022d094256c83083215350d853bedb648cad1265699aafe83186bcf05  ma-nguon/web/ui/inside.css
 9755c7fdcd5bbbdff3521fbe2ed570cf3044cc8f9cd43a29bf6ef79571cf715a  ma-nguon/web/ui/lamp.webp
 198bd8754ecebeb94242fc7da32e1c1ea5c9197a1aa987a67b7d1c32822ce7cc  ma-nguon/web/ui/laptop.webp
 2f7335119075b2079f1d882530bbc18728461612bf90743203d73a74a48f4d9b  ma-nguon/web/ui/latin-ext.woff2
 8c2def024c1bf31aacf3624ae3c4d701269b4ec3dc765c04830839f0d36b2d9e  ma-nguon/web/ui/latin.woff2
 795a8967bde913a5c34faface3566e2f5d1190c35a0da889dc701e49bb008416  ma-nguon/web/ui/ledscore.webp
-5f159be3f6f90cbf9d25d3d7ddd6f87f5a6b0cb2c10eac74d8868ce7f09428fc  ma-nguon/web/ui/library.js
+3cd98237c3b99dfe85080ddb45e436de7cbff45088057143839612c0b1dcf13b  ma-nguon/web/ui/library.js
 e4e2c23043a56aa8ee49eb9dac95857c1e3a9c36e6ce738e9a6f97f8efd47519  ma-nguon/web/ui/login.html
 d85c0d651e0226adbb56da7d233768a36beb5e619558c52c971e0992f41d5409  ma-nguon/web/ui/login.js
 251de544f211b1049db1d86a381f39d54587326110219b6a502ccf94238cc223  ma-nguon/web/ui/manage.html
@@ -325,7 +328,7 @@ d90bc51d77cb50b9b67204cc8f1f92dcb40c8964af0eeb76a0a83534735f6818  ma-nguon/web/u
 b2ea561c8dc84e1ae8940c1decf24f140b95e7b6dbdd92f7711b04e8b9c783d0  ma-nguon/web/ui/pzemold.webp
 d9525cd8ede57d72997e8acee9e665c4e526bde2b46db152dd6b147fa392290c  ma-nguon/web/ui/repo.html
 1cd9f1bd8c1e8d5f66831bb8771e49d5b3d19f06b739fbf3d9c2c48b5b67ca65  ma-nguon/web/ui/response.webp
-4b76303b74958972c1eb9854608973b5f40c53a954a906794b01057b51bc35ae  ma-nguon/web/ui/results.js
+ad1a7c8ae20332ed8f91325d43e483767d162627b26c2d82d8445d1bfdc755ff  ma-nguon/web/ui/results.js
 b2c0ca6b8a63bfd4e26e0fc7c7d2c6032f95996064b84f05f1b018f19995711f  ma-nguon/web/ui/sampling.webp
 88b7b2ab329aa9add279495b287658aececeaa7d7952ff3ba50958ec55311af4  ma-nguon/web/ui/schemeadc.webp
 c61e40d2c27af6457636235f4c7485a0cf7892721c292d96142452d6fa24e305  ma-nguon/web/ui/schemetft.webp
@@ -337,13 +340,14 @@ dfb8c691a9b8294bf8da47ba4049b8f2eb63d11d19143706dbecaceb0aa74301  ma-nguon/web/u
 f57d9bb66fc0e3a4d62c44595dfc2a1f5c93916ffb017e1b6377bbf5fd6d8b3d  ma-nguon/web/ui/tables.js
 de97c8c48bd662752da4ef7d0d9800751a1051a4bb2a315a23db153c7c18a558  ma-nguon/web/ui/tft.webp
 531f6cbd0fbf1be45f30e7afaf7d3ff4eb6f4f7fcb93771c02ccdaa66a46b3e1  ma-nguon/web/ui/training.webp
-b3f611d395e7c24b57fd53cc1c7a35547c4621c5f2bd397304af018a4f23e92c  ma-nguon/web/ui/ui.js
+82f80a359db5318e3de6014fd99b2fb7b05f28ab6053bd5deeee715393eb3d46  ma-nguon/web/ui/ui.js
 5e43ccf2d609e184bb9699dd903e1f418390b9d9a53beda4bd10237a7c787f79  ma-nguon/web/ui/usb.html
 dbf64d973b3987844df30992c93f47d24ac8935ee8c9b1e320942aeb1b367703  ma-nguon/web/ui/vietnamese.woff2
-0ad841dde797ddf8bd7c98d0309cf647e50f1ba8929abd6da6e53cb960688d4b  ma-nguon/web/ui/vmid.webp
+67ff054d5eb049e0b62e0be60e0e81628fc086e8cfbb8d9a2321ef9b84ec2cfe  ma-nguon/web/ui/vmid.webp
 006397d09723777e881d2a21a6eec4ec46ad9e7fc58f4fece779a41f2ac47a2f  ma-nguon/web/ui/voltage.webp
 887461dd06537b7adb651227646829a41bde5e381a7173232e03787d2cd2f519  ma-nguon/web/ui/wave.webp
 242ac18565e7213c7a66d1e9a9aca3f163618c0d6412c3f153d033e6bbfeb21e  ma-nguon/web/ui/wiring.webp
+fb442481a7ff9077cf7c0409db6b64703bcb22a34b7d6cdde77a36abfde671dc  ma-nguon/web/ui/zmpt.webp
 dbcc689268db861cdfe3bb4f57d9fda6033fbd8641a6d7b44e2e840f06f2c490  ma-nguon/web/upgrade-film-start.sql
 ea1756da4734a43bea0eeb5e7b51ecdb16471a8f2dea1b57be05eda4088faa34  ma-nguon/web/upgrade-film.sql
 bc21a864b0b2bc3e0ead82336b251d60afb6d1503325ab8d138925dcfcf0b8bc  ma-nguon/web/worker.mjs

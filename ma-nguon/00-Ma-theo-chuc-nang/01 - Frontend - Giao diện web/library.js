@@ -1,4 +1,4 @@
-// Frontend · Giao diện web   /   Bản 19/12   /   library.js
+// Frontend · Giao diện web   /   Bản 20/12   /   library.js
 // Danh mục hình, tải và cấu tạo. Các khóa được giao diện dùng để ghép tên, số trang và ảnh tương ứng.
 // Màn hình trình bày dữ liệu. Khi một giá trị sai, kiểm tra bản tin đầu vào trước khi thay đổi cách vẽ hoặc định dạng.
 // Khai báo tập trung số hình, tên, nhóm và trang báo cáo. Khi đánh lại số trang, cập nhật ánh xạ ở đây trước khi đóng gói.
@@ -6,7 +6,10 @@ const figures={
  wave:["2.1","Dạng sóng dòng điện của quạt và đèn","Thí nghiệm","Tải hoạt động riêng · tr. 9","ADC",9,"Dạng sóng dòng điện khi quạt và đèn lần lượt hoạt động riêng","887461dd06"],
  harmonic:["2.2","Phổ dòng điện của quạt và đèn","Thí nghiệm","Quạt nấc 2 và đèn LED · tr. 9","hài",9,"Phổ dòng khi chỉ bật quạt nấc 2 hoặc đèn","55f1310b5a"],
  block:["3.1","Sơ đồ khối VOLTIS","Sơ đồ","Kiến trúc hệ thống · tr. 13","USB MQTT ADC ESP32-S3",13,"Sơ đồ khối của thiết bị VOLTIS sử dụng bộ nhận dạng T18","09ce898d88"],
- vmid:["3.2","Mạch tạo VMID và đệm tín hiệu dòng","Sơ đồ","Bo R6 · tr. 15","MCP6002 khuếch đại cảm biến",15,"Mạch tạo VMID và tầng đệm tín hiệu dòng trên PCB R6","0ad841dde7"],
+ // Hai đường tín hiệu trên cùng bo R6. Số trang là số in trong hai bản báo cáo.
+ // Hình 3.2a và 3.2b có trang riêng. Hai trường cuối là chú thích và phần đầu mã băm của ảnh để trình duyệt tải đúng bản đã cập nhật.
+ zmpt:["3.2a","Kênh áp ZMPT101B đến V1","Sơ đồ","Bo R6 · tr. 14","TV1 J5 J3 R11 R3 C6 ZMPT_OUT ZMPT_ADC lọc RC TP4 điện áp cảm biến 1 kΩ 100 nF",14,"Kênh điện áp từ ZMPT101B đến đầu vào V1 của AD7606","fb442481a7"],
+ vmid:["3.2b","VMID và kênh dòng SCT013 đến V2","Sơ đồ","Bo R6 · tr. 15","MCP6022 TA1 U201A U201B J203 JP201 J3 C202 R204 R202 R203 CT_BIASED CT_OP_OUT CT_ADC R2 C5 TP5 lọc RC phân cực khuếch đại nguồn 1 kΩ 100 nF",15,"Mạch tạo VMID và kênh dòng từ SCT013 đến V2 của AD7606","67ff054d5e"],
  spi:["3.3","Giao tiếp SPI và chân GPIO","Sơ đồ","ESP32-S3 · tr. 16","AD7606 TFT SPI",16,"Chiều tín hiệu và các chân GPIO của ESP32-S3","84e7970ce2"],
  wiring:["3.4","Mạch động lực và vị trí biến dòng","Sơ đồ","Bản vẽ R6-04 · tr. 17","TA1 RCBO HL1 X1 FU1",17,"Sơ đồ nguyên lý mạch động lực và vị trí biến dòng TA1","242ac18565"],
  cabplan:["3.5","Bố trí tấm gá và ảnh tủ khi mở nắp","Sơ đồ","R6-01 và HA-05 · Lần sửa 05A · tr. 18","J302 PS1 TA1 TV1 QF1 X1 FU1 AD7606 ESP32-S3 cáp dẹt TFT",18,"Bản vẽ bố trí trên tấm gá và ảnh tủ đo khi mở nắp","de3c5c6f7e"],
@@ -45,8 +48,8 @@ const figures={
 const components={
  'so-do':['Sơ đồ khối','block',[
  [1.5,5,24.7,27,'Nguồn và điểm đo','X1 · Sau RCBO','Cầu đấu X1 phân phối điện cho tủ và ổ cắm bốn tải. Kẹp dòng chỉ đo nhánh đi tới ổ cắm.','wiring'],
- [31.3,2.2,30.7,14.9,'Điện áp','ZMPT101B · Kênh V1','Mô-đun lấy điện áp tại X1. T18 sử dụng pha điện áp làm mốc để so sánh các thành phần dòng.','cabinet'],
- [31.3,21.4,30.7,14.9,'Dòng điện','SCT013 · Kênh V2','Biến dòng bao quanh dây pha cấp cho bốn tải, nên dòng nuôi bo và đèn báo nằm ngoài phép đo.','cabplan'],
+ [31.3,2.2,30.7,14.9,'Điện áp','ZMPT101B · Kênh V1','Mô-đun lấy điện áp tại X1. T18 sử dụng pha điện áp làm mốc để so sánh các thành phần dòng.','zmpt'],
+ [31.3,21.4,30.7,14.9,'Dòng điện','SCT013 · Kênh V2','Biến dòng bao quanh dây pha cấp cho bốn tải, nên dòng nuôi bo và đèn báo nằm ngoài phép đo.','vmid'],
  [67.5,4.6,30.6,28.9,'Thu tín hiệu','R6 · AD7606','Mạch điều hòa tín hiệu đưa hai kênh vào AD7606. Hai kênh được lấy mẫu đồng thời ở 2.000 mẫu mỗi giây trên mỗi kênh.','board'],
  [1.9,46.2,96.2,11.9,'Xử lý tại tủ','ESP32-S3 · 4.000 cặp mẫu','Trong một lượt đo, vi điều khiển đọc 4.000 cặp điện áp và dòng điện qua SPI. Thời gian lấy mẫu danh định là 2 giây.','spi'],
  [1.9,63.5,47.7,15.5,'Đo điện','2.000 cặp cuối','VOLTIS tính điện áp và dòng hiệu dụng, công suất tác dụng, công suất biểu kiến và hệ số công suất cho cả nhánh.','measure'],
@@ -58,8 +61,8 @@ const components={
  'tu':['Trong tủ','cabinet',[
  [43,51,'Bo xử lý R6','Thu nhận và tính toán','Trên bo R6, ESP32-S3 nằm dọc bên phải. Cáp màn hình đi qua ESP32-S3 rồi cắm vào J302 ở mép dưới. AD7606 nằm bên trái ESP32-S3.','cabplan'],
  [23,51,'Nguồn PS1','AC/DC · 5 V','Bộ nguồn nhận điện tại X1 và cấp 5 V cho bo qua J201. Phần này nằm ngoài nhánh đo dòng.','wiring'],
- [32,65,'Biến dòng TA1','SCT013 · 20 A / 1 V','Kẹp xanh đo dòng tổng của ổ cắm bốn tải. Dòng cấp cho các phần tử trong tủ không đi qua kẹp.','wiring'],
- [32,76,'Cảm biến áp TV1','ZMPT101B','Tín hiệu điện áp tại X1 đi qua mô-đun cảm biến và tới đầu nối J5 của bo R6.','cabplan'],
+ [32,65,'Biến dòng TA1','SCT013 · 20 A / 1 V','Kẹp xanh đo dòng tổng của ổ cắm bốn tải. Dòng cấp cho các phần tử trong tủ không đi qua kẹp.','vmid'],
+ [32,76,'Cảm biến áp TV1','ZMPT101B','Tín hiệu điện áp tại X1 đi qua mô-đun cảm biến và tới đầu nối J5 của bo R6.','zmpt'],
  [48,72,'Cầu đấu X1','Phân phối nguồn','X1 là hai điểm điện L và N sau RCBO. Bộ nguồn, đèn báo và nhánh đo áp đều lấy điện tại đây.','wiring'],
  [57,74,'Cầu chì FU1','Nhánh đo áp','FU1 thuộc đường cấp điện cho mô-đun TV1. Vị trí trên ray DIN nằm cạnh RCBO.','wiring'],
  [66,75,'RCBO QF1','Đầu vào tủ','Thiết bị bảo vệ quá dòng và dòng dư nằm trước cầu đấu X1. Cảnh báo phần mềm độc lập với chức năng bảo vệ của QF1.','wiring'],
@@ -71,8 +74,8 @@ const components={
  [70,56,'Bộ chuyển đổi','AD7606 · J2 và J3','Bộ chuyển đổi 16 bit lấy mẫu đồng thời các kênh. Hệ thống dùng V1 cho điện áp và V2 cho dòng điện.','measure'],
  [92,25,'Màn hình và cảm ứng','J302 · SPI','Khi đọc xuôi chữ PTIT, J302 nằm ở cạnh phải. Khi lắp vào tủ, bo xoay 90° theo chiều kim đồng hồ nên J302 nằm ở cạnh dưới.','cabplan'],
  [16,90,'Cấp nguồn','J201 · 5 V DC','Đầu nối nhận nguồn 5 V từ PS1. Phần nguồn của tủ tách khỏi nhánh bốn phụ tải.','wiring'],
- [44,91,'Tín hiệu dòng','J203 · SCT013','Tín hiệu từ biến dòng được điều hòa trước khi chuyển sang kênh V2 của AD7606.','block'],
- [81,88,'Tín hiệu áp','J5 · ZMPT101B','Đầu nối với mô-đun đo áp. Tín hiệu điện áp được lấy đồng thời với tín hiệu dòng.','block']
+ [44,91,'Tín hiệu dòng','J203 · SCT013','Tín hiệu từ J203 đi qua C202. R204 đặt mức phân cực theo VMID. Tầng U201B và bộ lọc R2, C5 đưa tín hiệu đến TP5 và chân 3 của J3, nối với V2 của AD7606.','vmid'],
+ [81,88,'Tín hiệu áp','J5 · ZMPT101B','Chân 2 của J5 đưa tín hiệu qua R3 đến TP4 và chân 1 của J3, nối với V1 của AD7606. Tụ C6 nối từ nút sau R3 xuống GND.','zmpt']
  ]],
  'tft':['Màn hình TFT','tft',[
  [46,23,'Mã phụ tải','1010 · Ví dụ trên ảnh','Quạt ở nấc 1 và sạc laptop hoạt động. Đèn LED và máy sấy tắt. Bốn vị trí lần lượt là F, L, T và D.','bench'],
@@ -82,7 +85,7 @@ const components={
  ]]
 }
 const phases=[
- ['thu','Thu tín hiệu','measure','4.000 cặp mẫu trong 2 giây','AD7606 đọc đồng thời điện áp và dòng điện. Sau 32 khung khởi động, mỗi bản ghi có 4.000 cặp mẫu cách nhau 500 µs.','Nhánh đo điện dùng 2.000 cặp cuối. Nhánh nhận dạng dùng toàn bộ bản ghi để giữ thông tin về dạng sóng.','Bảng 3.1 · Hình 3.8'],
+ ['thu','Thu tín hiệu','measure','4.000 cặp mẫu trong 2 giây','AD7606 lấy mẫu đồng thời V1 và V2 ở thang ±5 V, 16 bit. ESP32-S3 đọc 8 từ mỗi khung qua SPI 1 MHz. Sau 32 khung khởi động, bo ghi 4.000 cặp mẫu cách nhau 500 µs.','Nhánh đo điện dùng 2.000 cặp cuối. Nhánh nhận dạng dùng toàn bộ bản ghi để giữ thông tin về dạng sóng.','Bảng 3.1 · Hình 3.8'],
  ['pho','Phân tích phổ','wave','Cùng điểm đo, khác dạng sóng','Quạt tạo ra dòng biến thiên khá đều. Đèn LED trong phép thử có các đỉnh dòng hẹp, lặp lại theo chu kỳ. Hai dạng sóng cho thấy vì sao chỉ nhìn công suất tổng có thể thiếu thông tin.','T18 lấy pha điện áp làm mốc chung. Biên độ và pha của các thành phần hài giúp phân biệt tải. Trục dọc của hai đồ thị dùng thang khác nhau.','Hình 2.1 · Mục 4.2'],
  ['nhan-dang','Nhận dạng từng lượt','flow','Tách ảnh hưởng của máy sấy','Khi bật nhiệt, máy sấy có thể chiếm phần lớn dòng của cả nhánh. T18 xét chế độ sấy từ hai thành phần đầu của phổ dòng và chọn cách xử lý tương ứng.','Bộ phân loại từng lượt, ký hiệu G4C, ước lượng trạng thái ban đầu của quạt, đèn, bộ sạc và máy sấy.','Mục 4.1 và 4.3'],
  ['hieu-chinh','Hiệu chỉnh nấc quạt','history','Khi nào cần xét lịch sử?','T18 đối chiếu các lượt trước có dạng điện áp tương tự. Khi đủ thông tin và điểm quạt gần ngưỡng, thuật toán có thể dịch ngưỡng để xét lại trạng thái quạt.','Ba chữ số của đèn, sạc và máy sấy được giữ nguyên. Khi vừa cấp nguồn, bộ nhớ còn trống nên kết quả có thể khác lúc đã đo liên tục.','Mục 4.5 · Hình 4.5'],

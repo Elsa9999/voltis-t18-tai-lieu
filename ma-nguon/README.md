@@ -2,6 +2,15 @@
 
 [Tra cứu HS-03](https://elsa9999.github.io/voltis-t18-tai-lieu/#hs-03) · [Bảng A.1](https://elsa9999.github.io/voltis-t18-tai-lieu/#bang-a.1) · [Kết quả thực nghiệm](https://elsa9999.github.io/voltis-t18-tai-lieu/#bang-5.10)
 
+## Hai kênh đo của bo R6
+
+| Hình | Đường tín hiệu | Trang in | Trang PDF |
+|---|---|---:|---:|
+| [3.2a · Kênh điện áp](https://elsa9999.github.io/voltis-t18-tai-lieu/#hinh-3.2a) | [ZMPT101B → TP4 → V1](../du-lieu/R6-ZMPT101B.png) | 14 | 28 |
+| [3.2b · Kênh dòng điện](https://elsa9999.github.io/voltis-t18-tai-lieu/#hinh-3.2b) | [SCT013 → mạch đệm → TP5 → V2](../du-lieu/R6-SCT013.png) | 15 | 29 |
+
+[Hai sơ đồ và điểm đo trên khổ A3](../du-lieu/VOLTIS-R6-Hinh-3-2.pdf) · [Bảng 3.1 về cấu hình thu mẫu](https://elsa9999.github.io/voltis-t18-tai-lieu/#bang-3.1)
+
 ## Cập nhật ngày 20/12/2026
 
 - [Mã có chú thích theo tám nhóm chức năng](00-Ma-theo-chuc-nang/) tách giao diện, máy chủ, SQL, firmware, mô hình, MATLAB, phép thử và công cụ đóng gói.
@@ -58,4 +67,4 @@ node --no-warnings quota-check.mjs
 
 Các hệ số và mã suy luận Python được giữ nguyên. Kho này không chứa các lượt ADC gốc, nhãn theo phiên hoặc bộ dữ liệu chia tập dùng trong phép thử đầy đủ. Mã huấn luyện, đối chiếu C++ và MATLAB cần các tệp đo cùng lịch phát lại trong hồ sơ riêng.
 
-Các tên đăng nhập được thay bằng tên minh họa. Thư viện gồm 32 hình và hai sơ đồ nguyên lý ở Phụ lục F. Các ảnh bàn thử 5.1 và 5.2 được trích từ phần hình của báo cáo, có chú thích của nhóm. Bản công khai không kèm thông tin xác thực, máy chủ đang dùng, cấu hình Wi-Fi hay khóa ký. Tệp `OtaTrust.h` sử dụng tên miền giả và để trống dữ liệu xác thực cập nhật từ xa. Đây là bản để đọc và kiểm tra ngoại tuyến. Muốn triển khai cần cấu hình thiết bị, dịch vụ, chứng thư và khóa riêng của nơi sử dụng.
+Các tên đăng nhập được thay bằng tên minh họa. Thư viện gồm 33 hình và hai sơ đồ nguyên lý ở Phụ lục F. Các ảnh bàn thử 5.1 và 5.2 được trích từ phần hình của báo cáo, có chú thích của nhóm. Bản công khai không kèm thông tin xác thực, máy chủ đang dùng, cấu hình Wi-Fi hay khóa ký. Tệp `OtaTrust.h` sử dụng tên miền giả và để trống dữ liệu xác thực cập nhật từ xa. Đây là bản để đọc và kiểm tra ngoại tuyến. Muốn triển khai cần cấu hình thiết bị, dịch vụ, chứng thư và khóa riêng của nơi sử dụng.

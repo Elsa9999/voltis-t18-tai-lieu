@@ -1,7 +1,7 @@
-// Frontend · Giao diện web   /   Bản 19/12   /   ui.js
+// Frontend · Giao diện web   /   Bản 20/12   /   ui.js
 // Tiện ích chọn phần tử, hiển thị số, đơn vị và ảnh dùng chung. Tập trung định dạng để cùng một số đo không bị diễn giải khác nhau ở hai trang.
 // Màn hình trình bày dữ liệu. Khi một giá trị sai, kiểm tra bản tin đầu vào trước khi thay đổi cách vẽ hoặc định dạng.
-import {figures} from '/library.js?fig=05a2'
+import {figures} from '/library.js?fig=r6-32ab'
 // Các hàm dùng chung giúp trang giới thiệu và màn hình sau đăng nhập dùng cùng tên hình, cách hiện đơn vị và biểu tượng.
 const by=id=>document.getElementById(id)
 const icon=k=>`<svg class="ico" aria-hidden="true"><use href="/icons.svg#${k}"/></svg>`

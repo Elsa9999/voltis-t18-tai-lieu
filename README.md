@@ -6,6 +6,15 @@ Một điểm đo dùng để nhận dạng trạng thái của quạt, đèn LE
 
 ## Bản ngày 20/12/2026
 
+### Hai kênh đo của bo R6
+
+| Hình | Đường tín hiệu | Trang in | Trang PDF |
+|---|---|---:|---:|
+| [3.2a · Kênh điện áp](https://elsa9999.github.io/voltis-t18-tai-lieu/#hinh-3.2a) | [ZMPT101B → TP4 → V1](du-lieu/R6-ZMPT101B.png) | 14 | 28 |
+| [3.2b · Kênh dòng điện](https://elsa9999.github.io/voltis-t18-tai-lieu/#hinh-3.2b) | [SCT013 → mạch đệm → TP5 → V2](du-lieu/R6-SCT013.png) | 15 | 29 |
+
+[Hai sơ đồ và điểm đo trên khổ A3](du-lieu/VOLTIS-R6-Hinh-3-2.pdf) · [Bảng 3.1 về cấu hình thu mẫu](https://elsa9999.github.io/voltis-t18-tai-lieu/#bang-3.1)
+
 [Mã theo chức năng](ma-nguon/00-Ma-theo-chuc-nang/) · [MATLAB](ma-nguon/matlab/) · [Web R14](ma-nguon/web/) · [Kiểm tra không tải và tải nhỏ](du-lieu/Kiem-tra-1912.md)
 
 Chương trình trên tủ tự đo khi khởi động. Web có thể nhắc qua Zalo khi máy sấy hoạt động lâu. Các phép thử sau báo cáo được tách riêng để đối chiếu với kết quả của T18.
@@ -15,7 +24,7 @@ Chương trình trên tủ tự đo khi khởi động. Web có thể nhắc qua
 | Nội dung cần tìm | Nơi tra cứu |
 |---|---|
 | HS-01 · Dữ liệu nhận dạng | [Tra từng tổ hợp phụ tải](https://elsa9999.github.io/voltis-t18-tai-lieu/#to-hop) và [bảng kết quả](du-lieu/) |
-| HS-02 · Phần cứng | [Bản vẽ và ảnh tủ đo](du-lieu/Hinh-3-5.png) · [Xem 32 hình theo số trang báo cáo](https://elsa9999.github.io/voltis-t18-tai-lieu/#hinh) |
+| HS-02 · Phần cứng | [Bản vẽ và ảnh tủ đo](du-lieu/Hinh-3-5.png) · [Xem 33 hình theo số trang báo cáo](https://elsa9999.github.io/voltis-t18-tai-lieu/#hinh) |
 | HS-03 · Mã nguồn | [Python, hệ số T18, ESP32-S3, web và chương trình đối chiếu](ma-nguon/) |
 | HS-04 · Kiểm tra đo điện | [21 cặp số đo ổn định](du-lieu/pzem-21.csv) và [phạm vi các lượt đã đo](du-lieu/pzem-68.csv) |
 | Tài liệu tham khảo | [46 nguồn bên ngoài và vị trí trích dẫn trong hai bản](https://elsa9999.github.io/voltis-t18-tai-lieu/#nguon) |

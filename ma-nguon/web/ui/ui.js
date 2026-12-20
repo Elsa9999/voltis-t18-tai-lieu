@@ -1,4 +1,4 @@
-import {figures} from '/library.js?fig=05a2'
+import {figures} from '/library.js?fig=r6-32ab'
 const by=id=>document.getElementById(id)
 const icon=k=>`<svg class="ico" aria-hidden="true"><use href="/icons.svg#${k}"/></svg>`
 const figureRef=f=>(f[0].startsWith('F.')?'Mục ':'Hình ')+f[0]
