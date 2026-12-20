@@ -29,6 +29,7 @@ struct Spectrum {
 // Allocate it outside the task stack. All arrays have fixed capacity.
 // Gate lives in internal RAM. Only the measuring task can take a slice.
 struct Lane {
+    void (*checkpoint)()=nullptr; // Optional callback for the compute task only.
     // 0 idle, 1 offered, 2 in progress, 3 last owner finishing.
     std::atomic<int> state{0};
     void* context=nullptr;
@@ -52,6 +53,7 @@ struct Lane {
 };
 struct Work{
     Lane* lane=nullptr;
+    void cooperate(){if(lane && lane->checkpoint)lane->checkpoint();}
     struct Split {
         C A[H],B[H],ph,term;
         int k,h,lo,hi;
@@ -115,9 +117,12 @@ struct Work{
         tail=cut;
         lane->start(this,prepareLast);
         while(t.k<cut)addSlice<true>();
+        cooperate();
         lane->stop();
         while(t.k<tail)addSlice<false>();
+        cooperate();
         while(t.k<N)addSlice<true>();
+        cooperate();
         for(int pass=0;pass<2;pass++){
             if(pass){
                 for(int h=0;h<H;h++){t.A[h]=C{};t.B[h]=C{};}
@@ -125,6 +130,7 @@ struct Work{
                 t.k=t.h=t.lo=0;t.hi=left;
                 lane->start(this,projection<false>);
                 for(int k=0;k<N;k++){
+                    if((k&511)==0)cooperate();
                     const R vk=v[k],ik=i[k];
                     for(int h=left;h<H;h++){
                         const C z=reuse[k][h];
@@ -133,13 +139,16 @@ struct Work{
                 }
                 lane->stop();t.doneSecond=t.k;
                 while(addSlice<false>()){}
+                cooperate();
             }
             for(int h=0;h<H;h++){t.A[h]*=2./N;t.B[h]*=2./N;}
             t.k=t.h=0;t.hi=1280;
             lane->start(this,residual);
             for(int k=1280;k<N;k++)subtract(k,0,H);
+            cooperate();
             lane->stop();t.doneSub+=t.k;
             while(subSlice()){}
+            cooperate();
         }
         for(int k=0;k<N;k++)wave[k]=reuse[k][0];
     }
@@ -174,6 +183,7 @@ struct Work{
         R sv=0,si=0,small=1e30,big=-1,lo=1e9,hi=-1e9;
         bool clipped=false,invalid=false;
         for(int k=0;k<N;k++){
+            if((k&511)==0)cooperate();
             R x=a[k].voltage,y=a[k].current;
             sv+=x;si+=y;lo=low(lo,x);hi=high(hi,x);
             clipped|=std::abs(x)>=32760.||std::abs(y)>=32760.;
@@ -186,6 +196,7 @@ struct Work{
         sv/=N;si/=N;
         R vsq=0;
         for(int g=0;g<20;g++){
+            cooperate();
             R s=0,ss=0;
             for(int r=0;r<200;r++){
                 int k=200*g+r;
@@ -210,6 +221,7 @@ struct Work{
         for(int it=0;it<2;it++){
             C acc{},at{};R den=tables.den;
             for(int k=0;k<N;k++){
+                if((k&511)==0)cooperate();
                 R t=timeAt(a,k)-1.,w=tables.w4000[k];
                 int dt=int(a[k].dt)-int(a[0].dt);
                 C z=(freq==50.&&dt>=-8&&dt<=2)?tables.centre[dt+8][k]:unit(-2*pi*freq*t);
@@ -222,6 +234,7 @@ struct Work{
         R amp=0;
         Spectrum z{};z.f=freq;
         for(int k=0;k<N;k++)wave[k]=unit(-2*pi*freq*timeAt(a,k));
+        cooperate();
         // Scheduling hint only. No decision depends on the size of the idle budget.
         // Fallback for every other signal is the original serial correlation path.
         if(lane && reuse && big>1000.){
@@ -233,6 +246,7 @@ struct Work{
             lane->start(this,projection<true>);
         }
         for(int g=0;g<20;g++){
+            cooperate();
             C b{};
             for(int r=0;r<200;r++){
                 int k=200*g+r;
@@ -295,6 +309,7 @@ struct Work{
         for(int pass=0;pass<2;pass++){
             C A[H]{},B[H]{};
             for(int k=0;k<N;k++){
+                if((k&511)==0)cooperate();
                 C w=wave[k];
                 if(pass && reuse){
                     for(int h=0;h<H;h++){
@@ -311,6 +326,7 @@ struct Work{
             }
             for(int h=0;h<H;h++){A[h]*=2./N;B[h]*=2./N;}
             for(int k=0;k<N;k++){
+                if((k&511)==0)cooperate();
                 C w=wave[k];
                 for(int h=0;h<H;h++){
                     if(reuse)w=reuse[k][h];
@@ -328,6 +344,7 @@ struct Work{
             first=33;
         }
         for(int g=first;g<100;g++){
+            cooperate();
             C a{},b[5]{};
             for(int j=0;j<40;j++)featureStep(a,b,40*g+j);
             featureSave(a,b,g);
@@ -367,6 +384,7 @@ struct Work{
     bool edges(const Spectrum& q,C (&out)[H]){
         R arg[20]{},prev=0,base=0,offset=0;
         for(int g=0;g<20;g++){
+            cooperate();
             C vr{},ir{};
             for(int j=0;j<200;j++){
                 int k=g*200+j;R w=tables.w200[j];vr+=wave[k]*(v[k]*w);ir+=wave[k]*(i[k]*w);
@@ -378,6 +396,7 @@ struct Work{
         }
         R M[3][5]{};
         for(int k=0;k<N;k++){
+            if((k&511)==0)cooperate();
             int g=(k-100)/200;
             R a=k<=100?arg[0]:k>=3900?arg[19]:arg[g]+(arg[g+1]-arg[g])*((k-100-200*g)/200.);
             wave[k]*=unit(-a);
@@ -388,6 +407,7 @@ struct Work{
         if(!solve(M))return false;
         C ref=unit(-std::arg(C(M[1][3],M[2][3])));
         for(int k=0;k<N;k++){
+            if((k&511)==0)cooperate();
             R w=(i[k]-(M[0][4]+wave[k].real()*M[1][4]+wave[k].imag()*M[2][4]))*taper(k)*root2/base;
             C u=wave[k]*ref,p=u;
             for(auto& a:out){a+=p*w;p*=u;}

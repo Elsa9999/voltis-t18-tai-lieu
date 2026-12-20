@@ -21,9 +21,9 @@ for f in sorted(ui.iterdir()):
         raise ValueError(f.name)
     files['/'+f.name] = text
 (base/'assets.mjs').write_bytes(('export const files='+json.dumps(files,ensure_ascii=False,separators=(',',':'))+';\n').encode('utf8'))
-for code in ['worker.mjs','archive.mjs','mqtt.mjs']:
+for code in ['worker.mjs','dryer.mjs','notify.mjs','archive.mjs','mqtt.mjs']:
     local=base/code
     if b'\r' in local.read_bytes(): local.write_bytes(local.read_text('utf8').encode('utf8'))
-hashes={f:hashlib.sha256((base/f).read_bytes()).hexdigest() for f in ('worker.mjs','archive.mjs','mqtt.mjs','assets.mjs')}
+hashes={f:hashlib.sha256((base/f).read_bytes()).hexdigest() for f in ('worker.mjs','dryer.mjs','notify.mjs','archive.mjs','mqtt.mjs','assets.mjs')}
 (base/'module_hash.json').write_bytes((json.dumps(hashes,indent=2)+'\n').encode('utf8'))
 print(len(files),'files',sum((base/f).stat().st_size for f in hashes),'bytes')

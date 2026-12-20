@@ -9,13 +9,14 @@ const source=read('worker.mjs').replace("import {connect} from 'cloudflare:socke
  .replace("'./mqtt.mjs'",JSON.stringify(new URL('mqtt.mjs',import.meta.url).href))
  .replace("'./archive.mjs'",JSON.stringify(new URL('archive.mjs',import.meta.url).href))
  .replace("'./assets.mjs'" ,JSON.stringify(new URL('assets.mjs',import.meta.url).href))
+ .replace(/'\.\/(dryer|notify)\.mjs'/g,(_,n)=>JSON.stringify(new URL(n+'.mjs',import.meta.url).href))
 const worker=(await import('data:text/javascript;base64,'+Buffer.from(source).toString('base64'))).default
 const d=new DatabaseSync(':memory:')
-d.exec(read('schema.sql'));d.exec(read('extension.sql'))
+d.exec(read('schema.sql'));d.exec(read('extension.sql'));d.exec(read('dryer.sql'))
 const USERS={prepare(sql){const q=d.prepare(sql);return {bind(...a){return{all:()=>({results:q.all(...a)}),first:()=>q.get(...a),run:()=>({meta:q.run(...a)})}},all:()=>({results:q.all()}),first:()=>q.get()}},batch:arr=>arr.map(q=>q.run())}
 const rand=()=>randomBytes(20).toString('hex')
 const owner='demoadmin',current=rand(),viewer=rand(),salt=rand()
-const env={USERS,LOGIN_SALT:salt,VERIFIER:createHash('sha256').update(salt+'|voltis|'+viewer).digest('hex'),ADMIN_HASH:salt+'.'+pbkdf2Sync(current,salt,100000,32,'sha256').toString('hex'),COOKIE_KEY:rand()}
+const env={USERS,LOGIN_SALT:salt,VERIFIER:createHash('sha256').update(salt+'|demoviewer|'+viewer).digest('hex'),ADMIN_HASH:salt+'.'+pbkdf2Sync(current,salt,100000,32,'sha256').toString('hex'),COOKIE_KEY:rand()}
 const origin='https://demo.invalid'
 async function call(path,cookie='',body,from=origin){
  const headers={cookie,origin:from}
@@ -26,6 +27,10 @@ async function call(path,cookie='',body,from=origin){
 async function check(status,...args){const r=await call(...args);assert.equal(r.status,status,args[0]+' '+r.status);return r}
 async function login(user,password){return(await check(200,'/login','',{user,password})).headers.get('set-cookie').split(';')[0]}
 if(process.argv.includes('ui')){
+ if(process.env.FAKE_PAIRED==='yes'){
+  d.exec("UPDATE dryer_config SET destination='dummy' WHERE id=1")
+  env.ZALO_HOOK='stub';env.ZALO_BOT='stub'
+ }
  console.log(JSON.stringify({current}))
  for await(const line of createInterface({input:process.stdin})){
   const {path,cookie,body}=JSON.parse(line)
@@ -36,6 +41,10 @@ if(process.argv.includes('ui')){
  const a=await login(owner,current),v=await login('demoviewer',viewer)
  const x={user:'test.opt',password:rand(),current,role:'collector',enabled:true,create:true}
  for(const path of ['/api/energy','/api/events','/api/settings','/api/users','/panel.js','/energy.js','/stream','/thu'])await check(401,path)
+ await check(401,'/api/dryer')
+ await check(403,'/api/dryer',v)
+ await check(200,'/api/dryer',a)
+ await check(200,'/api/dryer',a,{action:'code',rev:1})
  await check(403,'/api/settings',v,{current})
  await check(403,'/controls.js',v)
  await check(400,'/api/energy',v)

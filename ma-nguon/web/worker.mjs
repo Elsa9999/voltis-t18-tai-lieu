@@ -1,3 +1,5 @@
+import {monitor} from './dryer.mjs'
+import {manage,settings,receive} from './notify.mjs'
 import {saveTick,recorder,archive,events,readConfig,configure} from './archive.mjs'
 import {connect} from 'cloudflare:sockets'
 import {bridge,readCounter} from './mqtt.mjs'
@@ -47,7 +49,7 @@ async function verify(row,pwd,env){
   return eq(await seal(pwd,salt,env),expected)
  }
  if(row?.user==='demoviewer'){
-  const value=await digest(env.LOGIN_SALT+'|voltis|'+pwd)
+  const value=await digest(env.LOGIN_SALT+'|demoviewer|'+pwd)
   return eq(value,env.VERIFIER)
  }
  const [salt,expected]=env.ADMIN_HASH.split('.')
@@ -67,11 +69,11 @@ async function post(req,env,path){
   if(id)await db(env,'DELETE FROM tickets WHERE id=?',id).run()
   return reply(200,'','text/plain',cookie('',0))
  }
- if(!['/login','/api/users','/api/settings'].includes(path))return reply(404)
+ if(!['/login','/api/users','/api/settings','/api/dryer'].includes(path))return reply(404)
  if(!req.headers.get('Content-Length')||Number(req.headers.get('Content-Length'))>2400)return reply(400)
  let x
  try{x=await req.json()}catch{return reply(400)}
- if(!x||typeof x!=='object'||(path!=='/api/settings'&&!nameOk(x.user)))return reply(400)
+ if(!x||typeof x!=='object'||(path!=='/api/settings'&&path!=='/api/dryer'&&!nameOk(x.user)))return reply(400)
  const ip=req.headers.get('CF-Connecting-IP')||'other'
  if(path==='/login'){
   if(throttle(ip))return reply(429)
@@ -88,10 +90,12 @@ async function post(req,env,path){
  const auth=await session(req,env)
  if(!auth)return reply(401)
  if(auth.role!=='admin'||auth.user!==admin)return reply(403)
+ if(path==='/api/dryer'&&x.action==='code'&&!env.ZALO_HOOK)return json(200,await manage(env,x,tag,await ticket(req)))
  if(throttle('manage:'+ip))return reply(429)
  const owner=await lookup(env,admin)
  if(owner.rev!==auth.rev||!await verify(owner,x.current,env))return reply(403)
  attempts.delete('manage:'+ip)
+ if(path==='/api/dryer')return json(200,await manage(env,x,tag,await ticket(req)))
  if(path==='/api/settings'){
   const status=await configure(env,x)
   return status===200?json(200,await readConfig(env)):reply(status)
@@ -116,6 +120,15 @@ async function post(req,env,path){
 async function serve(req,env,ctx){
  const url=new URL(req.url),path=url.pathname,origin=req.headers.get('Origin')
  if(url.protocol!=='https:')return reply(400)
+ if(path==='/api/zalo-hook'&&req.method==='POST'){
+  const secret=req.headers.get('X-Bot-Api-Secret-Token')||''
+  if(!env.ZALO_HOOK||!env.ZALO_BOT||!/^[0-9a-f]{64}$/.test(secret)||!eq(secret,env.ZALO_HOOK))return reply(403)
+  if(Number(req.headers.get('Content-Length'))>131072)return reply(413)
+  let e
+  try{e=await req.json()}catch{return reply(400)}
+  if(e?.message)await receive(env,e)
+  return json(200,{ok:true})
+ }
  if(req.method==='POST')return post(req,env,path)
  if(req.method!=='GET')return reply(405)
  const asset=Object.hasOwn(files,path)&&!path.endsWith('.html')
@@ -125,6 +138,11 @@ async function serve(req,env,ctx){
   if(!auth)return reply(401)
   const data=path==='/api/energy'?await archive(env,url):path==='/api/events'?await events(env):await readConfig(env)
   return data?json(200,data):reply(400)
+ }
+ if(path==='/api/dryer'){
+  if(!auth)return reply(401)
+  if(auth.role!=='admin'||auth.user!==admin)return reply(403)
+  return json(200,await settings(env))
  }
  if(path==='/api/users'){
   if(!auth)return reply(401)
@@ -139,7 +157,16 @@ async function serve(req,env,ctx){
   server.accept()
   try{
    const tcp=connect({hostname:env.HOST,port:8883},{secureTransport:'on'})
-   bridge(tcp,server,env.READER_PASSWORD,auth.expiry,async()=>!!await session(req,env),recorder(env)).catch(()=>{try{server.close(1011)}catch{}})
+   const record=recorder(env)
+   const observe=async val=>{
+    const cfg=await record(val)
+    if(val.kind==='sample'){
+     const d=await monitor(env,val)
+     if(d)server.send(JSON.stringify(d))
+    }
+    return cfg
+   }
+   bridge(tcp,server,env.READER_PASSWORD,auth.expiry,async()=>!!await session(req,env),observe).catch(()=>{try{server.close(1011)}catch{}})
   }catch{server.close(1011)}
   return new Response(null,{status:101,webSocket:client})
  }
@@ -186,13 +213,19 @@ function file(path,isPublic){
 }
 export default {
  async scheduled(event,env,ctx){
-  let m=null, outcome='timeout'
+  let saved=false,outcome='timeout'
   try{
    const tcp=connect({hostname:env.HOST,port:8883},{secureTransport:'on'})
-   m=await readCounter(tcp,env.READER_PASSWORD)
-   if(m)outcome='ok'
+   await readCounter(tcp,env.READER_PASSWORD,23000,async (m,first)=>{
+    if(first){
+     await saveTick(env,event.scheduledTime,m,'ok')
+     saved=true
+    }
+    const d=await monitor(env,m)
+    return d?.filmUntil>Date.now()
+   })
   }catch{outcome='unavailable'}
-  await saveTick(env,event.scheduledTime,m,outcome)
+  if(!saved)await saveTick(env,event.scheduledTime,null,outcome)
  },
  async fetch(req,env,ctx){
  try{return await serve(req,env,ctx)}catch{

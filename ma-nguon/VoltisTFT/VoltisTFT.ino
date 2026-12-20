@@ -18,6 +18,7 @@ static bool r7Frames = false;
 
 
 static scada::Sample hmiPending;
+static voltis_dryer::Timer dryerTimer;
 #include "DirectMqtt.h"
 
 
@@ -217,14 +218,14 @@ void printFrame(const int32_t (&codes)[8]) {
 }
 
 void printHelp() {
-  Serial.println("R6_TFT_SCENE_RGB AD7606_TFT_DIRECT_MQTT PZEM_GAINS_UPDATED PHASE_UNCHANGED ADC_PAUSED");
+  Serial.println("R6_TFT_SCENE_RGB AD7606_TFT_DIRECT_MQTT PZEM_GAINS_UPDATED PHASE_UNCHANGED AUTO_AT_BOOT");
   Serial.println("\nAD7606 SPI check - ESP32-S3 / HW-AD7606-F4");
   Serial.println("R1=10k; R2 empty; +5V=5V; VIO=3.3V; RAGE/OS0/OS1/OS2=GND.");
   Serial.println("RD=12 DB7=13 CS=4 RST=5 CVA+CVB=6 BUSY=7 FRST=10.");
   Serial.println("100kHz SPI MODE2; read all 8 channels; slow 20 frames/s.");
   Serial.println("No MOSI. DB8 unused: leave open. Ground unused DB pins per README.");
   Serial.println("V3..V8 grounded as assembled; V1/V2 depend on the connected analog front-end. ADC-input volts are not calibrated mains volts/amps.");
-  Serial.println("Commands: s=start AFTER measured AVCC/VIO; p=pause/high-Z; r=reset while running; h=help. Zero data alone is not PASS.");
+  Serial.println("Commands: auto on boot; p=pause/high-Z before USB service; a=toggle auto; s=diagnostic AFTER measured AVCC/VIO; r=reset while running; h=help. Zero data alone is not PASS.");
   Serial.println("b=bounded 2 s RAM burst, target 2000 slots/s, SPI 1 MHz; discard 32 warmup reads; CSV dump after ADC IO release.");
   Serial.println("Diagnostic: d=hold ADC RESET HIGH for DC probe; l=hold RESET LOW; p=release. Auto-release after 300 s. No conversions in HOLD.");
   Serial.println("Diagnostic: c=hold CONVST HIGH (one rising edge); v=hold CONVST LOW. Startup bootstrap pulse is always discarded.");
@@ -360,6 +361,7 @@ void printCurrentMeter(uint16_t count, uint16_t valid, uint16_t skipped, uint16_
 
 
 #include "NoLoadMeter.h"
+static no_load_meter::Filter zeroFilter;
 #include "VoltisDisplay.h"
 #include "T18Board.h"
 static t18_live::Session* liveT18=nullptr;
@@ -420,7 +422,21 @@ void printNilm(uint16_t count,uint16_t valid,uint16_t skipped,uint16_t warmupErr
            (ch==1 ? signal_polarity::kCurrent : 1);
    }
  }
- no_load_meter::finalize(hmiPending);
+ // One finalized sample feeds display, trend, telemetry and Wh. No second ADC capture.
+ zeroFilter.finalize(hmiPending,nilmnet::endUs,tracking && good,[&](){
+   return power_meter::measure(burstSamples,count,true);
+ });
+ // Monitor the accepted output only. This does not change input samples,
+ // power calibration, or any training or inference state.
+ bool dryerOk=good && hmiPending.currentOK && hmiPending.electricalOK &&
+    hmiPending.aiOK && hmiPending.accepted==15 && hmiPending.boardModel &&
+    bool(hmiPending.on&8u)==(hmiPending.inferredDryerMode>0);
+ if(dryerOk && tracking){
+   for(unsigned n=0;n<count && dryerOk;++n)for(unsigned ch=0;ch<2;++ch){
+     const auto a=burstSamples[n].codes[ch];if(a>=32760||a<=-32760)dryerOk=false;
+   }
+ }
+ hmiPending.dryerClock=dryerTimer.add(nilmnet::endUs,tracking, dryerOk,hmiPending.inferredDryerMode,hmi.dryTrial,millis());
  if (!holdDisplay) {
    hmi.tick(millis());hmi.ingest(hmiPending);
    if ((!verbose || packedNormalTft) && !hmiFrozen && hmiDirect.ready()) {
@@ -604,7 +620,7 @@ void captureBurst(bool dumpCsv=true,bool packed=false) {
 #include "Pipeline.h"
 extern "C" bool verifyRollbackLater(){return true;}
 void setup() {
-  // ADC lines stay high-impedance until the host explicitly sends 's'.
+  // Keep the ADC pins released until the first locally authorized capture.
   releaseAdcPins();
   #if ARDUINO_USB_MODE && ARDUINO_USB_CDC_ON_BOOT
   Serial.setTxBufferSize(4096);
@@ -612,7 +628,7 @@ void setup() {
   Serial.begin(115200);
   const uint32_t serialStart = millis();
   while (!Serial && static_cast<uint32_t>(millis() - serialStart) < 2500) delay(10);
-  Serial.println("R6_TFT_SCENE_RGB AD7606_TFT_DIRECT_MQTT PZEM_GAINS_UPDATED PHASE_UNCHANGED ADC_PAUSED");
+  Serial.println("R6_TFT_SCENE_RGB AD7606_TFT_DIRECT_MQTT PZEM_GAINS_UPDATED PHASE_UNCHANGED AUTO_AT_BOOT");
   printHelp();
   Serial.println("R7_FAST_USB: Y enables phase frames, y disables.");
   Serial.println("USB_RAW_PACKED_V1; u probes capability, f reads packed, ~ starts experimental rolling TFT.");
@@ -628,10 +644,16 @@ void setup() {
   if(plan)power_meter::plan()=new(plan)power_meter::Plan;
   else Serial.println("FFT_BUFFER_UNAVAILABLE");
   release_ota::offers=xQueueCreate(1,sizeof(release_ota::Offer));
-  hmi.autoMonitor=false;hmi.captureRequested=false;
+  // Start once, after local resources and touch calibration have been checked.
+  // Never wait for Wi-Fi. A later pause on the TFT or USB must stay in effect.
+  const bool localReady=liveT18 && nilm_runtime::psramPassed && burstSamples &&
+                        power_meter::storage() && hmiDirect.ready() && scene_worker::worker;
+  if(localReady && !hmi.autoMonitor)hmi.act(scada::AUTO);
+  Serial.printf("VOLTIS_AUTO_BOOT enabled=%d interval=%d\n",int(hmi.autoMonitor),hmi.settings.interval);
   Serial.printf("BURST_BUFFER bytes=%u allocated=%d external_requested=%d\n",unsigned(BURST_SLOTS*sizeof(BurstSample)),int(burstSamples!=nullptr),int(psramFound()));
   nilmnet::begin(nilm_runtime::psramPassed && burstSamples!=nullptr);
-  Serial.println("SCADA_BACKLIGHT,DC_HIGH,NO_PWM,ADC_PAUSED_FOR_CHECK");
+  Serial.println("VOLTIS_DRYER_V2 heat_modes=3-6 time_only=1 levels_sec=300,600,900 repeat_sec=180");
+  Serial.println("SCADA_BACKLIGHT,DC_HIGH,NO_PWM");
   Serial.println("SCADA_READY,ST7789,DIRECT_TOUCH,CALIBRATION_REQUIRED_UNLESS_VERIFIED_MAP");hmiStatus();
   esp_ota_img_states_t imageState;
   if(esp_ota_get_state_partition(esp_ota_get_running_partition(),&imageState)==ESP_OK &&
@@ -645,7 +667,7 @@ void setup() {
 }
 
 void loop() {
-  if(!hmi.autoMonitor)nilmnet::energy.cut();
+  if(!hmi.autoMonitor){zeroFilter.cut();nilmnet::energy.cut();dryerTimer.cut();hmi.dryTrial.clear();}
   if(r7_rolling::running){
     hmiLoop();
     while(Serial.available() && (Serial.peek()==13||Serial.peek()==10))Serial.read();
@@ -727,7 +749,7 @@ void loop() {
       continue;
     }
     if(command=='!'){if(liveT18)liveT18->reset();statusT18();continue;}
-    if (command == '?'){nilmnet::diagnose();statusT18();hmiStatus();Serial.printf("TFT_BURST_ANIMATION,ready=%d,last_frames=%lu\n",scene_worker::worker!=nullptr,(unsigned long)scene_worker::lastFrames);}
+    if (command == '?'){Serial.printf("DRYER_R10 heat_modes=3-6 cool=%d armed=%d known=%d test=%d seconds=%lu stage=%u\n",int(hmi.sample.dryerClock.cool),int(hmi.dryTrial.armed),int(hmi.sample.dryerClock.known),int(hmi.sample.dryerClock.quick),(unsigned long)hmi.sample.dryerClock.seconds,unsigned(hmi.sample.dryerClock.level()));nilmnet::diagnose();statusT18();hmiStatus();Serial.printf("TFT_BURST_ANIMATION,ready=%d,last_frames=%lu\n",scene_worker::worker!=nullptr,(unsigned long)scene_worker::lastFrames);}
     else if (command == 'z'){hmiFrozen=!hmiFrozen;Serial.printf("SCADA_FREEZE,%d\n",hmiFrozen);}
     else if (command == 'k'){hmi.autoMonitor=false;hmi.captureRequested=false;releaseAdcPins();hmiDirect.restart();}
     else if (command == 'n'||command == 'e'){Serial.println("FOCUS_SCAN_DISABLED: use direct touch after calibration");}

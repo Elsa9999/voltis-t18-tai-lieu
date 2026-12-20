@@ -79,8 +79,14 @@ export function gate(){
        (e.pairs>total.pairs&&e.covered_us===total.covered_us)))return {kind:'invalid'}
     energy=total={wh:e.wh,covered_us:e.covered_us,gaps:e.gaps,pairs:e.pairs}
   }else if(total){return {kind:'invalid'}}
+  let dryRun
+  if(Object.hasOwn(p,'dryer_run')){
+    const d=p.dryer_run
+    dryRun=Array.isArray(d)&&d.length===2&&d.every(uint)&&levels&&
+      (levels[3]==='0'?d[0]===0&&d[1]===0:d[0]>0&&d[1]<=4294967)?d:null
+  }
   boot=id;seq=p.sequence;ts=t
-  return {kind:'sample',t,seq,boot:id,version:version[1],values,loads,levels,energy}
+  return {kind:'sample',t,seq,boot:id,version:version[1],values,loads,levels,energy,...(dryRun===undefined?{}:{dryRun}),...(p.dryer_test===true&&dryRun?.[0]>0&&dryRun[1]<90?{dryTest:true}:{})}
  }
 }
 export async function bridge(socket,ui,pwd,expires,active,observe){
@@ -163,13 +169,16 @@ export async function bridge(socket,ui,pwd,expires,active,observe){
  }finally{end('unavailable')}
 }
 
-// A separate, short-lived MQTT session per cron tick. No browser or session cookie.
+// Outside demo mode, stop after a single checkpoint. While the admin explicitly
+// requests a 45s demo keep listening across the next cron boundary.
 // Accept only a live counter from the authenticated T18 telemetry topic.
-export async function readCounter(socket,pwd,timeoutMs=23000){
+export async function readCounter(socket,pwd,timeoutMs=23000,observe=null,spanMs=68000){
  const w=socket.writable.getWriter(), r=socket.readable.getReader(),check=gate()
- let phase=0,found=null,timer
+ let phase=0,found=null,timer,done=false,finish
+ const begin=Date.now()
+ const deadline=new Promise(resolve=>{finish=()=>{done=true;resolve(found)}})
  const parse=unpack(async (type,b)=>{
-  if(found)return
+  if(done)return
   if(type===32&&phase===0){
    if(b.length!==2||b[1]!==0)throw Error('connect')
    phase=1
@@ -185,17 +194,24 @@ export async function readCounter(socket,pwd,timeoutMs=23000){
   if(qos>1||!n||n+2+2*qos>=b.length)return
   if(qos)await w.write(packet(64,[b[2+n],b[3+n]]))
   if(type&1)return
+  let m
   try{
    if(dec.decode(b.slice(2,n+2))!==topics[1])return
-   const body=JSON.parse(dec.decode(b.slice(2+n+2*qos)))
-   const m=check(topics[1],body)
-   if(m?.kind==='sample'&&m.version==='T18'&&m.energy)found=m
-  }catch{}
+   m=check(topics[1],JSON.parse(dec.decode(b.slice(2+n+2*qos))))
+  }catch{return}
+  if(m?.kind!=='sample'||m.version!=='T18'||!m.energy||done)return
+  const first=!found
+  if(first){
+   found=m
+   clearTimeout(timer)
+   if(observe)timer=setTimeout(finish,Math.max(0,spanMs-(Date.now()-begin)))
+  }
+  if(!observe||!await observe(m,first))done=true
  })
  const take=async()=>{
   await socket.opened
-  await w.write(packet(16,[...str('MQTT'),4,194,0,45,...str('vts-'+crypto.randomUUID().slice(0,16)),...str('demo-reader'),...str(pwd)]))
-  while(!found){
+  await w.write(packet(16,[...str('MQTT'),4,194,0,90,...str('vts-'+crypto.randomUUID().slice(0,16)),...str('demo-reader'),...str(pwd)]))
+  while(!done){
    const p=await r.read()
    if(p.done)throw Error('disconnected')
    await parse(p.value)
@@ -204,7 +220,8 @@ export async function readCounter(socket,pwd,timeoutMs=23000){
  }
  socket.closed.catch(()=>{})
  try{
-  return await Promise.race([take(),new Promise(resolve=>{timer=setTimeout(()=>resolve(null),timeoutMs)})])
+  timer=setTimeout(finish,timeoutMs)
+  return await Promise.race([take(),deadline])
  }finally{
   clearTimeout(timer)
   socket.close().catch(()=>{})

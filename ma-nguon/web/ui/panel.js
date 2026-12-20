@@ -2,7 +2,7 @@ import {by,cell,time,icon,download,label} from '/ui.js'
 import {loads,codes,photos,options} from '/library.js'
 import {energyUI,powerPlot,duration} from '/energy.js'
 const names={'giam-sat':'Giám sát','dien-nang':'Điện năng','phu-tai':'Phụ tải','canh-bao':'Cảnh báo'}
-const signalText={waiting:'Đang kết nối dịch vụ giám sát.',broker:'Đã kết nối MQTT. Chờ số đo từ tủ.',status:'Tủ đã nối mạng. Bật Tự đo trên TFT để xem số liệu.',offline:'Tủ đo đã ngắt kết nối.',auth:'MQTT chưa xác thực được tài khoản đọc.',permission:'Tài khoản MQTT chưa được phép nhận bản tin.',invalid:'Bản tin đo chưa đạt điều kiện kiểm tra.',stale:'Thời gian bản tin không hợp lệ. Kiểm tra đồng hồ của tủ.',mismatch:'Phiên bản thiết bị chưa tương thích.',unavailable:'Mất kết nối MQTT. Trang sẽ tự nối lại.',silent:'Đã 30 giây chưa có số đo. Kiểm tra Wi-Fi và Tự đo trên TFT.',old:'Đã quá 15 giây chưa có mẫu mới. Kiểm tra Tự đo trên TFT.',ok:'Nhận lại được số đo hợp lệ.'}
+const signalText={waiting:'Đang kết nối dịch vụ giám sát.',broker:'Đã kết nối MQTT. Chờ số đo từ tủ.',status:'Tủ đã nối mạng. Đang chờ số đo đầu tiên.',offline:'Tủ đo đã ngắt kết nối.',auth:'MQTT chưa xác thực được tài khoản đọc.',permission:'Tài khoản MQTT chưa được phép nhận bản tin.',invalid:'Bản tin đo chưa đạt điều kiện kiểm tra.',stale:'Thời gian bản tin không hợp lệ. Kiểm tra đồng hồ của tủ.',mismatch:'Phiên bản thiết bị chưa tương thích.',unavailable:'Mất kết nối MQTT. Trang sẽ tự nối lại.',silent:'Chưa có số đo trong 30 giây. Kiểm tra Wi-Fi và xem tủ có tạm dừng đo không.',old:'Đã quá 15 giây chưa có mẫu mới. Kiểm tra kết nối và trạng thái đo trên tủ.',ok:'Nhận lại được số đo hợp lệ.'}
 const nav=()=>document.body.dataset.route
 const put=(id,text)=>{const node=by(id);if(node.textContent!==text)node.textContent=text}
 const closed={waiting:'Chờ kết nối',broker:'Chờ số đo',status:'Chờ số đo',offline:'Mất kết nối',auth:'Lỗi xác thực',permission:'Thiếu quyền',invalid:'Lỗi đo',stale:'Sai thời gian',mismatch:'Khác phiên bản',unavailable:'Đang nối lại',silent:'Không có mẫu',old:'Mẫu đã cũ'}
@@ -99,10 +99,11 @@ const num=(x,i)=>cell(x,i===1?1:3)
 function conditions(){
  const m=fresh(),s=state()
  const overs=watches.filter(([,i,key])=>high(m,i,key))
- const count=overs.length+(!['ok','broker','status','waiting'].includes(s)?1:0)
+ const alarm=paintDry(m)
+ const count=overs.length+Number(!!alarm)+(!['ok','broker','status','waiting'].includes(s)?1:0)
  document.querySelectorAll('.warn-count').forEach(el=>{el.hidden=!count;el.textContent=String(count)})
- by('overLimit').hidden=!overs.length||nav()==='canh-bao'
- if(overs.length)by('overLimit').querySelector('span').textContent=overs.map(([,i,key,k,u])=>`${k} ${num(m.values[i],i)} ${u} vượt ngưỡng ${cfg[key].toLocaleString('vi-VN')} ${u}`).join(' · ')
+ by('overLimit').hidden=(!overs.length&&!alarm)||nav()==='canh-bao'
+ if(overs.length||alarm)by('overLimit').querySelector('span').textContent=overs.map(([,i,key,k,u])=>`${k} ${num(m.values[i],i)} ${u} vượt ngưỡng ${cfg[key].toLocaleString('vi-VN')} ${u}`).concat(alarm||[]).join(' · ')
  if(nav()!=='canh-bao')return
  put('monitorTime',m?'Số đo lúc '+time(m.t)+' · Mẫu '+m.seq:'Chờ số đo hợp lệ để kiểm tra ngưỡng.')
  const card=(i,n,b,p,c)=>`<article class="paper" data-cond="${c}"><div>${icon(i)} ${n}</div><strong>${b}</strong><p class="fine">${p}</p></article>`
@@ -122,8 +123,12 @@ function showLog(){
  if(recordError)line('Chưa thể cập nhật nhật ký. Hãy kiểm tra kết nối và bấm Tải lại.')
  if(!selected.length&&!recordError)line(recordTime?'Chưa ghi nhận sự kiện trong mục này.':'Đang đọc nhật ký…')
  for(const r of selected){
-  const watch=watches.find(([k])=>k===r.kind),ok=r.code==='ok'
+  const watch=watches.find(([k])=>k===r.kind),ok=['ok','cool','trial_end'].includes(r.code)
   let name='Tín hiệu',info=signalText[r.code]||'Thay đổi kết nối'
+  if(r.kind==='dryer'){
+   name='Máy sấy'
+   info=({ok:'Đã tắt',film:'Nhắc khi quay video',cool:'Đã chuyển sang gió mát',trial_end:'Kết thúc thử',gap:'Gián đoạn theo dõi',early:'Nhắc kiểm tra',rest:'Nhắc cho máy nghỉ',urgent:'Cần kiểm tra ngay',repeat:'Nhắc lại'})[r.code]+' · '+(r.rev===3?'demo '+r.value+' giây':r.rev===2?'thử '+r.value+' giây':(r.rev?'ước tính ':'')+Math.floor(r.value/60)+' phút')+(r.bound?' · '+options[3][r.bound]:'')
+  }
   if(watch){
    const [,i,,n,u]=watch
    name=n
@@ -166,6 +171,12 @@ function stream(){
   let m
   try{m=JSON.parse(ev.data)}catch{return}
   if(m.kind==='expired')return expire()
+  if(m.kind==='dryer'){
+   const changed=m.stage>0&&(!dry?.stage||dry.stage!==m.stage)
+   dry=m;filmUntil=m.filmUntil||0;render()
+   if(changed&&nav()==='canh-bao'){loadLog();setTimeout(()=>by('drySettings')?.dispatchEvent(new Event('refreshFilm')),500)}
+   return
+  }
   if(m.kind==='settings')return updateConfig(m.config)
   if(m.kind==='storage'){storing=m.ok;info(storing?'':'Vẫn xem được số đo trực tiếp. Lịch sử điện năng và cảnh báo đang gián đoạn.');return}
   const before=state(),prior=last
@@ -260,6 +271,121 @@ window.addEventListener('voltis:route',route)
 const resize=new ResizeObserver(()=>{if(nav()==='giam-sat')render(true);if(nav()==='dien-nang')energy.paint()})
 resize.observe(by('chart').parentNode);resize.observe(by('barPlot'))
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){render(true);energy.refresh();loadLog()}})
+let dry=null,demoIndex=0,filmUntil=0
+const dryTexts=['Đang tính thời gian dùng nhiệt.','Kiểm tra xem máy có bị bỏ quên.','Hãy tắt và cho máy nghỉ.','Kiểm tra ngay và tắt máy nếu không sử dụng.']
+function paintDry(m){
+ const d=m&&dry?.boot===m.boot&&dry.seq===m.seq?dry:null
+ const film=filmUntil>Date.now()
+ by('filmStatus').hidden=!film
+ if(film)put('filmStatus','QUAY VIDEO · Đến '+new Date(filmUntil).toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Ho_Chi_Minh'})+' · Tất cả 6 chế độ')
+ const t=by('filmToggle')
+ if(t){
+  t.dataset.dry=film?'filmOff':'filmOn'
+  put('filmToggle',film?'Tắt quay video':'Bật quay video · 60 phút')
+ }
+ const cool=d?.status==='cool'
+ const on=d?.status==='on',n=on?d.seconds:0,level=on?d.stage:0
+ const clock=Math.floor(n/60)+':'+String(n%60).padStart(2,'0')
+ if(film){
+  const live=on&&d.filmUntil===filmUntil,raised=live&&level
+  by('dryer').dataset.level=raised?1:0
+  put('dryMode',live?options[3][d.mode]:d?.status==='off'?'Đang tắt':'Chờ số đo từ tủ')
+  put('dryTime',live?clock:'—')
+  by('dryBar').max=45;by('dryBar').value=live?n:0
+  by('dryBar').setAttribute('aria-label','Thời gian chạy đến mốc 45 giây')
+  put('dryAdvice',raised?'Máy sấy đã chạy đủ 45 giây. Hãy kiểm tra và tắt khi không sử dụng.':live?'Đang đếm thời gian chạy liên tục.':'Tủ tự đo sau khi cấp nguồn. Không cần bấm Thử 45 giây.')
+  put('dryNote','Một tin Zalo mỗi lượt, kể cả gió mát. Web chờ số đo xác nhận sau mốc 45 giây. Tủ không tự ngắt.')
+  return raised?'Demo · Máy sấy chạy đủ 45 giây. Hãy kiểm tra.':''
+ }
+ by('dryBar').setAttribute('aria-label',d?.quick?'Thử 45 giây':'Thời gian dùng nhiệt')
+ by('dryer').dataset.level=level
+ put('dryTime',on?clock:'—')
+ put('dryMode',cool?options[3][d.mode]+' · Không nhắc':on?(d.quick?'THỬ · ':'')+options[3][d.mode]+(d.estimated?' · Ước tính từ bản tin MQTT':' · Bộ đếm trên tủ'):d?.status==='off'?'Đang tắt':'Chưa có dữ liệu xác nhận')
+ by('dryBar').max=d?.quick?45:900
+ by('dryBar').value=n
+ put('dryAdvice',cool?'Gió mát chỉ nhắc khi bật quay video trên web hoặc thử trên tủ.':on?(d.quick&&!level?'Đang thử cảnh báo.':dryTexts[level]):d?.status==='off'?'Bắt đầu tính khi máy sấy dùng nhiệt (chế độ 3–6).':'Đang chờ số đo tự động từ tủ.')
+ put('dryNote',d?.quick?'Thử một lượt · Nhắc ở giây 15, 30 và 45. Giữ trang mở để nhận tin Zalo ở hai mốc cuối. Tủ không tự ngắt.':'Khi dùng nhiệt, nhắc ở phút '+(d?.first||dry?.first||5)+', 10, 15 rồi mỗi 3 phút. Đây là mốc nhắc của VOLTIS. Tủ không đo nhiệt độ và không tự ngắt điện.')
+ return level?(d?.quick?'Thử · ':'')+'Máy sấy '+clock+' · '+dryTexts[level]:''
+}
+by('dryDemo').onclick=()=>{
+ demoIndex=(demoIndex+1)%4
+ put('dryExample',demoIndex?'Mô phỏng · '+[0,dry?.first||5,10,15][demoIndex]+' phút · '+dryTexts[demoIndex]:'')
+ put('dryDemo',['Chạy mô phỏng','Đến phút 10','Đến phút 15','Đóng mô phỏng'][demoIndex])
+}
+if(by('drySettings')){
+ let rev,at,hook,watchPair
+ const buttons=Array.from(document.querySelectorAll('[data-dry]'))
+ const toggle=b=>buttons.forEach(el=>el.disabled=b)
+ function paintQuota(cfg){
+  const end=cfg.raisedUntil?new Date(cfg.raisedUntil-1).toLocaleDateString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'}):''
+  put('filmQuota','Trong 24 giờ gần nhất, còn '+cfg.trialLeft+'/'+cfg.trialLimit+' lượt thử và quay video, '+cfg.alarmLeft+'/'+cfg.alarmLimit+' lượt cảnh báo.'+(end?' Hạn mức tăng đến hết ngày '+end+' (giờ Việt Nam).':''))
+ }
+ async function refreshDry(){
+  toggle(true)
+  const cfg=await request('/api/dryer')
+  rev=cfg.rev
+  filmUntil=cfg.filmUntil||0
+  paintQuota(cfg)
+  paintDry(fresh())
+  hook=cfg.hook
+  by('dryToken').closest('label').hidden=hook
+  if(hook)put('dryCode','Nhập mật khẩu quản trị rồi bấm Lấy mã ghép. Gửi mã trong chat riêng với Bot Voltis.')
+  if(cfg.linked)clearInterval(watchPair)
+  by('dryFirst').value=cfg.first
+  by('dryPair').hidden=cfg.linked
+  for(const el of buttons)el.hidden=hook&&el.dataset.dry==='link'?true:el.dataset.dry==='first'?false:['code','link'].includes(el.dataset.dry)?cfg.linked:!cfg.linked
+  by('filmToggle').hidden=!cfg.linked
+  const last=cfg.last
+  put('dryLink',cfg.linked?'Đã ghép Zalo'+(last?' · '+(last.test?'Tin thử':'Cảnh báo')+' '+new Date(last.at).toLocaleString('vi-VN')+' · '+({sent:'Zalo đã tiếp nhận',pending:'Đang gửi',failed:'Gửi lỗi'})[last.state]:''):'Chưa ghép Zalo')
+  toggle(false)
+ }
+ const quotaPanel=by('drySettings')
+ function updateQuota(){
+  if(quotaPanel.open&&!document.hidden&&nav()==='canh-bao'&&!stop)quotaPanel.dispatchEvent(new Event('refreshFilm'))
+ }
+ quotaPanel.addEventListener('toggle',updateQuota)
+ document.addEventListener('visibilitychange',updateQuota)
+ setInterval(updateQuota,60000)
+ quotaPanel.addEventListener('refreshFilm',async()=>{
+  try{
+   const cfg=await request('/api/dryer')
+   paintQuota(cfg)
+   if(cfg.last&&cfg.linked)put('dryLink','Đã ghép Zalo · '+(cfg.last.test?'Tin thử':'Cảnh báo')+' · '+({sent:'Zalo đã tiếp nhận',pending:'Đang gửi',failed:'Gửi lỗi'})[cfg.last.state]+' · '+new Date(cfg.last.at).toLocaleString('vi-VN'))
+  }catch{}
+ })
+ refreshDry().catch(()=>put('dryLink','Không đọc được cấu hình. Hãy tải lại trang.'))
+ for(const b of buttons)b.onclick=async()=>{
+  const action=b.dataset.dry
+  if(action==='unlink'&&!confirm('Ngừng gửi cảnh báo đến Zalo này?'))return
+  if(action==='link'&&!at)return put('dryReply','Hãy lấy mã ghép trước.')
+  const current=action==='code'&&!hook?'':by('dryPass').value
+  if((hook||action!=='code')&&!current)return put('dryReply','Nhập mật khẩu quản trị VOLTIS.')
+  toggle(true)
+  const token=action==='link'?by('dryToken').value.trim():undefined
+  if(hook||action!=='code')by('dryPass').value=''
+  if(token)by('dryToken').value=''
+  put('dryReply',action==='link'?'Đang chờ tin nhắn. Gửi ngay mã phía trên vào chat riêng với bot trong 24 giây.':'Đang xử lý…')
+  try{
+   const r=await request('/api/dryer',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,rev,current,at,token,first:Number(by('dryFirst').value)})})
+   if(r.error)return put('dryReply',({unpaired:'Cần ghép Zalo trước.',token:'Kiểm tra Bot Token.',poll:'Chưa nhận được mã riêng. Gửi lại mã và kiểm tra webhook.',expired:'Mã hết hạn. Lấy mã mới.'})[r.error]||'Tải lại trang và kiểm tra cấu hình.')
+   if(r.code){at=r.at;
+    if(hook){
+     clearInterval(watchPair)
+     watchPair=setInterval(async()=>{
+      if(Date.now()-at>300000){clearInterval(watchPair);put('dryCode','Mã đã hết hạn. Lấy mã mới.');return}
+      try{if((await request('/api/dryer')).linked){clearInterval(watchPair);await refreshDry();put('dryReply','Đã ghép Bot Voltis.')}}catch{}
+     },5000)
+    }
+    put('dryCode','Mã có hiệu lực 5 phút · '+r.code);return put('dryReply','')}
+   at=null
+   put('dryCode','Nhập token, mật khẩu và bấm Ghép bot trước khi gửi mã.')
+   put('dryReply',({sent:'Zalo đã tiếp nhận tin thử.',limit:'Mỗi phút chỉ gửi được một tin thử kết nối. Hãy kiểm tra thêm số lượt còn lại.',failed:'Gửi thất bại. Kiểm tra bot.'})[r.state]||'Đã lưu.')
+   await refreshDry()
+  }catch(e){put('dryReply',e.status===403?'Kiểm tra mật khẩu quản trị.':'Chưa thực hiện được. Hãy tải lại trang.')}
+  finally{toggle(false)}
+ }
+}
+
 route();stream()
 setInterval(()=>{
  if(stop||document.hidden)return

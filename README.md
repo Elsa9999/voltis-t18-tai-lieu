@@ -4,6 +4,12 @@ Một điểm đo dùng để nhận dạng trạng thái của quạt, đèn LE
 
 **[Mở trang tra cứu](https://elsa9999.github.io/voltis-t18-tai-lieu/)** · [Mã nguồn và cách chạy](ma-nguon/) · [Phụ lục A](https://elsa9999.github.io/voltis-t18-tai-lieu/#phu-luc-a) · [Bảng A.1](https://elsa9999.github.io/voltis-t18-tai-lieu/#bang-a.1)
 
+## Bản ngày 20/12/2026
+
+[Mã theo chức năng](ma-nguon/00-Ma-theo-chuc-nang/) · [MATLAB](ma-nguon/matlab/) · [Web R14](ma-nguon/web/) · [Kiểm tra không tải và tải nhỏ](du-lieu/Kiem-tra-1912.md)
+
+Chương trình trên tủ tự đo khi khởi động. Web có thể nhắc qua Zalo khi máy sấy hoạt động lâu. Các phép thử sau báo cáo được tách riêng để đối chiếu với kết quả của T18.
+
 ## Đọc cùng báo cáo
 
 | Nội dung cần tìm | Nơi tra cứu |

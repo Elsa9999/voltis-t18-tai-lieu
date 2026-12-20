@@ -1,4 +1,5 @@
 #pragma once
+#include "ComputeBudget.h"
 // Two buffers, exactly one mutable T18 history. No work queue deeper than one.
 // The normal Arduino task is the only ADC owner. The S3's other CPU owns
 // the completed buffer, DSP, TFT commit and timestamped meter publication.
@@ -31,6 +32,7 @@ static uint32_t lastDraw=0;
 static uint64_t lastMeasure=0;
 static void worker(void*){
  Job j{};
+ calc_budget::begin();
  for(;;){
   if(xQueueReceive(jobs,&j,portMAX_DELAY)!=pdTRUE)continue;
   const uint32_t service=micros();
@@ -39,11 +41,16 @@ static void worker(void*){
   hmiPending=scada::Sample{};
   nilmnet::startUs=j.begin;
   nilmnet::endUs=j.end;
+  calc_budget::checkpoint();
   liveT18->scratch.lane=&lane;
   const uint32_t outAt=processAuto(j.number);
   liveT18->scratch.lane=nullptr;
+  calc_budget::checkpoint();
   const uint32_t period=lastDraw?uint32_t(outAt-lastDraw):0;
   const uint32_t captureDt=lastMeasure?uint32_t(j.end-lastMeasure):0;
+  if(Serial)Serial.printf("Q2_IDLE core=%u probe=%u rests=%u misses=%u peak_us=%u\n",
+     unsigned(xPortGetCoreID()),unsigned(calc_budget::observing),unsigned(calc_budget::rests),
+     unsigned(calc_budget::misses),unsigned(calc_budget::maxIdleGap.load(std::memory_order_relaxed)));
   Serial.printf("Q2_TICK i=%lu interval_us=%lu sample_dt_us=%lu capture_us=%lu ready_us=%lu service_us=%lu min_us=%lu max_us=%lu stack=%u intfree=%u\n",
       (unsigned long)j.number,(unsigned long)period,(unsigned long)captureDt,
       (unsigned long)(j.end-j.begin),(unsigned long)(uint32_t(outAt-uint32_t(j.end))),
@@ -62,6 +69,7 @@ static bool init(){
  if(!done)done=xSemaphoreCreateBinary();
  if(!scene_worker::screen)scene_worker::screen=xSemaphoreCreateMutex();
  if(!spare||!done||!jobs||!scene_worker::screen||nilmnet::internalFree()<68000)return false;
+ lane.checkpoint=calc_budget::checkpoint;
  if(xTaskCreatePinnedToCore(worker,"T18-calc",12288,nullptr,1,&task,1-xPortGetCoreID())!=pdPASS){task=nullptr;return false;}
  return true;
 }

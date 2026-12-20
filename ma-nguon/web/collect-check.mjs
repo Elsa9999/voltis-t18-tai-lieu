@@ -47,3 +47,20 @@ assert.equal(a.samples,2);assert.equal(a.last_sample,next.t);assert.equal(a.outc
 const b=db.prepare('SELECT count(*) n,sum(e1-e0) wh FROM meter_hours').get()
 assert.equal(b.n,1);assert.equal(b.wh,4)
 console.log('OK: cron MQTT QoS1, retained, fragmented, stale, offline, repeated/late tick, SQLite and Wh deduplication')
+
+// A short demonstration entirely within one cron invocation. No browser.
+const frames=[0,6,10,30,44,46,50].map((secs,i)=>publish({...p,sequence:120+i,
+ pilot_fltd:i?'1011':'1010',appliances:{...p.appliances,HAIRDRYER:i>0},
+ dryer_run:i?[1,secs]:[0,0],timestamp_utc_ms:Date.now()-500+i*25}))
+const seen=[]
+const testStream=fake(frames)
+await readCounter(testStream,'unused',150,(s,first)=>seen.push([!!s.dryRun,s.dryRun[1],first]),100)
+assert.equal(seen.length,7)
+assert.equal(seen.filter(x=>x[2]).length,1)
+assert.deepEqual(seen[5],[true,46,false])
+assert.equal(testStream.ended,true)
+const normal=fake([good,...frames])
+let ticks=0
+await readCounter(normal,'unused',200,()=>ticks++,180)
+assert.equal(ticks,1)
+console.log('Demo stream + single checkpoint OK')

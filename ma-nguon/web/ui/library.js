@@ -73,7 +73,7 @@ const components={
  [46,23,'Mã phụ tải','1010 · Ví dụ trên ảnh','Quạt ở nấc 1 và sạc laptop hoạt động. Đèn LED và máy sấy tắt. Bốn vị trí lần lượt là F, L, T và D.','bench'],
  [66,42,'Số đo toàn nhánh','78 W · 233,8 V','Ảnh chụp trước đợt hiệu chỉnh ngày 18/12. Công suất 78 W là của cả nhánh ở thời điểm chụp, không phải số đo hiện tại.','compare'],
  [32,51,'Bốn thiết bị','Trạng thái tại tủ','Giao diện hiển thị kết quả nhận dạng cho từng tải. Chỉ số công suất riêng từng thiết bị chưa được kiểm chứng.','bench'],
- [46,73,'Chế độ đo','Đo một lượt hoặc tự đo','Bạn có thể yêu cầu một lượt đo hoặc để tủ lặp lại phép đo. Đăng nhập chỉ áp dụng khi truy cập trang giám sát từ xa.','measure']
+ [46,73,'Chế độ đo','Đo một lượt hoặc tự đo','Tủ tự đo sau khi cấp nguồn. Chọn Tạm dừng để đo một lượt, sau đó chọn Đo tiếp. Đăng nhập chỉ áp dụng khi truy cập trang giám sát từ xa.','measure']
  ]]
 }
 const phases=[

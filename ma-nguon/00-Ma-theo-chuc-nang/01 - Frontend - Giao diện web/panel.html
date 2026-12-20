@@ -1,0 +1,206 @@
+<!-- Frontend · Giao diện web   /   Bản 19/12   /   panel.html -->
+<!-- Khung màn hình giám sát. Các id là nơi panel.js cập nhật số đo. Đổi tên một id phải kiểm tra cả mã đọc và ghi phần tử tương ứng. -->
+<!-- Màn hình trình bày dữ liệu. Khi một giá trị sai, kiểm tra bản tin đầu vào trước khi thay đổi cách vẽ hoặc định dạng. -->
+<div id="workspace" hidden>
+ <button id="shade" aria-label="Đóng danh mục" hidden></button>
+ <aside id="side" aria-label="Trạm VOLTIS">
+  <div class="line side-head"><a class="brand" href="#tong-quan"><img class="ptit" src="/ptit.png" alt="PTIT"><span></span><img class="mark" src="/favicon.svg" alt="">VOLTIS</a><button id="closeSide" class="iconbtn" aria-label="Đóng danh mục">{{x}}</button></div>
+  <div class="nav-tag">Trạm đo</div>
+  <nav class="stationNav" aria-label="Số đo và lịch sử">
+    <a href="#giam-sat">{{layout-dashboard}} Giám sát</a>
+    <a href="#dien-nang">{{chart-column}} Điện năng</a>
+    <a href="#phu-tai">{{plug-zap}} Phụ tải</a>
+    <a href="#canh-bao">{{bell}} Cảnh báo <span class="warn-count" hidden></span></a>
+  </nav>
+  <div class="nav-tag">Khám phá</div>
+  <nav class="auxNav" aria-label="Hồ sơ đồ án">
+   <a href="#tong-quan">{{circuit-board}} Giới thiệu VOLTIS</a>
+   <a href="#cau-tao">{{network}} Sơ đồ hệ thống</a>
+   <a href="#tai-lieu">{{book-open}} Tài liệu</a>
+  </nav>
+  <div class="user-card">
+   <div class="profile">{{user-round}}<div><b><!--user--></b><span><!--role--></span></div></div>
+   <!--account-->
+   <button id="logout">{{log-out}} Đăng xuất</button>
+  </div>
+ </aside>
+ <div class="station-body">
+  <header class="station-top">
+   <div class="station-wrap line">
+    <div class="tools"><button class="iconbtn" aria-label="Mở danh mục" aria-expanded="false" aria-controls="side" id="openSide">{{menu}}</button><h1 id="where">Giám sát</h1></div>
+    <div class="tools"><div id="broker" role="status"><i></i><span>Đang kết nối</span></div><!--capture--></div>
+   </div>
+  </header>
+  <main id="stationMain" class="station-wrap" tabindex="-1">
+   <!--usb-->
+   <div class="advice warn" id="serviceWarning" role="status" hidden></div>
+   <a class="advice warn" id="overLimit" href="#canh-bao" hidden>{{bell-ring}}<span></span>{{arrow-right}}</a>
+   <!-- Nơi panel.js điền số đo mới và trạng thái đường truyền. Giữ riêng vùng báo mất kết nối để tránh hiện giá trị cũ như số hiện tại. -->
+   <section data-page="giam-sat" hidden>
+    <div class="station-heading">
+     <div><div class="station-title"><h2>Nhánh bốn tải</h2><span id="model">T18</span></div>
+     <p id="msg" role="status">Đang chờ dữ liệu từ bộ đo.</p></div>
+     <div class="tools"><button id="demo" class="btn" aria-pressed="false">{{play}} <span>Xem minh họa</span></button><button id="csv" class="btn" disabled>{{download}} Xuất CSV</button></div>
+    </div>
+    <div id="demoInfo" class="advice" hidden>{{flask-conical}} Số liệu mô phỏng chỉ dùng để xem giao diện. Lịch sử đo thật và cảnh báo vẫn tách riêng.</div>
+    <div class="readings">
+     <div class="mainW">
+      <div class="line"><span>Công suất tác dụng</span>{{zap}}</div>
+      <div class="digits"><strong id="watt">—</strong> W</div>
+      <div class="s-status"><i></i><span id="stamp">Chờ phép đo</span><a id="quickWh" href="#dien-nang" hidden></a></div>
+     </div>
+     <div class="meter-grid">
+      <div><span>{{activity}} Điện áp</span><div class="digits"><strong id="volt">—</strong> V</div></div>
+      <div><span>{{waves}} Dòng điện</span><div class="digits"><strong id="amp">—</strong> A</div></div>
+      <div><span>{{gauge}} Hệ số công suất (PF)</span><div class="digits"><strong id="pf">—</strong></div></div>
+      <div><span>{{bolt}} Công suất biểu kiến</span><div class="digits"><strong id="va">—</strong> VA</div></div>
+     </div>
+    </div>
+    <div class="live-grid">
+     <article class="paper chart-paper">
+      <div class="line"><div><h3>Công suất theo thời gian</h3><p id="count" class="fine"></p></div>
+       <select class="select-st" id="range" aria-label="Khoảng thời gian xem công suất"><option value="60">1 phút</option><option value="300" selected>5 phút</option><option value="900">15 phút</option><option value="3600">1 giờ</option></select>
+      </div>
+      <div class="plot"><canvas id="chart" role="img" aria-label="Công suất tác dụng theo giờ Việt Nam" tabindex="0"></canvas><div class="plot-tip" id="point" role="status" hidden></div><p class="emptyplot" id="emptyChart">Chưa có mẫu trong khoảng này</p></div>
+      <div class="line plot-stats"><span id="minPower">Thấp nhất —</span><span id="maxPower">Cao nhất —</span></div>
+     </article>
+     <article class="paper load-paper">
+      <div class="line"><h3>Trạng thái phụ tải</h3><b id="stationFltd" aria-label="Mã trạng thái">—</b></div>
+      <div id="miniLoads"></div>
+      <a class="textlink" id="detailsLink" href="#phu-tai">Chi tiết từng tải {{arrow-right}}</a>
+     </article>
+    </div>
+    <article class="paper wh-line">
+     <div class="line wh-main"><span class="s-icon">{{history}}</span><div><h3>Điện năng từ khi bật tủ</h3><p class="fine" id="energy">Chờ bộ đếm trên tủ</p></div></div>
+     <strong id="wh">— Wh</strong>
+     <a href="#dien-nang" class="textlink">Xem lịch sử {{arrow-right}}</a>
+    </article>
+    <details class="guide"><summary>Vì sao chưa thấy số đo hoặc trạng thái? {{plus}}</summary>
+    <p>Tủ tự đo khi cấp nguồn. Kiểm tra Wi-Fi và màn hình tủ. Nếu thấy “Đo tiếp”, hãy chọn nút này sau khi kết thúc phiên thu USB hoặc bảo trì. Khi quá 15 giây chưa có số đo mới, VOLTIS ẩn các trị số tức thời. Dấu gạch ngang khác với giá trị 0.</p>
+    <p>Biểu đồ và tệp CSV của phiên này chỉ chứa những mẫu nhận được khi mở trang. Khi tải ổn định, tủ gửi bản tin khoảng 10 giây một lần. Điện năng lấy theo bộ đếm trên tủ.</p></details>
+   </section>
+   <!-- Mỗi thiết bị có cả trạng thái và mức nếu được nhận dạng. Đọc thứ tự nhãn từ library.js để tránh hoán đổi giữa các thẻ. -->
+   <section data-page="phu-tai" hidden>
+    <div class="station-heading"><div><h2>Thiết bị trên nhánh đo</h2><p id="loadStamp">Đang chờ mẫu đã kiểm tra.</p></div><a class="btn" href="#cong-nghe">{{cpu}} Cách T18 nhận dạng</a></div>
+    <div class="appliance-grid" id="largeLoads"></div>
+    <div class="load-info">
+     <figure class="paper"><div class="line"><h3>Bàn thử thực tế</h3><span class="fine">Hình 5.1 · tr. 44</span></div><button class="picture" data-zoom="bench" aria-label="Xem toàn bộ bàn thử"><img src="/bench.webp?v=d23314cf80" loading="lazy" alt="Bốn phụ tải trên bàn thử"><span>{{expand}}</span></button></figure>
+     <article class="paper">
+      <div class="line"><h3>Mã trạng thái FLTD</h3>{{plug-zap}}</div>
+      <div class="fltd-key" id="loadCode"></div>
+      <p>Đọc từ trái sang phải theo thứ tự quạt, đèn, sạc và máy sấy. Số 0 là tắt. Khi bật, quạt có hai nấc, máy sấy có sáu chế độ. Dấu gạch ngang nghĩa là chưa có kết luận.</p>
+      <p>Tủ đo tổng công suất cả nhánh. Trạng thái của bộ sạc cho biết T18 nhận thấy tải sạc, chưa cho biết mức pin hoặc công suất riêng của laptop.</p>
+      <a href="#thuc-nghiem/gioi-han" class="textlink">Giới hạn nhận dạng {{arrow-right}}</a>
+     </article>
+    </div>
+   </section>
+   <!-- energy.js ghép các mốc theo kỳ đã chọn. Chỉ phần năng lượng có số liệu mới được coi là đã đo. -->
+   <section data-page="dien-nang" hidden>
+    <div class="station-heading">
+     <div><h2>Điện năng và chi phí</h2><p id="collectorStatus" role="status">Đang kiểm tra lưu tự động…</p></div>
+     <button id="energyCSV" class="btn" disabled>{{download}} Xuất CSV</button>
+    </div>
+    <div class="period-bar">
+     <div class="switch-tabs" id="period"><button data-period="day" aria-pressed="true">Ngày</button><button data-period="month" aria-pressed="false">Tháng</button><button data-period="year" aria-pressed="false">Năm</button></div>
+     <div id="pickDate" class="tools">
+      <button id="goBack" class="iconbtn" aria-label="Kỳ trước">{{chevron-left}}</button>
+      <label id="timePick"><span aria-hidden="true" id="dateText"></span>{{calendar-days}}<input type="date" class="select-st" id="energyDay" aria-label="Chọn ngày"><input class="select-st" type="month" id="energyMonth" aria-label="Chọn tháng" hidden></label>
+      <select id="energyYear" class="select-st" aria-label="Chọn năm" hidden></select>
+      <button id="goNext" class="iconbtn" aria-label="Kỳ tiếp theo">{{chevron-right}}</button>
+      <button id="today" class="quiet">Hiện tại</button>
+     </div>
+    </div>
+    <div class="buckets">
+     <article class="paper"><div>{{zap}} Tổng ghi nhận</div><strong id="periodWh">—</strong><p class="fine" id="periodKwh">Chưa có dữ liệu</p></article>
+     <article class="paper"><div>{{timer}} Thời gian đủ mẫu</div><strong id="periodTime">—</strong><p class="fine" id="periodPart">Chỉ cộng khoảng hợp lệ</p></article>
+     <article class="paper"><div>{{file-spreadsheet}} Chi phí ước tính</div><strong id="periodCost">—</strong><p class="fine" id="priceText">Chưa đặt đơn giá</p></article>
+    </div>
+    <!-- Ẩn bảng dự báo khi chưa đủ ngày hợp lệ. Tránh dùng giá trị trống thay cho mức tiêu thụ bằng 0. -->
+    <section class="paper outlook" id="outlook" aria-labelledby="outlookTitle" hidden>
+     <header><h3 id="outlookTitle">Ước tính cuối tháng</h3><span id="outlookState"></span></header>
+     <p id="projectionWait"></p>
+     <div id="projectionResults" hidden>
+      <div class="outlook-values">
+       <div>Điện năng cả tháng<strong id="forecastWh"></strong></div>
+       <div>Tiền điện cả tháng<strong id="forecastVnd"></strong></div>
+       <div>Trung bình mỗi ngày<strong id="forecastDaily"></strong></div>
+      </div>
+      <div id="forecastBar" aria-hidden="true"><i id="barUsed"></i><i id="barMissing"></i><i id="barFuture"></i></div>
+      <div class="outlook-legend">
+       <span>Đã đo <b id="forecastUsed"></b></span>
+       <span>Ước tính cho giờ thiếu <b id="forecastMissing"></b></span>
+       <span>Dự kiến dùng thêm <b id="forecastFuture"></b></span>
+      </div>
+     </div>
+     <p class="fine" id="monthBase"></p>
+     <p id="needPower" class="fine">Sau 5 phút đủ mẫu, bạn có thể thử tính theo số giờ sử dụng mỗi ngày.</p>
+     <div id="scenario" hidden>
+      <h4>Thử theo số giờ sử dụng</h4>
+      <p id="scenarioBase" class="fine"></p>
+      <div class="trial-line">
+       <label><input id="hoursPerDay" type="text" inputmode="decimal" maxlength="5" autocomplete="off" value="1" aria-label="Số giờ sử dụng mỗi ngày"> giờ/ngày</label>
+       <output for="hoursPerDay" id="scenarioOutput"></output>
+      </div>
+     </div>
+     <p class="fine" id="forecastRate"></p>
+     <details><summary>Cách ước tính cuối tháng {{plus}}</summary>
+      <p>VOLTIS dùng tối đa 7 ngày đủ mẫu gần nhất trong 14 ngày qua. Mỗi ngày cần ít nhất 22 giờ 48 phút đo hợp lệ. Phải có ít nhất 3 ngày đạt yêu cầu, trong đó có một ngày thuộc 3 ngày vừa qua.</p>
+      <p>Điện năng từng ngày được quy đổi theo 24 giờ trước khi lấy trung bình. Dự kiến cả tháng bằng điện năng đã đo cộng phần ước tính cho thời gian thiếu dữ liệu và những ngày còn lại. Nếu thói quen sử dụng thay đổi, kết quả có thể chênh lệch.</p>
+      <p>Phép thử theo giờ dùng công suất trung bình của tất cả khoảng đã đo trong tháng, kể cả khi tải tắt. Bạn có thể sửa số giờ giả định. Kết quả chỉ để tham khảo và không ghi vào lịch sử đo.</p>
+      <p>Tiền điện tính trên tổng kWh dự kiến theo biểu giá bên dưới. Hóa đơn cả nhà còn phụ thuộc vào các nhánh khác và ngày chốt chỉ số.</p>
+     </details>
+    </section>
+    <section class="paper billing" aria-label="Cách tính tiền điện">
+     <div class="billing-line"><label for="tariffChoice">Cách tính chi phí</label>
+      <select id="tariffChoice"><option value="evn">EVN sinh hoạt · 5 bậc</option><option value="flat">Đơn giá cố định</option></select>
+     </div>
+     <p class="fine" id="tariffNote"></p>
+     <p class="fine">Ước tính cho nhánh bốn tải trong thời gian đủ mẫu. Hóa đơn cả nhà còn phụ thuộc vào các thiết bị khác và kỳ ghi điện.</p>
+     <details id="tariffDetail">
+      <summary>Xem chi tiết 5 bậc {{plus}}</summary>
+      <div class="over"><table><thead><tr><th>kWh/tháng</th><th>đ/kWh</th><th>kWh trong kỳ</th><th>Ước tính</th></tr></thead><tbody id="tariffRows"></tbody></table></div>
+      <p class="fine">Giá sinh hoạt cho một hộ từ 01/11/2026, chưa gồm VAT. Kỳ trước ngày này chỉ dùng để mô phỏng theo cùng biểu giá. Tổng tiền được làm tròn sau khi cộng các bậc.</p>
+      <a class="textlink" href="https://www.evn.com.vn/userfile/User/tcdl/files/2026/11/1_QD-BCT_2026_2892-20261104131123509.pdf#page=4" target="_blank" rel="noopener noreferrer">Quyết định 2892/QĐ-BCT {{arrow-right}}</a>
+     </details>
+    </section>
+    <article class="paper period-chart">
+      <div class="line"><h3 id="periodName">Phân bố theo giờ</h3><button type="button" id="refreshPeriod" class="quiet">{{refresh-cw}} Tải lại</button></div>
+      <div class="plot" id="barPlot"><canvas id="bars" role="img" aria-label="Điện năng theo thời gian" tabindex="0"></canvas><div class="plot-tip" id="bin" role="status" hidden></div><p class="emptyplot" id="emptyPeriod" role="status">Chờ dữ liệu</p></div>
+      <div class="fine" id="periodNotice" role="status"></div>
+    </article>
+    <details class="guide"><summary>Điện năng và chi phí được tính như thế nào? {{plus}}</summary>
+     <p>Máy chủ tự đọc bộ đếm Wh mỗi phút qua MQTT, kể cả khi không mở web. Giữ tủ có nguồn, đang đo và có kết nối Internet. Hệ thống lưu mốc đầu và cuối của mỗi giờ theo từng lần khởi động. Các bản tin trùng không làm tăng điện năng. Giờ hiển thị theo Việt Nam (UTC+7). Nếu hai mốc nằm ở hai giờ liền nhau và cách nhau tối đa 90 giây, phần chênh được chia theo thời gian ở mỗi giờ.</p>
+     <p>Đoạn qua lần khởi động khác hoặc qua ranh giới giờ mà hai mốc cách nhau hơn 90 giây được bỏ qua. Tủ ngừng gửi hoặc bị tắt trước lượt ghi có thể làm thiếu dữ liệu cuối phiên. Thời gian đủ mẫu do thiết bị ghi nhận. Khoảng trống không được tính là 0 Wh. Dữ liệu được lưu tối đa khoảng 400 ngày khi trạm hoạt động.</p>
+     <p>Với giá EVN, mỗi phần điện năng chịu đơn giá của bậc tương ứng. Với giá cố định, VOLTIS nhân tổng kWh với giá quản trị viên đặt. Lựa chọn hiển thị được lưu trên trình duyệt này.</p>
+    </details>
+    <details class="paper period-detail"><summary>Xem từng khoảng đo {{plus}}</summary><div class="over"><table><thead><tr><th>Khoảng</th><th>Điện năng (Wh)</th><th>Đủ mẫu</th><th>Ước tính (đ)</th></tr></thead><tbody id="periodRows"></tbody></table></div></details>
+   </section>
+   <!-- Hiển thị sự kiện đã ghi và trạng thái hiện tại. Xác nhận đã xem không đồng nghĩa với việc thiết bị đã tắt. -->
+   <section data-page="canh-bao" hidden>
+    <div class="station-heading"><div><h2>Tình trạng trạm đo</h2><p id="monitorTime">Tình trạng theo số đo mới nhất</p></div><button class="btn" id="refreshEvents">{{refresh-cw}} Tải lại</button></div>
+    <article class="paper dryer" id="dryer">
+     <div class="line"><h3>{{bell-ring}} Máy sấy tóc</h3><strong id="dryTime">—</strong></div>
+     <p id="filmStatus" class="advice" hidden></p>
+     <p id="dryMode"></p><progress id="dryBar" value="0" max="900" aria-label="Thời gian chạy đến mốc 15 phút"></progress>
+     <p id="dryAdvice" role="status"></p>
+     <p class="fine" id="dryNote"></p>
+     <details><summary>Mô phỏng trên trình duyệt</summary><p class="fine">Mô phỏng riêng trên trình duyệt. Không gửi Zalo hoặc ghi nhật ký.</p>
+     <button class="btn" id="dryDemo">Chạy mô phỏng</button> <span id="dryExample" aria-live="polite"></span></details>
+    </article>
+    <div id="conditions"  class="buckets"></div>
+    <!--settings-->
+    <article class="paper journal">
+     <div class="line"><h3>Nhật ký trạm đo</h3><select class="select-st" id="filterEvent" aria-label="Lọc nhật ký"><option value="">Tất cả</option><option value="dryer">Máy sấy</option><option value="signal">Kết nối</option><option value="voltage">Điện áp</option><option value="current">Dòng điện</option></select></div>
+     <div id="logList"></div>
+     <p class="fine">Tối đa 200 sự kiện gần nhất trong 90 ngày. Khi đóng web, máy chủ kiểm tra mỗi phút. Trong chế độ quay video, máy chủ tiếp tục nghe MQTT giữa các lần kiểm tra. Mất kết nối có thể làm gián đoạn cảnh báo.</p>
+    </article>
+    <div class="advice">{{info}} <span>Cảnh báo trên web mang tính thông tin. Việc bảo vệ quá dòng và chống rò do RCBO của tủ đảm nhiệm.</span></div>
+   </section>
+   <footer class="station-foot"><span>PTIT · VOLTIS</span><a class="textlink" href="#tai-lieu">{{circle-help}} Tài liệu và trợ giúp</a></footer>
+  </main>
+ </div>
+ <nav id="compactNav" class="stationNav" aria-label="Truy cập nhanh">
+   <a href="#giam-sat">{{layout-dashboard}} Giám sát</a><a href="#dien-nang">{{chart-column}} Điện năng</a><a href="#phu-tai">{{plug-zap}} Phụ tải</a><a href="#canh-bao">{{bell}} Cảnh báo<span class="warn-count" hidden></span></a>
+ </nav>
+ <!--manage-->
+</div>

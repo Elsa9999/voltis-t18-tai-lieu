@@ -11,3 +11,16 @@
   <p role="status" id="cfgMsg"></p>
  </form>
 </details>
+
+<details class="paper admin-settings dryer" id="drySettings"><summary>{{bell-ring}} Nhắc qua Zalo và quay video {{plus}}</summary>
+ <p id="dryLink" role="status">Đang kiểm tra…</p>
+ <div id="dryPair"><button class="btn" data-dry="code">Lấy mã ghép</button>
+ <p id="dryCode">Lấy mã, nhập token và mật khẩu quản trị. Bấm Ghép bot rồi gửi mã khi web báo đang chờ.</p>
+ <label>Bot Token<input type="password" id="dryToken" autocomplete="off" maxlength="450"></label></div>
+ <div class="set-fields"><label>Nhắc lần đầu khi dùng nhiệt (phút)<input id="dryFirst" type="number" min="1" max="9"></label>
+ <label>Mật khẩu quản trị VOLTIS<input type="password" autocomplete="off" id="dryPass"></label></div>
+ <div class="set-actions"><button class="btn primary" id="filmToggle" data-dry="filmOn">Bật quay video · 60 phút</button><button class="btn primary" data-dry="link">Ghép bot</button><button class="btn primary" data-dry="test">Gửi tin thử</button><button class="btn" data-dry="first">Lưu mốc nhắc</button><button class="btn" data-dry="unlink">Ngắt liên kết</button></div>
+ <p class="fine" id="filmQuota"></p>
+ <p class="fine">Quay video · Mỗi lần máy sấy chạy đủ 45 giây, web nhắc và gửi một tin Zalo cho cả sáu chế độ. Giữ tủ ở trạng thái đang đo. Để máy sấy tắt giữa các lượt đến khi web báo Đang tắt. TFT vẫn dùng mốc thường.</p>
+ <p id="dryReply" role="status"></p><p class="fine">Một người nhận cho cả trạm. Mỗi lượt chạy có tối đa 6 tin cảnh báo thông thường. Mỗi lượt quay có một tin sau mốc 45 giây. Mỗi lần gửi, kể cả khi gặp lỗi, đều tính vào hạn mức của VOLTIS.</p>
+</details>

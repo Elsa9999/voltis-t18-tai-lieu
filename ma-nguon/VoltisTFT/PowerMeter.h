@@ -81,7 +81,8 @@ inline void fftDirect(C* out,const C* in,int stride,int n){
  }
 }
 struct Result {bool ok=false,pfOK=false,lowSignal=false;double U=0,I=0,P=0,PF=0,S=0,vr=0,ir=0;const char* error="NOT_COMPUTED";};
-template<class Sample>Result measure(const Sample* samples,std::size_t count){
+template<class Sample>Result measure(const Sample* samples,std::size_t count,bool firstHalf=false){
+ const int offset=firstHalf?0:N; // optional idle evidence only; normal meter still uses samples 2000..3999
  Result r;if(count!=4000){r.error="INCOMPLETE_CAPTURE";return r;}
  if(!storage()){r.error="SCRATCH_UNAVAILABLE";return r;}
  for(int n=0;n<4000;n++)if(samples[n].slot!=n||samples[n].status||std::abs(int(samples[n].codes[0]))>=32760||std::abs(int(samples[n].codes[1]))>=32760){r.error="INVALID_ADC_FRAME";return r;}
@@ -89,12 +90,12 @@ template<class Sample>Result measure(const Sample* samples,std::size_t count){
  double sum2[2]={},cross=0;
  for(int ch=0;ch<2;ch++){
    double mean=0,cov=0,var=0;
-   for(int n=0;n<N;n++)mean+=samples[2000+n].codes[ch]*(5.0/32768);
+   for(int n=0;n<N;n++)mean+=samples[offset+n].codes[ch]*(5.0/32768);
    mean/=N;
-   for(int n=0;n<N;n++){double t=(n-(N-1)/2.0)/2000;var+=t*t;cov+=t*(samples[2000+n].codes[ch]*(5.0/32768)-mean);}
+   for(int n=0;n<N;n++){double t=(n-(N-1)/2.0)/2000;var+=t*t;cov+=t*(samples[offset+n].codes[ch]*(5.0/32768)-mean);}
    double slope=cov/var;
    for(int n=0;n<N;n++){
-     float x=float(samples[2000+n].codes[ch]*(5.0/32768)-mean-slope*(n-(N-1)/2.0)/2000);
+     float x=float(samples[offset+n].codes[ch]*(5.0/32768)-mean-slope*(n-(N-1)/2.0)/2000);
      if(ch==1)x*=signal_polarity::kCurrent;
      if(ch==0)w.in[n]=C(x,0);else w.in[n].imag(x);
      sum2[ch]+=double(x)*x;

@@ -1,10 +1,13 @@
 8f94a4d0c54c70656542e8c58d187ea99922202c5d4390c7936cab9ef343dbb4  .gitignore
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  .nojekyll
-5a680f9ebaa1ef305f08fd3a95df59a31e07fa6e933d8277e27a0a92d6475727  README.md
+12794ed76b55a298d29a81db725e72a004f1af656e787febf7d190eaf7d21d6c  README.md
 f2d20945f5e625b34d5da8698957b37b9990edeb357e1a370faccfd2b247ed54  VOLTIS-T18-QR.png
 534b17dc3ca3f75f8e8cb433a8bfed29a3fe50f67e0b9317710791bbf181a426  du-lieu/62-luot-do-tren-tu.csv
 1f3b6b1608ad26bcb33ce358f59911262f55484e8d8218ab8f403654f840ddb5  du-lieu/Hinh-3-5.png
+61ee2fb437fc95afa60cd0a2810f38d65e13662ebeb5927f5f6da7c522a8a8d8  du-lieu/Kiem-tra-1912.md
 117d1c4f0c76658faef0bc7ae4904b569e59e2a988375b0bd900d2365d8ec6dc  du-lieu/Nhip-gui-MQTT.csv
+073eddd1a843125cb7b5dc6f2935357221f3fb78741342a0f878f64c4b79c6bd  du-lieu/Tai-nho-mo-phong.csv
+3dd75aa7447680b16ea160c6d4f0429459834a8d435927f61a94d55782a6189d  du-lieu/Tinh-huong-kiem-tra.csv
 51b60f133b0a0b301436e4c4cc0eca73a77f29ef52e35a98d19b3102bdb18256  du-lieu/bang-1-1.csv
 b6069c4228d27b77d2bf6f33915adc026febf41bf243ef24e74e5c6ab5d4e248  du-lieu/bang-1-2.csv
 87a9082031e5e800054f08676815f2f6bd0c80c3cc9b4ed1336884698ee66dad  du-lieu/bang-3-1.csv
@@ -42,7 +45,7 @@ b43c5b680105f3b8c0862b195b63064add959ab31e95707b475a360147ed04ef  du-lieu/bang-G
 71086e6e9c804e73e936bc7ff93ecfdec7ec074f4fe28d688b7271b71aea7703  du-lieu/pzem-21.csv
 b0dd50419d17ef0ce021b2a87e5369dd9f715eb73fef26795e3175dc0c335529  du-lieu/pzem-68.csv
 edcab378629d5b547776add44574c2d02e1ea60f0991215f6965d1ed0d94e05a  du-lieu/thu-01.csv
-fb5f87071d0fa66f78af00158cffcfdf7544b6863392e9ae9541715a57cb1ef4  du-lieu/thu-01.json
+1e3ae183847716e072b03b5424d28dc8aebfb4fc15785f63b6379046a01cb059  du-lieu/thu-01.json
 8aae257fa79f75bfbfa9e7fa2ef1ad36e458b9821424c258f55b2bb824b92b24  du-lieu/thu-02.csv
 de4bcd243c1e6159c8d2bda5be90587b70dbe5d1c1d31b643bda57caade5cab8  du-lieu/thu-03.csv
 7c3186f6f0c03d340627ea813dc8cd25cb7309a5235689679fbdd99bc73e3010  du-lieu/thu-04.csv
@@ -51,61 +54,185 @@ b2c127e6661e8ef913e432f84706323289c6b274afa510611328f4ce64fbfe6d  du-lieu/thu-05
 3e287232dd445f80da4b1110772aecc7f814dfe85d414684009c0b293e9c6666  du-lieu/to-hop-dot.csv
 31d122d7145f66f6ccf72bf44cf02ef29546ae0c62c9dc486e44c7ba316c73cf  du-lieu/to-hop-noi.csv
 e2f3acba0f2cac64859ca143a13afb2efa65892cc94afb1449c576f6562a958f  du-lieu/tong-hop.csv
-e8744d7334fbf4b56c1a673359c34c5bba9b5ead94b2215e0c658811675becae  index.html
+a64f4661a1b16070615c6e5fa119ceb8116efb7627cc2f34b66b34fa4cba5b82  index.html
+6ab64bbaf3b786897351f727ed340f47db63c3b3e511a1b45b32ba0a4a4d64e3  ma-nguon/00-Ma-theo-chuc-nang/01 - Frontend - Giao diện web/account.html
+16f891d23efbc05cfc3a20c22748a2f7d8c8d4019a7f9d422a798a562be0ace2  ma-nguon/00-Ma-theo-chuc-nang/01 - Frontend - Giao diện web/capture.html
+5265e89e4461ea8d8396554337cb29957bdc290a233a3912795ebd56c46f13d5  ma-nguon/00-Ma-theo-chuc-nang/01 - Frontend - Giao diện web/common.js
+cd9d839c8d10dc1df20ff35f39722ef18d2b2af6598a95b0ccfee246f2e45ece  ma-nguon/00-Ma-theo-chuc-nang/01 - Frontend - Giao diện web/controls.js
+f5b849f22b9e295d3d8aa7e5a24c308c571db4fad4bb2cd7705ad14885ec46da  ma-nguon/00-Ma-theo-chuc-nang/01 - Frontend - Giao diện web/energy.js
+a97870300e24a88f82de21ad1e57578da050ec909a2f897b4c64c5f7ec063f80  ma-nguon/00-Ma-theo-chuc-nang/01 - Frontend - Giao diện web/index.html
+987d956cf8674c8f04638a6bff3ed7d84715598c8b6d1994fae77eea22431395  ma-nguon/00-Ma-theo-chuc-nang/01 - Frontend - Giao diện web/inside.css
+6b65fcc84111b1e4e8e286112df37b1bc019e430735fb9bba8f3134964c381f7  ma-nguon/00-Ma-theo-chuc-nang/01 - Frontend - Giao diện web/library.js
+4c1248c240d9051e0ad35acc3733a6181886044cb48ea54a5c8dfe197b11f5eb  ma-nguon/00-Ma-theo-chuc-nang/01 - Frontend - Giao diện web/login.html
+a3c21abdb9257d135332908b0daed58e6f715b6dda91645edb92089f61115294  ma-nguon/00-Ma-theo-chuc-nang/01 - Frontend - Giao diện web/login.js
+e204ea28e131395006df712b0564a4746f40d54f62d3664144f1bc56d91da837  ma-nguon/00-Ma-theo-chuc-nang/01 - Frontend - Giao diện web/manage.html
+e1ab57a857e848390bb737c9c650238e5e17bc7aea0a56f26a44ba4a3750b041  ma-nguon/00-Ma-theo-chuc-nang/01 - Frontend - Giao diện web/manage.js
+aaa4bc23a36888812d3677201445bb217d34a80e9d22436571587f4d9eacb66c  ma-nguon/00-Ma-theo-chuc-nang/01 - Frontend - Giao diện web/panel.css
+70fc8f9b371c86875b9cc12fd7bb7f723cf5a2e94dc19907c354b33703b51c5a  ma-nguon/00-Ma-theo-chuc-nang/01 - Frontend - Giao diện web/panel.html
+b1c35d29d08940d0210eff8555f22dd94bf72b077a87ea54be257085641b7f27  ma-nguon/00-Ma-theo-chuc-nang/01 - Frontend - Giao diện web/panel.js
+d9525cd8ede57d72997e8acee9e665c4e526bde2b46db152dd6b147fa392290c  ma-nguon/00-Ma-theo-chuc-nang/01 - Frontend - Giao diện web/repo.html
+515c5593a5790732ebbd5fbe8d7be10699a33b8e9ab1fff064c3fadb38726234  ma-nguon/00-Ma-theo-chuc-nang/01 - Frontend - Giao diện web/results.js
+af5ab8745fc37865c8d6f0c485c8dca0cbc6d1782dfd1b87ce818479a1c6cac1  ma-nguon/00-Ma-theo-chuc-nang/01 - Frontend - Giao diện web/settings.html
+4d74b586130ad0bd5c019de86cf491678c3d64d38b903e4d8811a47e210a01d1  ma-nguon/00-Ma-theo-chuc-nang/01 - Frontend - Giao diện web/style.css
+b8579dbdd2f453eab88615e9fb37d7ffac00ab350c89aa55f9dc1740258ad02b  ma-nguon/00-Ma-theo-chuc-nang/01 - Frontend - Giao diện web/tables.js
+6fc7f049107e38845059261891fafeae7012e83330040c91c962d65c5e7792c2  ma-nguon/00-Ma-theo-chuc-nang/01 - Frontend - Giao diện web/ui.js
+191e735cc202b9e4765347f992917416a0a798e8cdddc81d0b5bb0f12b3fc40b  ma-nguon/00-Ma-theo-chuc-nang/01 - Frontend - Giao diện web/usb.html
+fffc08778328de8945774af942f56f04c15e738d234cf486f79ac3895bb7a2d7  ma-nguon/00-Ma-theo-chuc-nang/02 - Backend - Máy chủ/archive.mjs
+be86755e6a6fde7f566413b9efee5f0ef5ecc25183d8582c72399a35e1f4fa8d  ma-nguon/00-Ma-theo-chuc-nang/02 - Backend - Máy chủ/assets.mjs
+c3fd3d33504fa2fc011f179484dd40cb65cb9e0e0f2dfb858b988ea5549413eb  ma-nguon/00-Ma-theo-chuc-nang/02 - Backend - Máy chủ/dryer.mjs
+47a37d65a9ee23fbf875296e7192002c6400a94e9ee8e15e3e545a70cda911aa  ma-nguon/00-Ma-theo-chuc-nang/02 - Backend - Máy chủ/mqtt.mjs
+6b841fa7fcccb69a5b7d13f1dbc5853fd407dd799658604dd0d20942a001b487  ma-nguon/00-Ma-theo-chuc-nang/02 - Backend - Máy chủ/notify.mjs
+2434e85436025f8ddd3bf5c10431d0b51afaa09a7faf885899bfd938393ee738  ma-nguon/00-Ma-theo-chuc-nang/02 - Backend - Máy chủ/worker.mjs
+ce3097b7889b3f19fc6e6d48f8faa800ad67767ee31821142ba69c6c19cd711d  ma-nguon/00-Ma-theo-chuc-nang/03 - Cơ sở dữ liệu SQL/dryer.sql
+96597bcd31253935ba665a1f20edaea48f4b909783ae75ca2bff27eade74e4f5  ma-nguon/00-Ma-theo-chuc-nang/03 - Cơ sở dữ liệu SQL/extension.sql
+5ee6cbe7430046fc97de3d71bb27fd04233a0f505186bd6a14f2aa4601cf47a1  ma-nguon/00-Ma-theo-chuc-nang/03 - Cơ sở dữ liệu SQL/schema.sql
+322090808e6b75919cd6a2e95a897c13aab6e67dacfc11cca423d3ba63f76b76  ma-nguon/00-Ma-theo-chuc-nang/03 - Cơ sở dữ liệu SQL/upgrade-film-start.sql
+1ae47bd7521fb8c4ee2dc9b8f0422910cf73de6b626bc67080f9a59bfe80c8c1  ma-nguon/00-Ma-theo-chuc-nang/03 - Cơ sở dữ liệu SQL/upgrade-film.sql
+ebea83de4a09782e9e6cf701ca811fb7f1b1e545d5194bd961f97d1335447c41  ma-nguon/00-Ma-theo-chuc-nang/04 - Firmware - ESP32-S3 và TFT/AcquisitionHealth.h
+f6a8aec9f934d3e89067f5d3263359ee7314432b798a4f600914b4d141742c50  ma-nguon/00-Ma-theo-chuc-nang/04 - Firmware - ESP32-S3 và TFT/BufferedCanvas.h
+f430042536d04c3132d46301a8534db0323e0b4980d5a0a9ae5596b0e2ab7eae  ma-nguon/00-Ma-theo-chuc-nang/04 - Firmware - ESP32-S3 và TFT/ComputeBudget.h
+87797efbdddb8c7f6813f0082ea1e66bf82d36988117f0ac09d38ee0694748cf  ma-nguon/00-Ma-theo-chuc-nang/04 - Firmware - ESP32-S3 và TFT/CurrentMeter.h
+3f2a848a41b8bd420942ea69ea1c70e72f0d3cc3a4c6381659fe87441c80b798  ma-nguon/00-Ma-theo-chuc-nang/04 - Firmware - ESP32-S3 và TFT/DirectMqtt.h
+cd48c8b169fd659159afb36bb47eb386664b5ab2abc384677e8d3914f0066120  ma-nguon/00-Ma-theo-chuc-nang/04 - Firmware - ESP32-S3 và TFT/DirectTouch.h
+da3c4d8a6d29ccc7650399379652787a27988c6955ad5cb1d1584a76e9ec952a  ma-nguon/00-Ma-theo-chuc-nang/04 - Firmware - ESP32-S3 và TFT/DisplayConfig.h
+0646c7b4e4ad9af1a1aa476bb3588a4a7fb88655dd4797cf45d1987c36b29e47  ma-nguon/00-Ma-theo-chuc-nang/04 - Firmware - ESP32-S3 và TFT/DryerWatch.h
+dcb7adf662166800d0329c81a598d4f7f68c9d0fd4e56ac3c04e8c6a04936b2a  ma-nguon/00-Ma-theo-chuc-nang/04 - Firmware - ESP32-S3 và TFT/DualWiFi.h
+e2d14112709c4e97138dda2c275f36818070766dda8e2bbf1437c2995b577515  ma-nguon/00-Ma-theo-chuc-nang/04 - Firmware - ESP32-S3 và TFT/EnergyCounter.h
+a33d0f1937465617f3b8b69d47b9c8efc04cc7fd6728ce437d2eea9348e329a5  ma-nguon/00-Ma-theo-chuc-nang/04 - Firmware - ESP32-S3 và TFT/NetworkLifecycle.h
+aa9982a929edf9104227630e6c55402c13af5721eece2e75960793b593b67e47  ma-nguon/00-Ma-theo-chuc-nang/04 - Firmware - ESP32-S3 và TFT/NetworkPolicy.h
+aa35ecc9860a382bf909ce1c54b91068fa1207d80c484275c1198b51f86f93ac  ma-nguon/00-Ma-theo-chuc-nang/04 - Firmware - ESP32-S3 và TFT/NilmPackets.h
+5588a6c8b46232bc0549ab2561506eae0f6c1ea61a918246ab7e204b30f2c3aa  ma-nguon/00-Ma-theo-chuc-nang/04 - Firmware - ESP32-S3 và TFT/NoLoadMeter.h
+603f0edd1d83312cdea583829f4886c3f70d224085cd22a4c0dff610b1a518d3  ma-nguon/00-Ma-theo-chuc-nang/04 - Firmware - ESP32-S3 và TFT/OtaTrust.h
+db08c75808a5f2ca48338edcbf29a5bff08f9c1bf42d3c1ddd3e3d929407260b  ma-nguon/00-Ma-theo-chuc-nang/04 - Firmware - ESP32-S3 và TFT/OtaUpdate.h
+012b4c28b8c616e1e33abfbea7e58ed1987dc466aebbfe53b0cd247f88da3488  ma-nguon/00-Ma-theo-chuc-nang/04 - Firmware - ESP32-S3 và TFT/PilotRate.h
+7a0cac120a016e8939c6820ed09b3eed02ad04ca2f4dfd8c8101b7b2a97c69f2  ma-nguon/00-Ma-theo-chuc-nang/04 - Firmware - ESP32-S3 và TFT/Pipeline.h
+3bb7bf574c32e5907946b531354988178f5d104a48e2a8f35debd9aa82f1c898  ma-nguon/00-Ma-theo-chuc-nang/04 - Firmware - ESP32-S3 và TFT/PowerMeter.h
+61b4ba62559b66789b552b15c653e398615512e690649bea6252cc34db901bdb  ma-nguon/00-Ma-theo-chuc-nang/04 - Firmware - ESP32-S3 và TFT/ProcessAuto.h
+6a695a7e41b44b2b0cfd7a9c06dad3d8d9a4a792897b81820732370afe626326  ma-nguon/00-Ma-theo-chuc-nang/04 - Firmware - ESP32-S3 và TFT/PzemJ8.h
+be068bba2a42d6c74e5b0ccee34a63ec7c5a2e984f60d186cc61dc02d90b6324  ma-nguon/00-Ma-theo-chuc-nang/04 - Firmware - ESP32-S3 và TFT/R7Capture.h
+679ea063b6456e7d3ade87f75869f03097627b4eb0ec27d51b42002d5dd2a4ba  ma-nguon/00-Ma-theo-chuc-nang/04 - Firmware - ESP32-S3 và TFT/R7Packed.h
+d2d892245f5e961d95c7c163fd09408e2f6c18b7ed08e9f8023624f18b9d9c40  ma-nguon/00-Ma-theo-chuc-nang/04 - Firmware - ESP32-S3 và TFT/R7Rolling.h
+c7fcd29ad11d9ba8ce12893e381d3964f41845c9cefdee03ea70deebfe1ae1d4  ma-nguon/00-Ma-theo-chuc-nang/04 - Firmware - ESP32-S3 và TFT/RuntimeMemory.h
+807c57404ee0297cb25ed84d961c70d257928c7fe8a4dd1d50b753e170820b03  ma-nguon/00-Ma-theo-chuc-nang/04 - Firmware - ESP32-S3 và TFT/ScadaArduino.h
+d623239372133f7546b042bb686bb3be8e044788e71dd4d69da90bc2dcbbfb9c  ma-nguon/00-Ma-theo-chuc-nang/04 - Firmware - ESP32-S3 và TFT/ScadaBrand.h
+daea4fc0993d3700038f7bad2026b99855160df7b68de0e37ec60a048ec57e07  ma-nguon/00-Ma-theo-chuc-nang/04 - Firmware - ESP32-S3 và TFT/ScadaCore.h
+adc4ac7ef702de95f89dd44beaa0b17014b506f20dc2e81c16436d58104f1da4  ma-nguon/00-Ma-theo-chuc-nang/04 - Firmware - ESP32-S3 và TFT/ScadaFont.h
+858585c4b7d2e201f0154b66c286e4174a0c6b67dc18cb1ad46bfe2405933d50  ma-nguon/00-Ma-theo-chuc-nang/04 - Firmware - ESP32-S3 và TFT/SceneAssets.h
+f74e153e8c19212402f9d49330662fcb86f2d145b8ffcfaf5de4339eead5250d  ma-nguon/00-Ma-theo-chuc-nang/04 - Firmware - ESP32-S3 và TFT/SceneWorker.h
+247cfa15199664bfdfffa9caedfc5905e66d39f6158a7cb52d40897cc7086dbf  ma-nguon/00-Ma-theo-chuc-nang/04 - Firmware - ESP32-S3 và TFT/SignalPolarity.h
+f126517630d9698d7e034a8c4c3c68a6d348ba553e9a29270b274056a0a6b1c0  ma-nguon/00-Ma-theo-chuc-nang/04 - Firmware - ESP32-S3 và TFT/StationTools.h
+5aa13e3df4aec1593e9cd4b8ca30552a33882a89841dd09154e0fab2f6d5f99e  ma-nguon/00-Ma-theo-chuc-nang/04 - Firmware - ESP32-S3 và TFT/T18Board.h
+7c26a7106bacbd28308410721518b1afb4fd9fe5c579a98dd69ed8a208d8520e  ma-nguon/00-Ma-theo-chuc-nang/04 - Firmware - ESP32-S3 và TFT/TelemetryPacket.h
+8738bec031b0621afe4cef3805d6fc854e9eca9f03abf9de02db5d4bfeb32906  ma-nguon/00-Ma-theo-chuc-nang/04 - Firmware - ESP32-S3 và TFT/TouchMap.h
+093458c31e0dd6dcdcb244fec85f893a9a80bc9651650b7ed50c827a336a221f  ma-nguon/00-Ma-theo-chuc-nang/04 - Firmware - ESP32-S3 và TFT/Voltis.h
+fedb818f420aa9f19b527089ca6522574eeaff359f6cc1809d0833cbd86b4637  ma-nguon/00-Ma-theo-chuc-nang/04 - Firmware - ESP32-S3 và TFT/VoltisDSP.h
+6a143f296b71b311258899f6f7a855bb15372621dd86ddefddedee4a14e43070  ma-nguon/00-Ma-theo-chuc-nang/04 - Firmware - ESP32-S3 và TFT/VoltisDisplay.h
+feb3b21804d872b95b00f9c5f6e32af785831ff028791315e09f13cdc767f395  ma-nguon/00-Ma-theo-chuc-nang/04 - Firmware - ESP32-S3 và TFT/VoltisIdentity.h
+448f13d31c9dd01349e59f8be68e1ea20eb3242413e6ef4a922e95ab86e5d0fa  ma-nguon/00-Ma-theo-chuc-nang/04 - Firmware - ESP32-S3 và TFT/VoltisPool.h
+1f67fd28bac90f8802238a361a9aa4633e597aa848c2c4ccf77609bbf01de869  ma-nguon/00-Ma-theo-chuc-nang/04 - Firmware - ESP32-S3 và TFT/VoltisTFT.ino
+44a3de495d15d5f01c682cd076b70a9014a5c51ba00be781bfad53bb2a5df5f2  ma-nguon/00-Ma-theo-chuc-nang/04 - Firmware - ESP32-S3 và TFT/WireProtocol.h
+1970c06b51d1c4976f6b406d818ba78b8e3546e7e2e9f13258391c1f9eb891f8  ma-nguon/00-Ma-theo-chuc-nang/05 - Mô hình nhận dạng T18/C++ tren may tinh/classify.hpp
+e0ba4542811f02d982ca3b1f664c9e646226f3edfdfdc6d85654604647bd1251  ma-nguon/00-Ma-theo-chuc-nang/05 - Mô hình nhận dạng T18/C++ tren may tinh/model.hpp
+9970da0b2a59005ad603d0790a72ad045aefce5bcc09d428ada025f6a61a313a  ma-nguon/00-Ma-theo-chuc-nang/05 - Mô hình nhận dạng T18/C++ tren may tinh/spectrum.hpp
+acb37e03b786722aea9487f282c73f3b3a23fc8222c8b091f3cab8f6c00a9c1d  ma-nguon/00-Ma-theo-chuc-nang/05 - Mô hình nhận dạng T18/C++ tren may tinh/t18.hpp
+5c0e7e25114b2c291ac1d5972c7ce6b77d68e65e527bea9957f9412421d0c6f7  ma-nguon/00-Ma-theo-chuc-nang/05 - Mô hình nhận dạng T18/C++ tren may tinh/trained.hpp
+d088e9d9715b68fd330b1e282f4575107559bab9e23c32078a786af269e1911f  ma-nguon/00-Ma-theo-chuc-nang/05 - Mô hình nhận dạng T18/classify.hpp
+54e7e019ff09bc1d725fc34712cd8cc935231610ef005a1591f7ccf48f967e66  ma-nguon/00-Ma-theo-chuc-nang/05 - Mô hình nhận dạng T18/decisions.py
+a8f6c358aaa4144f16ea49ecfbff35c2e52ffd6cd02ea6d6bb003571e315b4c7  ma-nguon/00-Ma-theo-chuc-nang/05 - Mô hình nhận dạng T18/fit_kernel.py
+8a40ab97bbd527f2f1a0296e69f59e6ad06c9f91119d6719a59b82d79f0fe092  ma-nguon/00-Ma-theo-chuc-nang/05 - Mô hình nhận dạng T18/inference.py
+49de2654a687d352d14bf3b39c317db69f37097fc37c0327bdaec012ca6dc5a2  ma-nguon/00-Ma-theo-chuc-nang/05 - Mô hình nhận dạng T18/model.hpp
+ed310949df8128f08b164d803b11b90b120c04099a8138f00a96c5e381576402  ma-nguon/00-Ma-theo-chuc-nang/05 - Mô hình nhận dạng T18/refit.py
+66c054ba2075b312561ee3b1618ddbfdde7439e69571729d4860ba8f63558d7c  ma-nguon/00-Ma-theo-chuc-nang/05 - Mô hình nhận dạng T18/relay18_online.py
+20ff00a397b989329f63593ed3fe040de6f1d2a2964dbe95768cde3d21928599  ma-nguon/00-Ma-theo-chuc-nang/05 - Mô hình nhận dạng T18/spectrum.hpp
+890d43a2a31639b3f18c0c71612476e74d47d354aa6f63642d2607b02efb2909  ma-nguon/00-Ma-theo-chuc-nang/05 - Mô hình nhận dạng T18/t18.hpp
+53fa35a988ca190996fcf3df3dbd2d12f83934fb66004416055d411b8c462f73  ma-nguon/00-Ma-theo-chuc-nang/05 - Mô hình nhận dạng T18/trained.hpp
+845783397a1846dab6acc4cb3a987b25c34a2d330168c866e5fbcac1240c15c1  ma-nguon/00-Ma-theo-chuc-nang/06 - MATLAB và đối chiếu/compare_mat.py
+6e350a1aabac2ef7b554bacb36c69606bc80d34864458a53d56d11c478e30da8  ma-nguon/00-Ma-theo-chuc-nang/06 - MATLAB và đối chiếu/export_mat.py
+b35b6a9e64fd717fe6dec5b330e045c07b237731b2b3aaf93d4f36eaf0997264  ma-nguon/00-Ma-theo-chuc-nang/06 - MATLAB và đối chiếu/run_t18.m
+a40515a902fedabfdba2c839c682d29ea6f0389e44fd35d4d8d8f5f3d1d853c1  ma-nguon/00-Ma-theo-chuc-nang/06 - MATLAB và đối chiếu/t18_features.m
+329eb4332dd7c782dadaf43275a3a275ddbeb0453fd9075902e0570753527964  ma-nguon/00-Ma-theo-chuc-nang/06 - MATLAB và đối chiếu/t18_predict.m
+a950ec1e9768eb6e3c38cdbce8ccde16f9efea2116a2441a64ff3f5fa16e0df2  ma-nguon/00-Ma-theo-chuc-nang/06 - MATLAB và đối chiếu/t18_spectrum.m
+6b2b9d7b222ef91c2a569a6543c452105420f47e3b7cfdec6e43e4d8ea10c776  ma-nguon/00-Ma-theo-chuc-nang/07 - Kiểm thử và phân tích/CheckT18.ino
+9a5cd21f2f79ca634184448bd41ee4b1a1ab65edf19092bbf049c5f70bc52e3c  ma-nguon/00-Ma-theo-chuc-nang/07 - Kiểm thử và phân tích/case104.py
+977a2040c34d8b6c7f9d099e1c7601393f84c67fd747a157b1d73cb119e9d7c4  ma-nguon/00-Ma-theo-chuc-nang/07 - Kiểm thử và phân tích/collect-check.mjs
+94d1bb28a117d016ea37cc6da041ce55a4c02f7c77f969a49a98a97d251a16a5  ma-nguon/00-Ma-theo-chuc-nang/07 - Kiểm thử và phân tích/demo.py
+64eaaa9fdad59f0e26eb4f364ad20cf08cd67ea51a77e7246618763287812263  ma-nguon/00-Ma-theo-chuc-nang/07 - Kiểm thử và phân tích/dryer-check.mjs
+57659f5690f5b19242364e7174a42664b23a272b569f40dfd2c575ceeb4883ec  ma-nguon/00-Ma-theo-chuc-nang/07 - Kiểm thử và phân tích/film-check.mjs
+d7278db5c1c11f2e9c9172f26f5c1f1416196aa89042c484063f722b33b07568  ma-nguon/00-Ma-theo-chuc-nang/07 - Kiểm thử và phân tích/film-day-check.mjs
+360cf9ed941b83013e8749dae0b1b4f2a338ad8203a696f202f278d7ce0d7a70  ma-nguon/00-Ma-theo-chuc-nang/07 - Kiểm thử và phân tích/gate-check.mjs
+91d1e99642bd1d3804905202120def10f696744d6f84d70f4ebecc1ea5f80186  ma-nguon/00-Ma-theo-chuc-nang/07 - Kiểm thử và phân tích/history-check.mjs
+ca2175144385da3b8a62b33f932f195c4b14a790413624b6f50fe6b10eb956b5  ma-nguon/00-Ma-theo-chuc-nang/07 - Kiểm thử và phân tích/host.cpp
+67a860b7baa019379167014dacecf8d3bdde5d059d290a1b82210359af4ec741  ma-nguon/00-Ma-theo-chuc-nang/07 - Kiểm thử và phân tích/projection-check.mjs
+c39eb9fa9c9b2a169fd714651fce003ba782f5f12bebe9d09015ba0844faec25  ma-nguon/00-Ma-theo-chuc-nang/07 - Kiểm thử và phân tích/quota-check.mjs
+b68cb5d6bac0e305866a22b819bae6b05624021a5b10f83755eb68cbab7e0e67  ma-nguon/00-Ma-theo-chuc-nang/07 - Kiểm thử và phân tích/replay.py
+9f41f5e9ae997cc72f1b97bccbd288011c448a0942ea9323a4bd47659e001c65  ma-nguon/00-Ma-theo-chuc-nang/07 - Kiểm thử và phân tích/roles-check.mjs
+4a3ce45fc94b7c4d17463db5b5dba9db1b81eacae5a0934d8b27d72b1f261583  ma-nguon/00-Ma-theo-chuc-nang/07 - Kiểm thử và phân tích/s3.cpp
+040073565d25a30a809bd199a5e1154071949d2913c33325424334b845dfc7bf  ma-nguon/00-Ma-theo-chuc-nang/07 - Kiểm thử và phân tích/sizes.cpp
+ee733e7887b53eb624b9a350be0e7feb83cf8868974948303062e474aecb1c40  ma-nguon/00-Ma-theo-chuc-nang/07 - Kiểm thử và phân tích/study.py
+4fed27aa482b0010ad34fec4f361cf809fb8fbf18ec8e712035b00f272332dc2  ma-nguon/00-Ma-theo-chuc-nang/07 - Kiểm thử và phân tích/tariff-check.mjs
+3527a2257250cb007bf889b2799b11cbf547de064330d0012e23bf5e62d873a9  ma-nguon/00-Ma-theo-chuc-nang/07 - Kiểm thử và phân tích/verify.py
+10f1431f44d30812ea784ca9d2d5a5b2868c7b75c9dcb5bda32a9d4af058f5af  ma-nguon/00-Ma-theo-chuc-nang/07 - Kiểm thử và phân tích/verify_release.py
+dd5e79fb6582849d0e0bd7bc7fca046c2f06a04c0f567c80761c223f610a7906  ma-nguon/00-Ma-theo-chuc-nang/08 - Công cụ tạo gói/build.py
+399abb5975701a87f368c96d1ea6c4f83a5c0d0c9607cdbd3880c5324726ba18  ma-nguon/00-Ma-theo-chuc-nang/08 - Công cụ tạo gói/bundle.py
+a4017b1f9fa80871df98d93e161d3f708d109ac2ab74860a6931332cae16e278  ma-nguon/00-Ma-theo-chuc-nang/08 - Công cụ tạo gói/export.py
+cdaee83f57aac2afcf36fd62737bda5679ca178f71df14c8403c461ab72e83d1  ma-nguon/00-Ma-theo-chuc-nang/08 - Công cụ tạo gói/sketch.py
+ef12c95a748e7827cfc8cbc692ce3b88b4254ae8720511788f9a3958a3b613ed  ma-nguon/00-Ma-theo-chuc-nang/README.md
 ed5e2d580d263ccf42402980fe416f98a89d84abb070cd0b165f451d1966e150  ma-nguon/LOCK-T18.json
 35ba023fa63fb3a8d738c6e3a72b5c9ac4da13b87e3cfebe0bb3ce0493bd2993  ma-nguon/LOCK-T18.sha256
-9521ade7b2005775818116bf7a0dbf0a81113c918bb9d7c62be6b95279cd3867  ma-nguon/README.md
+528f7e2a9b6ad721a6e61bb99abe9d654f48732f3fe278f0d11ca8e6d294074e  ma-nguon/README.md
 4f6b5ea4fc6b5f746651a0d93b355c2f6c62a13ee91c9bdc2fb1189bc65ffb2a  ma-nguon/T18/inference.py
 a436352d0177392d52d6fd1e20f42e713f7a5a96091e0ddd67342ffb09587d63  ma-nguon/T18/relay18_online.py
 fb588db5d0e3217e57baca79b34f11f818606df2024f4fc616dcfea93d55f218  ma-nguon/T18/transfer.npz
 2550c58177b478411257205d083577f1865cb8a7cec71e6dcb6f55fc32a8bacb  ma-nguon/T18/weights.npz
 53571dcd9f04dad1bd9db616c95501963122598dc6f43fec80cd74c8824f87bf  ma-nguon/VoltisTFT/AcquisitionHealth.h
 cb90a039b824a7bd257f6bde1974032054415c85ba40f9fd2701716b2d071c66  ma-nguon/VoltisTFT/BufferedCanvas.h
-3196ff78294478b291e739fbc97e0afd1a1e936768a67885c39eaaf2118053b5  ma-nguon/VoltisTFT/CurrentMeter.h
-e5cbc82cffe5fd90f6597a4eacd68aaf41e6cd8877c731d1d88453ff0b13faf2  ma-nguon/VoltisTFT/DirectMqtt.h
+31d64dd7331983745f975fbef103716af17bec15ac050f29dd1120a33dbc664a  ma-nguon/VoltisTFT/ComputeBudget.h
+f31ed1bfe061ce1bb732aefbd8ad3e07ab93ef1f8a2d5d494860f9ec1f8f66a1  ma-nguon/VoltisTFT/CurrentMeter.h
+1337c871135076c9bd0e13ea687aff6af40dddce84ae5b530c6edc85a6cebfff  ma-nguon/VoltisTFT/DirectMqtt.h
 ea9f38edd34018ffc06170e83d84bf0b45720fc7be5925916a7e6d34ef4ad9df  ma-nguon/VoltisTFT/DirectTouch.h
 e3f11b8cc2b507b230f871d45345a42a34dbac9698c652a181b3c9bdb3ebfcd3  ma-nguon/VoltisTFT/DisplayConfig.h
+cbb07dcbffc0b54a30d723bec6120651116fd723556156052ed853b15c21f598  ma-nguon/VoltisTFT/DryerWatch.h
 780305d3ceb5f81cc3f0d019e2428d0f253f498dd5e9700caa221f0c216f10b7  ma-nguon/VoltisTFT/DualWiFi.h
 35db1f79879a64318d0ed8eb88b9a2b9686aa74a64bdfbe0546caf59760beb6e  ma-nguon/VoltisTFT/EnergyCounter.h
 6553562714fb119482422c28fe143a4a1f8cafde703ffa31ac0b18aa31c88a4a  ma-nguon/VoltisTFT/NetworkLifecycle.h
 fdf4632dd19042179827587fb1abcd98c2a6023a69896b83f8e73a794a4270ab  ma-nguon/VoltisTFT/NetworkPolicy.h
 f709b6ff71d3589399be8dbdc9305f18b70bf547dbcbff466cf37b5d49e76b48  ma-nguon/VoltisTFT/NilmPackets.h
-c497910c770be50d7ff6cda4530c80e13bc838a2d8bbe05e6a8a025b468755a6  ma-nguon/VoltisTFT/NoLoadMeter.h
-132d8604df51e269f6e095b380ce85c4897ac8f3c5b50b948046c1fe6a15c81e  ma-nguon/VoltisTFT/OtaTrust.h
+5f8c737bf75f307a2d903cb35c22c5d27429178a1d04d385b658c544bfa20eea  ma-nguon/VoltisTFT/NoLoadMeter.h
+603f0edd1d83312cdea583829f4886c3f70d224085cd22a4c0dff610b1a518d3  ma-nguon/VoltisTFT/OtaTrust.h
 43f54c4b582c07eb5e03ca8b3b7ecc8357a216d3b8102e9d31cf290561e714f4  ma-nguon/VoltisTFT/OtaUpdate.h
 ac5df0b10f4e31862ce4b624616d6c08080b47546a902afd3359f975364c6276  ma-nguon/VoltisTFT/PilotRate.h
-79f4a14ac3bfc00b82b0b1c868b8c5e76b8e34ca08350985727fa147835e83e0  ma-nguon/VoltisTFT/Pipeline.h
-1db9f6744a0f92c21005d231959de7086bc16ad658800a3a3a8ee1f0b50225fe  ma-nguon/VoltisTFT/PowerMeter.h
+6432110442dc371d2a8f6bd216e67d6b318b34859919bc7c79f9ab8ac0e9c1c6  ma-nguon/VoltisTFT/Pipeline.h
+2b3fe67d55d801236f9bd950d745e786043c8943fd8643d0dab11536f917c822  ma-nguon/VoltisTFT/PowerMeter.h
 96fe7da21a046433a7f1a5a76438064237e8f62db52d827f74492aa20e0f8e6b  ma-nguon/VoltisTFT/ProcessAuto.h
 3a2290915f259ac350ba58f96d1bc86affae1197926ecf49f87107414645c1cc  ma-nguon/VoltisTFT/PzemJ8.h
 d2fc091e42bac0b15b03d37d9c672443637d4b6d7fd5b7f67e0131f999efc814  ma-nguon/VoltisTFT/R7Capture.h
 8c4143c96ea325d7fe30b0209ea8d7bf637aa9db3cbf9355728a26cffbd9b885  ma-nguon/VoltisTFT/R7Packed.h
 a3b1168a47adbd602efb2ed8c202ba166f7663922912adf0a729332cea1be3d1  ma-nguon/VoltisTFT/R7Rolling.h
 efdc52abee83bbde9f7100d00e94330c8bde86800402dba017a8bbdb16bfb9cd  ma-nguon/VoltisTFT/RuntimeMemory.h
-bd24c3b774e3a626845ec1899e11142cff6d90cf26b9160e6c1b9d5aeff43f39  ma-nguon/VoltisTFT/ScadaArduino.h
+8370e101edf6a775256bce096d3a1b0086ac5b3e16c3844e4626ef270aaed3e2  ma-nguon/VoltisTFT/ScadaArduino.h
 c59b9e4f765aab42c951b1ba28bc9f8ee2e3d8268a3972a7a29b9ff3d786bf8e  ma-nguon/VoltisTFT/ScadaBrand.h
-f4f3827457a5fbf68b036cdcea224c586bd6986a2c03515e5d36c48eecbaa1c5  ma-nguon/VoltisTFT/ScadaCore.h
+e25b12816ade295180edf48c1932773bba68d68fca04b8309e58fd6b28db5f27  ma-nguon/VoltisTFT/ScadaCore.h
 f2196b32de4248be206c501a5532e6d9831064a709e3a903b1583647dde7b572  ma-nguon/VoltisTFT/ScadaFont.h
 720537a8c47cce07e94a4a65398e24abe60310747d9ec70b5755ba6f0e588fb8  ma-nguon/VoltisTFT/SceneAssets.h
 687b9d90e70b610bacc71a71f33b4d74ea3690ca9e4d9c955e5e4501dc15d42c  ma-nguon/VoltisTFT/SceneWorker.h
 4045efccaf27e58f0c3c3d1093f4d707213cfbec67ab4e6f9060abb1b71b0d1e  ma-nguon/VoltisTFT/SignalPolarity.h
 96cca333ce0f9eedfdd5fed4fbb8dde9afbafb6fa1a687524736b000f8137df2  ma-nguon/VoltisTFT/StationTools.h
 9174db72f0cada64ddae92261c02fef0b67f6e43db861a272b2f3fc6cca57c25  ma-nguon/VoltisTFT/T18Board.h
-f3d12b9d4b8ae10425d9c63516bcf078ed09eb71b07b8e29e535d93b7a1eb52e  ma-nguon/VoltisTFT/TelemetryPacket.h
+1ea24f8027541752582d4d406877345aaec56c9e9e983ffe368c2893eb136169  ma-nguon/VoltisTFT/TelemetryPacket.h
 6d659940734e8ed48f21fec83024528a87082ee327620b27a73fe22d4696ff21  ma-nguon/VoltisTFT/TouchMap.h
 2b647af8e24786e4b453a0495f70b82ac1371419ed26723386411e8750945a25  ma-nguon/VoltisTFT/Voltis.h
 be4b0eae6a5e9f88c42d7f2a0dab31976d10dbe714bdcbd45fed0fdc13439efd  ma-nguon/VoltisTFT/VoltisDSP.h
 26bb90418d4a95b9b91154ed53c6b9193d2737f7003a1d5ee04358e6b0a5479c  ma-nguon/VoltisTFT/VoltisDisplay.h
-40446477f590d38a0f3e1cdd8a4c00197b5e3f07e813162d8c006aa5f0150526  ma-nguon/VoltisTFT/VoltisIdentity.h
+3a6dd83f546c5513531c962a2806a040f8cf8ab24a5b3cba05a574311530e41c  ma-nguon/VoltisTFT/VoltisIdentity.h
 bcfa8c5cf3b525242645f464adde40945ef43e58c0b228247ec5017a45d5833f  ma-nguon/VoltisTFT/VoltisPool.h
-0e4f5b277e7021b50a96d9c3db8503bd601caf5d7595217395b2ab7e98fedf09  ma-nguon/VoltisTFT/VoltisTFT.ino
+009e0ec315d9adc01e02c9b31572132a39e0947df44caca96f676a739c1cdc6e  ma-nguon/VoltisTFT/VoltisTFT.ino
 aca2e723852b82a1cd2563fc623619ef8a8db52309433356bdca0e0986e46aca  ma-nguon/VoltisTFT/WireProtocol.h
-eef0100aab7e78e38e80296fb0314815f5ee4c2eb9ab78a2e4f7bd9a93eb43b7  ma-nguon/VoltisTFT/classify.hpp
-3f98fc339df693db4b7f4b3f2f1f3ca1038f96711897b0c83932bf05e4b065bd  ma-nguon/VoltisTFT/model.hpp
+4348d02cecd70ccbda7b6ac47377205f1d11541ab0858bd0c2acb7170301206c  ma-nguon/VoltisTFT/classify.hpp
+be31c17537517da21ede53c7d1ed3d735236a07a8c8f1d041d2cb908e99ff946  ma-nguon/VoltisTFT/model.hpp
 356e18fc245ff7c59cd9cc5c28e9165902696ab991bd4556f5d403e82841ab67  ma-nguon/VoltisTFT/partitions.csv
-191357f1527aa8e51a67da29f45a9bcc7aeead13fee915431f2bed7f8012a84d  ma-nguon/VoltisTFT/spectrum.hpp
+d2b442ed4d96a6e2bbf955898206b6f60dbee9d6bad528129b8af15fb76f19b6  ma-nguon/VoltisTFT/spectrum.hpp
 9cb4fd9f51d6bfbd50d1e82a8d9395fd4ff5a89bf0c38a2e13b66cf89dd3631c  ma-nguon/VoltisTFT/t18.hpp
-f1c27a04d7f200a588c520d1af0340b0124e9225d5c174c72ba2277c5ea9aa79  ma-nguon/VoltisTFT/trained.hpp
+9ad4606b93e720bc27e3444496b80a7eb3a621aa0fcd02fc89ce0203a2e7b78c  ma-nguon/VoltisTFT/trained.hpp
 be44fc9a5b1c67bc60d6ca0e24194db175e79941f9170faba81a8103636f41f5  ma-nguon/cpp/CheckT18.ino
 eef0100aab7e78e38e80296fb0314815f5ee4c2eb9ab78a2e4f7bd9a93eb43b7  ma-nguon/cpp/classify.hpp
 67f1c4def6deac7a8305d2302d34d5da844088731681eb08b07253b7a5fc1f71  ma-nguon/cpp/host.cpp
@@ -118,23 +245,32 @@ f1c27a04d7f200a588c520d1af0340b0124e9225d5c174c72ba2277c5ea9aa79  ma-nguon/cpp/t
 ec5e6be296ece183dda29602421d1d354e0878b35c600f5f4b5a81c8783d08c7  ma-nguon/decisions.py
 f1a7193e7881c914a9d1274a025acdb9b9b25a8fbb1c0c941a6302f0cccece4e  ma-nguon/fit_kernel.py
 8fd322386b72fd98f4179525414a7b29eacc65adb2325a1042c979039b24b76f  ma-nguon/kiem_tra.py
-3dd7ab746f81d18b3578f8169a5688731b0295bb76e88bb8056eec74c4a5c9fc  ma-nguon/matlab/compare_mat.py
-3c92e62aef976da6577cc2b6c79040b1e8dcaa430fe176f380c50f806611f77e  ma-nguon/matlab/export_mat.py
-32f1b0c0c0ec9cbc02d044cbc72a2622154f88d6cc71b619c828e76f2ad8a082  ma-nguon/matlab/run_t18.m
-bdacb57b0decb98cd65d243a539b95fbfb48901cf656b1c360f9836d2c7e6a03  ma-nguon/matlab/t18_features.m
-9ef58f67e9b2486717a5b8dd9db0f8ebc10f9edb68a915a138beaf1d67a685eb  ma-nguon/matlab/t18_predict.m
-2efff6d1f0c76dea4959c57da3009e34d199e8d210d0892fe8ad2db1f9b66a54  ma-nguon/matlab/t18_spectrum.m
+b7cd1c924eff501e5e4f860b0444496a0582835083368f193de54b0f4654c872  ma-nguon/live-r3-pzem/profile.json
+845783397a1846dab6acc4cb3a987b25c34a2d330168c866e5fbcac1240c15c1  ma-nguon/matlab/compare_mat.py
+6e350a1aabac2ef7b554bacb36c69606bc80d34864458a53d56d11c478e30da8  ma-nguon/matlab/export_mat.py
+b35b6a9e64fd717fe6dec5b330e045c07b237731b2b3aaf93d4f36eaf0997264  ma-nguon/matlab/run_t18.m
+a40515a902fedabfdba2c839c682d29ea6f0389e44fd35d4d8d8f5f3d1d853c1  ma-nguon/matlab/t18_features.m
+fad06c766854895ed2cef8d01c9d2caaae872440e9fba483af8f95b6edf4ae76  ma-nguon/matlab/t18_predict.m
+a950ec1e9768eb6e3c38cdbce8ccde16f9efea2116a2441a64ff3f5fa16e0df2  ma-nguon/matlab/t18_spectrum.m
 e0a94d505d2f04aeb58f00aa0d0c05e6e3464d3a6037480cb1477fc9d88b95f4  ma-nguon/refit.py
 dd58b7b990b041cc2e5c70457c0c20cc69c423b8c7bb4764236b1bf94c2ddbe6  ma-nguon/replay.py
 86e921c6127d8f07900d23c9e24ef4ad0ce7f68aec2ab814c6df2a3953d3b28b  ma-nguon/requirements.txt
 d2f09c99e76d4ad3f36e9cdf3535a3688713dfc4662e2e8752d1ddf72f5ba03e  ma-nguon/web/archive.mjs
-f000680d478363785f0401f5939970a85274065bb110e1fb14601a7c856c398c  ma-nguon/web/bundle.py
-acf19482a3d23a477230c6e981583edd79acd1df622621d6dfe549cb9f17a1c7  ma-nguon/web/collect-check.mjs
+ffb8f70b252ac970e0160a2cd8557fc7fe74038cafaee9c299fcd8b90e7ad245  ma-nguon/web/bundle.py
+f871208c9113680a9102819dd85d345bdc7183d40fc2e89f4a70c4949bc0e795  ma-nguon/web/collect-check.mjs
+33af4c9f7de19c8879963e065128f7ba566b2226cb49c7559627891edfbb2f67  ma-nguon/web/dryer-check.mjs
+57d1e77127eebbeb8b6657d80e8cbd83754b7065004f979b691a9052a7851403  ma-nguon/web/dryer.mjs
+460976d2be8e3d35a1ec353f04da8bc7dcdffbcf1e9edc9b5531c61ee670da2d  ma-nguon/web/dryer.sql
 738005bbea73d8f7080b30d73cb1f5ff11b35b83c100139d27dd78ef9141d126  ma-nguon/web/extension.sql
+b45c98ec692c9a8619aacc6cfd49de1d16cbe77f5743a03668dd7dde9f02d9ad  ma-nguon/web/film-check.mjs
+7d63e24450744b75f3787fd748dd0b37a343943779f675636d2a2e27f0091a73  ma-nguon/web/film-day-check.mjs
+0fdacdf8febc2d98c70801db0c73d07570a70ac716f56e79b782654646e062c8  ma-nguon/web/gate-check.mjs
 9d6c179f06019d8828e5e42b4f18a767e52594abd0d1f384c09a28aac499a37f  ma-nguon/web/history-check.mjs
-20132ff0feb1d587a631eac795ca57c1b0f1fd58fa45bcebcdaea8f21fab9ea6  ma-nguon/web/mqtt.mjs
+3d24d1c0494edf67dd2a0e9b7718f4e0048d0880c815e8cacfcd2da0359d1187  ma-nguon/web/mqtt.mjs
+56be5a09716030e6adfc966d47df2db6eabd63e7775293d91cd4c4252a3cc58e  ma-nguon/web/notify.mjs
 90b9448e02e7aac6feafdabea6e1d945f91231a1b80df44b343bb1a690608b0a  ma-nguon/web/projection-check.mjs
-e572f5e03b66b30ef890e3e6d0c18f3aebec03d7a2a53df4e3ab11da515ceb58  ma-nguon/web/roles-check.mjs
+20dd8055953ac9cf8b6e36fa5c79f1baf50588573f16c6e94fc1b79f8196fa81  ma-nguon/web/quota-check.mjs
+7c1c29ae550cf77da82ac761d75cb1b086ae29e799bdb57cfbab4f7aefa289fa  ma-nguon/web/roles-check.mjs
 3e39fadb5c44828cbb01b49bdd82459d36bf9b0aa82675601cc6ddabf944a485  ma-nguon/web/schema.sql
 053ead4952ff55b5fbbe2c9b1b9e8565c142f423f39ce0400469613d32e85d82  ma-nguon/web/tariff-check.mjs
 b495047bd93a9b06913511076f504daba17d5bbeb3e0650f3bb53a4220329c57  ma-nguon/web/ui/LICENSE.txt
@@ -152,35 +288,35 @@ c5436a08ac0e922f31df9feff55dda34e94b5a684e46fd15baa27898c3779895  ma-nguon/web/u
 c9067687ea2dd2f2922355e4816109adc0baeb9787decb09790a2962c016bd43  ma-nguon/web/ui/cycle.webp
 98036bda82f4f206ab953a5d52d46a92b971e874b20ca9b510e5edfc58757745  ma-nguon/web/ui/delta.webp
 8ba1d6dd7d19fe8ee36a6dd961fb7dbfa68fb57106a9bfd93b8455e554587e94  ma-nguon/web/ui/dryer.webp
-ed94c1efdcf2eb8c0dc075b434f403df7dc9367cce4cb4474b6f6f62e5c460b9  ma-nguon/web/ui/energy.js
+d9c81954252d06d806e0455d1dee6ffb5bec75abe5749e6e9f54ceb145362d08  ma-nguon/web/ui/energy.js
 4d363d798262f1e0667407dedd337c82e7fcf1f3c08a5cd63fab0131147746d7  ma-nguon/web/ui/energyview.webp
 47fc4599c8da8cacf67f190b0b4c3ce00b776e5ba440781ba4b229f947952a2e  ma-nguon/web/ui/fan.webp
 4a8356584bf582bfefb9c09cc75bed23f673a63098c6125930c99f64c08e26db  ma-nguon/web/ui/fanscore.webp
-daff4c573ad5da20e00af3c124f63ec9e84038b163112c1fa458d2c3cd390a84  ma-nguon/web/ui/favicon.svg
+54244fa5a61bcd691ad4a0fcc22f8719e4fa7fff45ca784800725a7c742a876a  ma-nguon/web/ui/favicon.svg
 b32fc8045c168774a2ad76856ba41bd0c6a7a7e249798839a880eea5940d6a65  ma-nguon/web/ui/flow.webp
 638bcd49dc65d44e9b7c427147ace7929dce7f1b51ea36c841c00c1fd500df21  ma-nguon/web/ui/font-license.txt
 55f1310b5aeb06f579e27a9891d9b38cacb9722a4b72e9e1abc126e7ba98df30  ma-nguon/web/ui/harmonic.webp
 d1cc9a62419e4286a9c65135637aca3a5255b2966ff54e58e87fcd24571fbbea  ma-nguon/web/ui/history.webp
 a9578dad6b8fba9eb766ede7ccf7f84655398bc0dba694bfd84cd831a6f1aa51  ma-nguon/web/ui/icons.svg
-a68d700f992af44c2999ef876c910344ba5ff17d635788a75efadfc593d5b02c  ma-nguon/web/ui/index.html
+76b27ed8e4650ba77e4b6ccd3e65d0ddbf7bd6b839b432837908536aa9a680bb  ma-nguon/web/ui/index.html
 fe3e84a022d094256c83083215350d853bedb648cad1265699aafe83186bcf05  ma-nguon/web/ui/inside.css
 9755c7fdcd5bbbdff3521fbe2ed570cf3044cc8f9cd43a29bf6ef79571cf715a  ma-nguon/web/ui/lamp.webp
 198bd8754ecebeb94242fc7da32e1c1ea5c9197a1aa987a67b7d1c32822ce7cc  ma-nguon/web/ui/laptop.webp
 2f7335119075b2079f1d882530bbc18728461612bf90743203d73a74a48f4d9b  ma-nguon/web/ui/latin-ext.woff2
 8c2def024c1bf31aacf3624ae3c4d701269b4ec3dc765c04830839f0d36b2d9e  ma-nguon/web/ui/latin.woff2
 795a8967bde913a5c34faface3566e2f5d1190c35a0da889dc701e49bb008416  ma-nguon/web/ui/ledscore.webp
-7a1aaef152987af0149a9fba7729072a534f7e0aab99ceeeaa2113d8c3436ade  ma-nguon/web/ui/library.js
+5f159be3f6f90cbf9d25d3d7ddd6f87f5a6b0cb2c10eac74d8868ce7f09428fc  ma-nguon/web/ui/library.js
 e4e2c23043a56aa8ee49eb9dac95857c1e3a9c36e6ce738e9a6f97f8efd47519  ma-nguon/web/ui/login.html
 d85c0d651e0226adbb56da7d233768a36beb5e619558c52c971e0992f41d5409  ma-nguon/web/ui/login.js
-dfa6fa12c09a56175914e30942fbec24f05cf66e5b1d875edbbc8d76fc910cb5  ma-nguon/web/ui/manage.html
+251de544f211b1049db1d86a381f39d54587326110219b6a502ccf94238cc223  ma-nguon/web/ui/manage.html
 8aa0c24a66d34abd4414c51aa9ef4c61d285fdd1364c802aab1be463c4d77488  ma-nguon/web/ui/manage.js
 21f9a027f79836d64103685d9459752e87dbcf1dccb7bb7b73f5b3943ac76aaa  ma-nguon/web/ui/measure.webp
 d25915f6f266981ae8387d534ad3cd3896755afb35f4e54722a4da74930ad274  ma-nguon/web/ui/monitor.webp
 6414e4041124f5c7609211d713468fdaa529fe82ffbef2b943be2fa233f20865  ma-nguon/web/ui/mqttflow.webp
 0f3e5afd3ad634dde8cb1a322bb169dd72b3f7fef7cff43a183faefcae4e8573  ma-nguon/web/ui/offset.webp
-980e0ab4643d2df2c204f9b8a62f3b7d330ff5f1f9631e603f96f054f3ecdae9  ma-nguon/web/ui/panel.css
-f79e0cb58e22f722a3f39bfee98ab811c4b0ee6d502dd3d93ab613c60dfbb12f  ma-nguon/web/ui/panel.html
-8b928d2d246a54f69eeb83e719b5d732c0b469128562941126554aa00f36a218  ma-nguon/web/ui/panel.js
+8add2aca490c12058ee1ec0c29cf9977b8707a21993b1c7e1b4b4d81bef37010  ma-nguon/web/ui/panel.css
+f4ba3214a86f897b9e4d6a2ceeb9d2376360c0061a9860b4bca7455e050d5db5  ma-nguon/web/ui/panel.html
+5e05d53b93def8876361fa3d37ca17336156275c01622abf30404191b49a0bd0  ma-nguon/web/ui/panel.js
 0ed7d0b166f0896130981ab6b2e1545b3976dc5982d6267df06f19a4bfa479f3  ma-nguon/web/ui/paths.webp
 5ed32aa6b67682f3c07d1c403294dcf116579d22699f9930d351fa07c098c145  ma-nguon/web/ui/pcb.webp
 180b47832e750e152fd7e7505b56eab35bc7e4f154dc7c1da8aeb0134e69b2e0  ma-nguon/web/ui/phasor.webp
@@ -193,7 +329,7 @@ d9525cd8ede57d72997e8acee9e665c4e526bde2b46db152dd6b147fa392290c  ma-nguon/web/u
 b2c0ca6b8a63bfd4e26e0fc7c7d2c6032f95996064b84f05f1b018f19995711f  ma-nguon/web/ui/sampling.webp
 88b7b2ab329aa9add279495b287658aececeaa7d7952ff3ba50958ec55311af4  ma-nguon/web/ui/schemeadc.webp
 c61e40d2c27af6457636235f4c7485a0cf7892721c292d96142452d6fa24e305  ma-nguon/web/ui/schemetft.webp
-250b734d12f95d0d461945b3b7206c788cd70fc5bade64d5d4c1887d23400fc8  ma-nguon/web/ui/settings.html
+e4720e74662d9a6105760e98783cc628c5101d021b7153e6ae5e665e736b11c5  ma-nguon/web/ui/settings.html
 b808ece297ee87de264caf90793435b2a20c01457b795175fc5d1e5b6c20c31f  ma-nguon/web/ui/setup.webp
 e212bbc91a800c79aad12f8f18742e74d32eeb48606776480e1407660fe696e7  ma-nguon/web/ui/spectrum.webp
 84e7970ce2eb5e1650712e2bd4675679ef86b18a391715ba55201cdda583deb1  ma-nguon/web/ui/spi.webp
@@ -208,4 +344,6 @@ dbf64d973b3987844df30992c93f47d24ac8935ee8c9b1e320942aeb1b367703  ma-nguon/web/u
 006397d09723777e881d2a21a6eec4ec46ad9e7fc58f4fece779a41f2ac47a2f  ma-nguon/web/ui/voltage.webp
 887461dd06537b7adb651227646829a41bde5e381a7173232e03787d2cd2f519  ma-nguon/web/ui/wave.webp
 242ac18565e7213c7a66d1e9a9aca3f163618c0d6412c3f153d033e6bbfeb21e  ma-nguon/web/ui/wiring.webp
-db250804689f119c0a3ab94aaf47f89c2a209a106973c3f43c6df9550b866bbb  ma-nguon/web/worker.mjs
+dbcc689268db861cdfe3bb4f57d9fda6033fbd8641a6d7b44e2e840f06f2c490  ma-nguon/web/upgrade-film-start.sql
+ea1756da4734a43bea0eeb5e7b51ecdb16471a8f2dea1b57be05eda4088faa34  ma-nguon/web/upgrade-film.sql
+bc21a864b0b2bc3e0ead82336b251d60afb6d1503325ab8d138925dcfcf0b8bc  ma-nguon/web/worker.mjs

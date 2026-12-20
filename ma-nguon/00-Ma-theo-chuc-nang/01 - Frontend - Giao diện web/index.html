@@ -1,0 +1,146 @@
+<!doctype html>
+<!-- Frontend · Giao diện web   /   Bản 19/12   /   index.html -->
+<!-- Bố cục trang giới thiệu. Các vùng nội dung được common.js thay theo đường dẫn, dựa vào danh mục trong library.js. -->
+<!-- Màn hình trình bày dữ liệu. Khi một giá trị sai, kiểm tra bản tin đầu vào trước khi thay đổi cách vẽ hoặc định dạng. -->
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>VOLTIS | Giám sát điện năng</title>
+<meta name="description" content="Khám phá hệ thống giám sát điện năng và nhận dạng bốn phụ tải từ một điểm đo do nhóm sinh viên PTIT TP.HCM thực hiện.">
+<link rel="icon" href="/favicon.svg">
+<link rel="preload" as="font" crossorigin href="/latin.woff2" type="font/woff2">
+<link rel="preload" as="font" crossorigin href="/vietnamese.woff2" type="font/woff2">
+<link rel="stylesheet" href="/style.css?fig=05a2">
+<script type="module" src="/common.js?fig=05a2"></script>
+<!--private-->
+</head>
+<body data-mode="<!--mode-->">
+<a class="skip" href="#noi-dung">Đến nội dung</a>
+<div id="public">
+<header class="public-top">
+ <div class="wrap navline">
+  <a class="brand" href="#tong-quan" aria-label="VOLTIS · Trang chủ"><img class="ptit" src="/ptit.png" alt="PTIT"><span></span><img class="mark" src="/favicon.svg" alt="">VOLTIS</a>
+  <nav id="publicNav" aria-label="Giới thiệu">
+   <a href="#tong-quan">Tổng quan</a><a href="#cau-tao">Cấu tạo</a><a href="#cong-nghe">Công nghệ T18</a><a href="#thuc-nghiem">Thực nghiệm</a><a href="#tai-lieu">Tài liệu</a>
+  </nav>
+  <div class="tools"><a class="btn dark" href="<!--link-->"><!--action--> {{arrow-up-right}}</a><button aria-label="Mở mục lục" id="mobileNav" class="iconbtn" aria-expanded="false" aria-controls="publicNav">{{menu}}</button></div>
+ </div>
+</header>
+<main id="noi-dung" tabindex="-1">
+<!-- Đây là vùng giới thiệu sản phẩm. Tránh nhầm số liệu minh họa với dữ liệu của phiên giám sát sau khi đăng nhập. -->
+<section data-page="tong-quan">
+ <div class="intro">
+  <div class="wrap hero">
+   <div class="lead">
+    <div class="eyebrow"><span></span>Đồ án tốt nghiệp <b>·</b> PTIT TP.HCM</div>
+    <h1>Nhận dạng phụ tải<br><em>từ một điểm đo.</em></h1>
+    <p>VOLTIS đo điện áp và dòng điện trên một nhánh chung. Từ hai tín hiệu này, hệ thống nhận biết quạt, đèn, sạc laptop và máy sấy đang bật hay tắt.</p>
+    <div class="actions"><a class="btn primary" href="#cau-tao">Khám phá thiết bị {{arrow-right}}</a><a class="btn" href="#thuc-nghiem">{{chart-column}} Kết quả đo</a></div>
+   </div>
+   <div class="showcase" aria-label="Ảnh bo R6 ở Hình 3.6">
+    <div class="grid-paper"></div>
+    <div class="board-frame">
+     <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+     <img class="hero-board" src="/board.webp" width="860" height="874" fetchpriority="high" alt="Ảnh thực tế bo R6 đã gắn ESP32-S3 và AD7606">
+     <a class="pointer mcu" href="#cau-tao/bo/0"><span>ESP32-S3</span></a>
+     <a class="pointer adc" href="#cau-tao/bo/1"><span>AD7606</span></a>
+    </div>
+    <div class="fig-id"><b>R6</b><span>Bo mạch nguyên mẫu</span><button class="iconbtn" data-zoom="board" aria-label="Phóng to ảnh bo R6">{{expand}}</button></div>
+   </div>
+  </div>
+ </div>
+ <div class="stats"><dl class="wrap">
+  <div><dt>Phụ tải theo dõi</dt><dd>04</dd></div><div><dt>Tổ hợp trạng thái</dt><dd>84</dd></div><div><dt>Lượt đo đánh giá</dt><dd>8.249</dd></div><div><dt>Địa điểm thử nghiệm</dt><dd>03</dd></div>
+ </dl></div>
+ <div class="wrap home-lab section-gap">
+  <div class="home-image">
+   <button class="picture" data-zoom="bench" aria-label="Mở ảnh bốn tải ở bàn thử"><img src="/bench.webp?v=d23314cf80" alt="Quạt bàn, đèn LED, sạc laptop và máy sấy tóc dùng chung một ổ điện" loading="lazy" width="1080" height="902"><span>{{expand}}</span></button>
+   <p class="source">Bàn thử của nhóm · Ảnh gốc Hình 5.1</p>
+  </div>
+  <div>
+   <div class="eyebrow"><span></span>Phụ tải trên bàn thử</div>
+   <h2>Bốn chữ số trên màn hình cho biết điều gì?</h2>
+   <p class="copy">Ở Hình 3.7, màn hình tủ đo hiển thị mã <strong>1010</strong>. Chọn từng trạng thái bên dưới để xem cách đọc mã của một tổ hợp khác.</p>
+   <div id="decoder"></div>
+   <a href="#cau-tao/tft" class="textlink">Xem màn hình thật {{arrow-right}}</a>
+  </div>
+ </div>
+ <div class="band"><div class="wrap nextrow"><div><div class="eyebrow"><span></span>Nhận dạng trên ESP32-S3</div><h2>Từ dạng sóng đến trạng thái thiết bị</h2></div><a class="btn" href="#cong-nghe">Xem cách T18 hoạt động {{arrow-right}}</a></div></div>
+</section>
+<!-- Các thẻ linh kiện mở hình và mô tả lấy cùng một mã tham chiếu từ library.js. -->
+<section data-page="cau-tao" class="wrap inner" hidden>
+ <div class="eyebrow"><span></span>Nguyên mẫu VOLTIS</div>
+ <h1>Cấu tạo thiết bị</h1>
+ <p class="desc">Chọn một vị trí trên hình để xem chức năng của từng bộ phận.</p>
+ <nav class="tabs" id="partsTabs" aria-label="Các góc nhìn thiết bị"></nav>
+ <div class="explorer">
+  <div class="stage">
+   <div id="partVisual"></div>
+   <div class="under"><p class="source" id="partSource"></p><button id="partZoom" class="quiet">{{expand}} Phóng to</button></div>
+  </div>
+  <article class="description">
+   <div id="partText" aria-live="polite"></div>
+   <div id="partIndex" class="pickers"></div>
+  </article>
+ </div>
+ <div class="more"><h2>Bản vẽ và ảnh liên quan</h2><div class="thumbs" id="partsExtra"></div></div>
+</section>
+<!-- Thứ tự các bước ở đây giúp giải thích đường đi tín hiệu. Việc nhận dạng thực sự thực hiện trên bo. -->
+<section data-page="cong-nghe" class="wrap inner" hidden>
+ <div class="eyebrow"><span></span>Thuật toán T18</div>
+ <h1>Từ tín hiệu tổng đến từng phụ tải</h1>
+ <p class="desc">Kỹ thuật giám sát phụ tải không xâm nhập (NILM) sử dụng tín hiệu tại một điểm đo chung. VOLTIS thực hiện nhận dạng ngay trên ESP32-S3.</p>
+ <nav class="tabs" id="flowTabs" aria-label="Các bước nhận dạng"></nav>
+ <select id="flowPicker" aria-label="Chọn bước của thuật toán T18"></select>
+ <div class="explorer tech">
+  <div class="stage" id="flowVisual"></div><article class="description" id="flowText"></article>
+ </div>
+ <div class="more"><h2>Tài liệu kỹ thuật</h2><div class="thumbs" id="flowExtra"></div></div>
+</section>
+<!-- Kết quả dùng bảng chốt. Đối chiếu bằng results.js và tables.js trước khi thay số trên giao diện. -->
+<section data-page="thuc-nghiem" class="wrap inner" hidden>
+ <div class="eyebrow"><span></span>Thực nghiệm · Tháng 12/2026</div>
+ <h1>Kết quả đo và nhận dạng</h1>
+ <p class="desc">Nhóm dùng cùng bộ thiết bị tại ba địa điểm. Độ đúng nhận dạng và độ lệch của phép đo điện được đánh giá riêng.</p>
+ <nav class="tabs" id="resultsTabs" aria-label="Phép đánh giá">
+  <a href="#thuc-nghiem">Nhận dạng phụ tải</a><a href="#thuc-nghiem/pzem">Đối chiếu PZEM</a><a href="#thuc-nghiem/gioi-han">Giới hạn kiểm chứng</a>
+ </nav>
+ <select id="resultPicker" aria-label="Chọn nội dung thực nghiệm"></select><div id="resultsBody"></div>
+</section>
+<!-- Vùng tra ảnh và số hình. Khi báo cáo thay trang cần sửa danh mục tương ứng trong library.js. -->
+<section data-page="tai-lieu" class="wrap inner" hidden>
+ <div class="eyebrow"><span></span>Hồ sơ kỹ thuật</div>
+ <h1>Tài liệu và bản vẽ</h1>
+ <p class="desc">Tra cứu hình trong báo cáo T18, mở bảng số liệu hoặc tìm nguồn tham khảo của nhóm.</p>
+ <div class="resources">
+  <a href="https://elsa9999.github.io/voltis-t18-tai-lieu/" target="_blank" rel="noopener">{{book-open}}<div><strong>Tra cứu báo cáo</strong><p>Các chương, bảng và phụ lục</p></div>{{arrow-up-right}}</a>
+  <a href="https://elsa9999.github.io/voltis-t18-tai-lieu/#bang" target="_blank" rel="noopener">{{file-spreadsheet}}<div><strong>Số liệu thí nghiệm</strong><p>Xem bảng và tải tệp CSV</p></div>{{arrow-up-right}}</a>
+  <a href="https://github.com/Elsa9999/voltis-t18-tai-lieu" target="_blank" rel="noopener">{{git-branch}}<div><strong>GitHub của nhóm</strong><p>Dữ liệu công khai của đồ án</p></div>{{arrow-up-right}}</a>
+ </div>
+ <!--repo-->
+ <div class="filter-row"><h2>Thư viện hình</h2><label class="search">{{search}}<input id="figureQuery" aria-label="Tìm hình" type="search" placeholder="Tìm hình, linh kiện hoặc trang…"></label></div>
+ <div class="tabs" id="figureFilters"></div>
+ <div class="fig-info"><p id="figureCount" class="source" role="status"></p><button id="clearFigures" type="button" class="textlink" hidden>Xóa bộ lọc</button></div>
+ <div id="figureGrid"  class="thumbs"></div>
+ <div class="howto"><h2>Hướng dẫn sử dụng</h2>
+ <details><summary>Xem số liệu từ tủ đo {{plus}}</summary><p>Tủ tự đo sau khi cấp nguồn, kể cả khi chưa có Wi-Fi. Để xem từ xa, kết nối tủ với Internet rồi mở Giám sát. Nếu màn hình tủ hiện “Đo tiếp”, hãy bấm nút đó khi đã kết thúc thu mẫu hoặc bảo trì. Sau 15 giây chưa có mẫu mới, trạng thái các tải chuyển về “Chưa rõ”.</p></details>
+ <details><summary>Phân biệt công suất và điện năng {{plus}}</summary><p>Công suất (W) phản ánh cả nhánh tại thời điểm đo. Điện năng (Wh) được tính từ công suất theo thời gian. Bộ đếm trên tủ bắt đầu lại khi khởi động bo. Máy chủ đọc bộ đếm tự động qua MQTT mỗi phút, kể cả khi bạn đóng trang. Để máy chủ nhận được số liệu, tủ cần duy trì đo và có kết nối Internet.</p></details>
+ <details><summary>Thu mẫu qua cổng USB {{plus}}</summary><p>Trên laptop đã cài VOLTIS USB, đăng nhập với quyền Thu mẫu hoặc Quản trị, sau đó chọn Thu mẫu và cho phép mở ứng dụng. Trên trạm, chọn đúng cổng của bo rồi bấm Nối USB. Tự đo tạm dừng trong lúc kết nối. Khi kết thúc, ngắt kết nối trên trạm rồi chọn “Đo tiếp” trên tủ nếu đang tạm dừng.</p></details>
+ <details><summary>Hiểu đúng các cảnh báo {{plus}}</summary><p>Cảnh báo điện áp và dòng điện phụ thuộc ngưỡng theo dõi do quản trị viên đặt riêng trên web. Hệ thống chỉ thông báo khi có kết nối và dữ liệu phù hợp. Cảnh báo không điều khiển thiết bị đóng cắt.</p></details>
+ </div>
+</section>
+</main>
+<footer class="public-foot"><div class="wrap">
+ <div><b>VOLTIS</b><p>Khoa Kỹ thuật Điện tử 2 · Học viện Công nghệ Bưu chính Viễn thông<br>Cơ sở tại TP. Hồ Chí Minh</p></div>
+ <div><a href="#cau-tao">Cấu tạo</a><a href="#cong-nghe">Công nghệ T18</a><a href="#tai-lieu">Tài liệu</a></div>
+</div></footer>
+</div>
+<!--panel-->
+<dialog id="lightbox" aria-labelledby="zoomTitle">
+ <div class="viewerbar"><div><h2 id="zoomTitle"></h2><p class="source" id="zoomSource"></p></div>
+ <div class="tools"><button class="iconbtn" id="lessZoom" aria-label="Thu nhỏ">{{zoom-out}}</button><button id="fitZoom" aria-label="Vừa khung">100%</button><button class="iconbtn" id="moreZoom" aria-label="Phóng to">{{zoom-in}}</button><a id="downloadFig" class="iconbtn" download aria-label="Tải hình">{{download}}</a><button id="closeZoom" class="iconbtn" aria-label="Đóng hình">{{x}}</button></div></div>
+ <div id="zoomWrap"><img id="zoomImage" alt=""></div>
+</dialog>
+</body></html>

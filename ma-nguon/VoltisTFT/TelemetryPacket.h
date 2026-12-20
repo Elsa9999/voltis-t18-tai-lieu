@@ -11,6 +11,7 @@ constexpr const char* PROFILE="b7cd1c924eff501e5e4f860b0444496a0582835083368f193
 constexpr unsigned MAX_PACKET=2304;
 struct Snapshot {
  voltis_trial::Total energy{};
+ bool dryKnown=false,dryTest=false;uint8_t dryLevel=0;uint32_t drySession=0,drySeconds=0;
  int8_t pilotFan=-1,pilotDryer=-1;bool pilotCaution=false;
  int8_t fanShadow=-1;
  int8_t contextFan=-1;
@@ -53,6 +54,13 @@ inline bool encode(const Snapshot& s,const char* id,const char* boot,uint64_t se
     if(n<0||size_t(n)>=cap-used)return false;
     used+=size_t(n);
  }else if(!append(",\"pilot_fltd\":null,\"pilot_caution\":false"))return false;
+ // session is boot-local. null denotes a manual, uncertain or unobserved interval.
+ if(q && s.dryKnown && s.ai_ok && s.accepted==15 && (bool(s.on&8u)==(s.drySession!=0))){
+    const int n=snprintf(out+used,cap-used,",\"dryer_run\":[%lu,%lu]",(unsigned long)s.drySession,(unsigned long)s.drySeconds);
+    if(n<0||size_t(n)>=cap-used)return false;
+    used+=size_t(n);
+    if(s.dryTest&&!append(",\"dryer_test\":true"))return false;
+ }else if(!append(",\"dryer_run\":null"))return false;
  if(q&&s.pilotValid&&std::isfinite(s.pilotRatio)){
     const int n=snprintf(out+used,cap-used,",\"pilot_u3\":{\"suspected\":%s,\"ratio\":%.7g,\"watch\":%s,\"domain_shift\":%s}",s.pilotRed?"true":"false",double(s.pilotRatio),s.pilotAmber?"true":"false",s.pilotDomain?"true":"false");
     if(n<0||size_t(n)>=cap-used)return false;

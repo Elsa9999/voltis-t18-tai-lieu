@@ -6,7 +6,9 @@
 #include <cstdio>
 #include <cstring>
 #include "StationTools.h"
+#include "NoLoadMeter.h"
 #include "ScadaBrand.h"
+#include "DryerWatch.h"
 
 // Platform-independent HMI: the desktop preview and ESP32 execute this same code.
 namespace scada {
@@ -18,7 +20,7 @@ enum Action { NONE=0, NAV=100, LOAD=200,
  WINDOW=323, WAVE_CH=324, PREV=325, NEXT=326,
  BENCH_RUN=400, BENCH_EXPORT=401, REF_FREEZE=402, REF_SAVE=403, REF_DOWN=404, REF_UP=405,
  REF_STEP=406, RESET_SESSION=407, CONFIRM_YES=408, CONFIRM_NO=409, TRUTH=410, ALARM_SELECT=420,
- ACK_ONE=428, TREND_FREEZE=425, REF_EXPORT=426, TOUCH_CALIBRATE=427, TREND_CHANNEL=430 };
+ DRYER_DETAIL=429, ACK_ONE=428, TREND_FREEZE=425, REF_EXPORT=426, TOUCH_CALIBRATE=427, TREND_CHANNEL=430, DRY_TRIAL=431 };
 struct Canvas {
  virtual void rect(int x,int y,int w,int h,uint32_t color,int radius=0)=0;
  virtual void line(int x,int y,int xx,int yy,uint32_t color)=0;
@@ -38,6 +40,8 @@ struct Hit { int x,y,w,h,action; };
 struct Event { uint32_t time; char message[64]; uint8_t severity; };
 struct Point { uint32_t time; float value[4]; bool valid[4]; }; // I / U / P / PF
 struct Sample {
+ no_load_meter::Audit zeroAudit{};
+ voltis_dryer::Reading dryerClock{};
  bool currentOK=false, aiOK=false, fanWaiting=false, wind1FanApplied=false, hotFanMode=false, boardModel=false;
  int inferredFanSpeed=-1,inferredDryerMode=-1;
  bool electricalOK=false,pfOK=false,lowSignal=false,noLoad=false;float voltageV=0,watts=0,powerFactor=0,apparentVA=0;
@@ -79,6 +83,9 @@ class App {
  int confirmAction=0;Page confirmReturn=SESSION;float refStep=.01f;
  void say(const char* s) { std::snprintf(notice,sizeof notice,"%s",s); noticeAt=now; dirty=true; }
  void log(const char* message,int severity=0){auto& e=events[eventCount++%32];e.time=now;e.severity=severity;std::snprintf(e.message,sizeof e.message,"%s",message);dirty=true;}
+ uint8_t dryerStage=0;
+ uint32_t dryerSession=0, dryerRepeat=0;
+ bool dryerFresh()const{return autoMonitor && fresh() && uint32_t(now-sampledAt)<=15000 && sample.dryerClock.known;}
  void alarms(){
    uint8_t next=0;
    if(haveSample&&!sample.currentOK)next|=1;
@@ -86,6 +93,17 @@ class App {
    if(haveSample&&(!sample.aiOK||sample.accepted!=15))next|=4;
    if(fresh()&&sample.pilotDomain)next|=16;
    if(haveSample&&sample.currentOK&&sample.currentA>settings.currentLimit)next|=8;
+   const auto& d=sample.dryerClock;
+   if(dryerFresh() && d.level()){
+     next|=32;
+     const uint32_t repeat=d.seconds>=900u?(d.seconds-900u)/180u:0u;
+     if(d.session!=dryerSession||dryerStage!=d.level()||dryerRepeat!=repeat){
+       dryerSession=d.session;dryerStage=d.level();dryerRepeat=repeat;
+       ackBits&=uint8_t(~32u);
+       char msg[62];std::snprintf(msg,sizeof msg,d.quick?"Thử sấy %lu giây":"Máy sấy %lu phút - kiểm tra",(unsigned long)(d.quick?d.seconds:d.seconds/60u));
+       log(msg,d.level()>=2?2:1);
+     }
+   }else if(!autoMonitor || (dryerFresh()&&(!d.session||d.cool))){dryerSession=0;dryerStage=0;dryerRepeat=0;}
    const char* msgs[]={"Lỗi chất lượng dữ liệu", "Quá hạn cập nhật dữ liệu", "AI chưa xác định đủ tải", "Dòng vượt ngưỡng theo dõi", "Lệch miền điện áp"};
    for(int i=0;i<5;++i)if((next&(1<<i))&&!(alarmBits&(1<<i)))log(msgs[i],i==0||i>=3?2:1);
    if(next!=alarmBits){ackBits&=next;alarmBits=next;dirty=true;}
@@ -131,8 +149,10 @@ class App {
    c.rect(0,206,320,34,SURFACE);c.line(0,206,320,206,LINE);
    const char* titles[]={"Tổng quan","Đồ thị","Thiết bị","Cảnh báo","Menu"};const Page pages[]={HOME,TREND,LOADS,ALARMS,MENU};
    for(int i=0;i<5;++i){int x=i*64;if(page==pages[i])c.rect(x+8,206,48,2,CYAN);c.rect(x+2,211,60,27,page==pages[i]?0x17413F:CARD,6);label(c,x+5,219,titles[i],10,page==pages[i]?CYAN:TEXT);hits[hitCount++]={x+2,211,60,27,NAV+pages[i]};}
+   if(alarmBits&32)c.rect(244,213,6,6,(ackBits&32)?MUTED:dryerStage>=2?RED:AMBER,3);
  }
 public:
+ voltis_dryer::Trial dryTrial{};
  int pressedHit=-1;bool touchCalibrationRequested=false;
  void pointer(bool down,int x=0,int y=0){int found=-1;if(down)for(int i=hitCount-1;i>=0;--i){const auto& h=hits[i];if(x>=h.x&&x<h.x+h.w&&y>=h.y&&y<h.y+h.h){found=i;break;}}if(found!=pressedHit){pressedHit=found;dirty=true;}}
  void touchOutline(Canvas& c){if(pressedHit<0||pressedHit>=hitCount)return;auto h=hits[pressedHit];c.line(h.x,h.y,h.x+h.w-1,h.y,CYAN);c.line(h.x,h.y+h.h-1,h.x+h.w-1,h.y+h.h-1,CYAN);c.line(h.x,h.y,h.x,h.y+h.h-1,CYAN);c.line(h.x+h.w-1,h.y,h.x+h.w-1,h.y+h.h-1,CYAN);}
@@ -184,7 +204,7 @@ public:
    sampledAt=now;haveSample=true;lastCapture=now;busy=false;captureRequested=false;
    stats.ingest(sample,now,staleAfterMs());
    if(benchPending){bench.add(sample,now,pendingTruth,pendingFan,pendingDryer);benchPending=false;page=BENCH_REPORT;log("Đã lưu một lượt kiểm AI");}
-   points[pointCount++%72]={now,{sample.lowSignal?0.f:sample.currentA,sample.voltageV,sample.lowSignal?0.f:sample.watts,sample.powerFactor},{sample.currentOK,sample.currentOK&&sample.electricalOK,sample.currentOK&&sample.electricalOK,sample.currentOK&&sample.electricalOK&&sample.pfOK}};alarms();dirty=true;
+   points[pointCount++%72]={now,{sample.currentA,sample.voltageV,sample.watts,sample.powerFactor},{sample.currentOK,sample.currentOK&&sample.electricalOK,sample.currentOK&&sample.electricalOK,sample.currentOK&&sample.electricalOK&&sample.pfOK}};alarms();dirty=true;
  }
  unsigned previousAccepted=0,previousOn=0;
  void retryNotice(unsigned attempt){say(attempt==0?"Đo lại 1/2":"Đo lại 2/2");}
@@ -200,6 +220,13 @@ public:
    }
    if(a>=LOAD&&a<LOAD+4){selectedLoad=a-LOAD;page=DETAIL;return;}
    if(a>=TRUTH&&a<TRUTH+4){if(benchPending){say("Đang thu lượt kiểm");return;}int j=a-TRUTH;if(j==0){fanMode=(fanMode+1)%3;truthMask=fanMode?truthMask|1:truthMask&~1u;}else if(j==3){dryerMode=(dryerMode+1)%7;truthMask=dryerMode?truthMask|8:truthMask&~8u;}else truthMask^=1u<<j;return;}
+   if(a==DRY_TRIAL){
+     if(dryTrial.armed){dryTrial.clear();say("Đã hủy thử");}
+     else if(!dryerFresh()||sample.dryerClock.session)say("Bật tự đo khi máy sấy tắt");
+     else {dryTrial.arm(now);say("Chờ máy sấy bật trong 2 phút");}
+     return;
+   }
+   if(a==DRYER_DETAIL){selectedAlarm=5;page=ALARM_DETAIL;return;}
    if(a>=ALARM_SELECT&&a<ALARM_SELECT+5){selectedAlarm=a-ALARM_SELECT;page=ALARM_DETAIL;return;}
    switch(a){
    case TOUCH_CALIBRATE:touchCalibrationRequested=true;break;
@@ -208,7 +235,7 @@ public:
    case BRIGHT:{say("Đèn nền DC cố định khi kiểm");}break;
    case INTERVAL:{settings.interval=settings.interval==0?5:settings.interval==5?10:settings.interval==10?15:settings.interval==15?30:0;platform.saveSettings(settings);}break;
    case LIMIT:{settings.currentLimit=settings.currentLimit>=2.0f?0.5f:settings.currentLimit+0.5f;platform.saveSettings(settings);}break;
-   case AUTO:if(autoMonitor){autoMonitor=false;captureRequested=false;log("Dừng tự đo");break;}{if(benchPending){say("Đang chờ lượt kiểm AI");break;}autoMonitor=true;captureRequested=true;lastCapture=now;log(autoMonitor?"Bật giám sát theo đợt":"Dừng giám sát theo đợt");}break;
+   case AUTO:if(autoMonitor){autoMonitor=false;captureRequested=false;sample.dryerClock={};alarms();log("Dừng tự đo");break;}{if(benchPending){say("Đang chờ lượt kiểm AI");break;}autoMonitor=true;captureRequested=true;lastCapture=now;log(autoMonitor?"Bật giám sát theo đợt":"Dừng giám sát theo đợt");}break;
    case TREND_CHANNEL:trendChannel=(trendChannel+1)%4;break;
    case WINDOW:trendSeconds=trendSeconds==300?900:trendSeconds==900?3600:300;break;
    case WAVE_CH:waveChannel=1-waveChannel;break;
@@ -253,7 +280,7 @@ public:
      bool powerOK=meterFresh&&meter.electricalOK;
      label(c,236,37,"Công suất tổng",10,MUTED);
      if(powerOK){
-       double watts=meter.lowSignal?0.:double(meter.watts);
+       double watts=double(meter.watts);
        std::snprintf(b,sizeof b,std::fabs(watts)<10.?"%.1f W":"%.0f W",watts);
      }
      else std::snprintf(b,sizeof b,"-- W");
@@ -265,16 +292,20 @@ public:
      for(int j=0;j<3;j++){
        int y=84+j*30;
        bool valid=meterFresh&&(j==1?meter.currentOK:meter.electricalOK)&&(j!=2||meter.pfOK);
-       if(valid)std::snprintf(b,sizeof b,formats[j],meter.lowSignal&&j==1?0.:double(values[j]));
+       if(valid)std::snprintf(b,sizeof b,formats[j],double(values[j]));
        else std::snprintf(b,sizeof b,"--");
        label(c,237,y,meterNames[j],10,MUTED);label(c,237,y+12,b,13,valid?TEXT:AMBER);
      }
      button(c,10,181,95,22,"Đo một lượt",CAPTURE);
-     button(c,106,179,104,28,autoMonitor?"Dừng tự đo":"Bật tự đo",AUTO,autoMonitor);
+     button(c,106,179,104,28,autoMonitor?"Tạm dừng":"Đo tiếp",AUTO,autoMonitor);
      // The previous result stays visible. Only exceptions need a message.
      const char* warning=!haveSample?(busy?"Đang đo":"Chưa có mẫu"):!sample.currentOK?"Lỗi đo":!fresh()?"Dữ liệu cũ":
-       !sample.electricalOK?"Lỗi số đo":known!=15u?"Tải chưa rõ":sample.nilmCaution?"Gần ngưỡng":sample.pilotDomain?"Lệch điện áp":sample.noLoad?"Không tải":sample.lowSignal?"Dưới ngưỡng":busy?"Đang đo":"";
-     if(*warning)label(c,213,185,warning,10,haveSample&&(!sample.currentOK||!sample.electricalOK)?RED:AMBER);
+       !sample.electricalOK?"Lỗi số đo":known!=15u?"Tải chưa rõ":sample.nilmCaution?"Gần ngưỡng":sample.pilotDomain?"Lệch điện áp":sample.noLoad?"Không tải":sample.lowSignal?"Tín hiệu yếu":busy?"Đang đo":"";
+     if(alarmBits&32){
+       std::snprintf(b,sizeof b,"Sấy %lu:%02lu",(unsigned long)(sample.dryerClock.seconds/60),(unsigned long)(sample.dryerClock.seconds%60));
+       c.rect(213,180,103,23,dryerStage>=2?0x841D2C:0x754009,4);
+       label(c,219,185,b,11,TEXT);hits[hitCount++]={213,180,103,23,DRYER_DETAIL};
+     }else if(*warning)label(c,213,185,warning,10,haveSample&&(!sample.currentOK||!sample.electricalOK)?RED:AMBER);
      break;}
    case PROCESS:{
      const char* names[]={"SCT / ZMPT","AD7606","ESP32-S3"};for(int i=0;i<3;++i){int x=10+i*104;box(c,x,43,92,45);label(c,x+7,51,names[i],11);label(c,x+7,68,i==0?"Đầu đo":i==1?"2 kSPS / đợt":"AI tại thiết bị",10,MUTED);if(i<2){c.line(x+92,65,x+103,65,CYAN);}}
@@ -334,14 +365,24 @@ public:
      std::snprintf(b,sizeof b,"Liên tiếp %u lượt cùng trạng thái",fresh()?stats.streak[selectedLoad]:0);label(c,13,187,b,10,MUTED);break;}
    case ALARMS:{
      const char* names[]={"Chất lượng dữ liệu", "Dữ liệu quá hạn", "AI chưa xác định", "Ngưỡng dòng theo dõi", "Lệch miền điện áp"};
+     const auto& d=sample.dryerClock;
+     const bool activeDry=dryerFresh() && d.session;
+     const uint32_t dc=(alarmBits&32)?(dryerStage>=2?RED:AMBER):activeDry?CYAN:MUTED;
+     box(c,10,34,300,25,CARD,dc);
+     label(c,18,40,d.quick||dryTrial.armed?"Thử máy sấy":"Máy sấy",11);
+     if(activeDry&&d.cool)std::snprintf(b,sizeof b,"%s / Không nhắc",loadState(3));
+     else if(activeDry)std::snprintf(b,sizeof b,"%lu:%02lu   %s",(unsigned long)(d.seconds/60),(unsigned long)(d.seconds%60),
+       (ackBits&32)?"Đã nhận":d.level()>=3?"Kiểm tra ngay":d.level()==2?"Cho máy nghỉ":d.level()?"Nhắc sớm":"Đang chạy");
+     else std::snprintf(b,sizeof b,"%s",!autoMonitor?"Cần tự đo":!dryerFresh()?"Chờ số đo":"Tắt");
+     label(c,128,40,b,11,dc);hits[hitCount++]={10,34,300,25,DRYER_DETAIL};
      for(int i=0;i<5;++i){
-       const int y=35+i*26;
+       const int y=61+i*22;
        bool active=alarmBits&(1<<i),seen=ackBits&(1<<i);
-       box(c,10,y,300,24);label(c,18,y+6,names[i],11);
+       box(c,10,y,300,20);label(c,18,y+4,names[i],11);
        const char* mark=active?(seen?"ĐÃ NHẬN":(i==4?"LỆCH ÁP":"CÓ LỖI")):
            i==4&&(!fresh()||!sample.pilotValid)?"CHƯA ĐO":i==4&&sample.pilotAmber?"THEO DÕI":"BÌNH THƯỜNG";
-       label(c,222,y+7,mark,10,active?(i==4?RED:AMBER):i==4&&fresh()&&sample.pilotAmber?AMBER:MUTED);
-       hits[hitCount++]={10,y,300,24,ALARM_SELECT+i};
+       label(c,220,y+5,mark,10,active?(i==4?RED:AMBER):i==4&&fresh()&&sample.pilotAmber?AMBER:MUTED);
+       hits[hitCount++]={10,y,300,21,ALARM_SELECT+i};
      }
      button(c,10,172,150,28,"Xác nhận cảnh báo",ACK);label(c,169,180,"Không xóa nguyên nhân",10,MUTED);break;}
    case HISTORY:{
@@ -357,7 +398,7 @@ public:
      else std::snprintf(b,sizeof b,"Nghỉ %d s",settings.interval);
      button(c,165,40,145,35,b,INTERVAL);
      std::snprintf(b,sizeof b,"Ngưỡng I %.1f A",settings.currentLimit);button(c,10,81,145,35,b,LIMIT);
-     button(c,165,81,145,35,autoMonitor?"Dừng giám sát":"Bật giám sát",AUTO,autoMonitor);
+     button(c,165,81,145,35,autoMonitor?"Tạm dừng":"Đo tiếp",AUTO,autoMonitor);
      button(c,10,122,145,35,"Thông tin trạm",NAV+SYSTEM);button(c,165,122,145,35,"Căn cảm ứng",TOUCH_CALIBRATE);
      button(c,10,163,300,35,"Trở về tổng quan",NAV+HOME);break;}
    case SYSTEM:{
@@ -434,6 +475,22 @@ public:
      const char* lines[]={"1. Xem tuổi dữ liệu trước khi đọc số.","2. Chạm tải để xem vì sao AI quyết định.","3. CHƯA RÕ: chưa đủ bằng chứng bật/tắt.","4. Kiểm thử: nhập trạng thái thật rồi đo.","5. Giữ hình đồ thị không dừng lấy mẫu.","6. Nền sấy nóng có thể che tải quạt nhỏ."};
      for(int j=0;j<6;++j)label(c,13,42+j*23,lines[j],10,j?MUTED:TEXT);button(c,10,179,300,25,"Thông tin trạm & phiên bản",NAV+SYSTEM);break;}
    case ALARM_DETAIL:{
+     if(selectedAlarm==5){
+       const auto& d=sample.dryerClock;
+       const uint32_t col=(alarmBits&32)?(d.level()>=2?RED:AMBER):CYAN;
+       box(c,10,39,300,43,CARD,col);
+       if(dryerFresh()&&d.cool)std::snprintf(b,sizeof b,"Sấy %s   /   Không nhắc",loadState(3));
+       else if(dryerFresh()&&d.session)std::snprintf(b,sizeof b,"Sấy %s    %lu:%02lu",loadState(3),(unsigned long)(d.seconds/60),(unsigned long)(d.seconds%60));
+       else std::snprintf(b,sizeof b,"Máy sấy   %s",!autoMonitor?"Cần tự đo":!dryerFresh()?"Chờ số đo":"Tắt");
+       label(c,20,51,b,14,col);
+       label(c,13,89,dryerFresh()&&d.cool?"Gió mát chỉ nhắc khi thử.":dryTrial.armed?"Đã bật thử. Chờ máy sấy chạy.":d.level()>=3&&dryerFresh()?"Kiểm tra ngay, tắt khi không dùng.":d.level()==2&&dryerFresh()?"Hãy tắt và cho máy nghỉ.":d.level()==1?"Kiểm tra nếu máy sấy vẫn chạy.":"Chỉ nhắc khi dùng nhiệt.",12,col);
+       label(c,13,111,d.quick||dryTrial.armed?"Thử: 15, 30 và 45 giây.":"Nhắc sau 5, 10 và 15 phút dùng nhiệt.",11,TEXT);
+       label(c,13,130,d.quick||dryTrial.armed?"Mở web để nhận Zalo lúc 30 và 45 s.":"Sau đó nhắc lại mỗi 3 phút.",11,MUTED);
+       label(c,13,150,"Không đo nhiệt, không tự ngắt điện.",11,MUTED);
+       if(dryerFresh()&&!d.session)button(c,10,178,145,27,dryTrial.armed?"Hủy thử":"Thử 45 giây",DRY_TRIAL,dryTrial.armed);
+       else if(alarmBits&32)button(c,10,178,145,27,(ackBits&32)?"Đã xác nhận":"Xác nhận",ACK_ONE);
+       button(c,165,178,145,27,"Cảnh báo",NAV+ALARMS);break;
+     }
      const char* names[]={"Chất lượng dữ liệu","Quá hạn cập nhật","AI chưa xác định","Dòng vượt ngưỡng","Lệch miền điện áp"};
      box(c,10,39,300,42);label(c,20,51,names[selectedAlarm],14,alarmBits&(1<<selectedAlarm)?AMBER:GREEN);
      const char* rows[5][3]={{"Kiểm mã lỗi và thông số từng lượt.","Phần mềm chưa xác nhận được mối hàn.","Lấy lượt mới sau khi kiểm đường đo."},{"Giá trị cũ không phải giá trị hiện tại.","Đo mới hoặc bật đo định kỳ.","Hạn chờ tối thiểu 15 giây."},{"Một hoặc nhiều tải chưa được chốt.","Xem sự đồng thuận và điểm hỗ trợ.","Không đổi thành TẮT khi chưa rõ."},{"Ngưỡng do người dùng đặt để theo dõi.","Đối chiếu tải thật và hệ đo.","Cảnh báo này không tự ngắt điện."},{"Dạng áp khác các đợt đã học.","Kiểm lại nấc và trạng thái tải.","So sánh khi điện áp ổn định."}};

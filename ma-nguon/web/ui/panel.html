@@ -72,8 +72,8 @@
      <a href="#dien-nang" class="textlink">Xem lịch sử {{arrow-right}}</a>
     </article>
     <details class="guide"><summary>Vì sao chưa thấy số đo hoặc trạng thái? {{plus}}</summary>
-    <p>Kiểm tra tủ đang bật tự đo trên màn hình TFT và đã có Wi-Fi. Nếu trạm USB đang thu, hãy chờ kết thúc phiên. Khi quá 15 giây chưa có số đo mới, VOLTIS ẩn các trị số tức thời. Dấu gạch ngang khác với giá trị 0.</p>
-    <p>Biểu đồ và tệp CSV của phiên này chỉ chứa những mẫu nhận được khi mở trang. Tủ có thể gửi bản tin thưa hơn khi tải ổn định. Điện năng lấy theo bộ đếm trên tủ.</p></details>
+    <p>Tủ tự đo khi cấp nguồn. Kiểm tra Wi-Fi và màn hình tủ. Nếu thấy “Đo tiếp”, hãy chọn nút này sau khi kết thúc phiên thu USB hoặc bảo trì. Khi quá 15 giây chưa có số đo mới, VOLTIS ẩn các trị số tức thời. Dấu gạch ngang khác với giá trị 0.</p>
+    <p>Biểu đồ và tệp CSV của phiên này chỉ chứa những mẫu nhận được khi mở trang. Khi tải ổn định, tủ gửi bản tin khoảng 10 giây một lần. Điện năng lấy theo bộ đếm trên tủ.</p></details>
    </section>
    <section data-page="phu-tai" hidden>
     <div class="station-heading"><div><h2>Thiết bị trên nhánh đo</h2><p id="loadStamp">Đang chờ mẫu đã kiểm tra.</p></div><a class="btn" href="#cong-nghe">{{cpu}} Cách T18 nhận dạng</a></div>
@@ -162,7 +162,7 @@
       <div class="fine" id="periodNotice" role="status"></div>
     </article>
     <details class="guide"><summary>Điện năng và chi phí được tính như thế nào? {{plus}}</summary>
-     <p>Máy chủ tự đọc bộ đếm Wh mỗi phút qua MQTT, kể cả khi không mở web. Giữ tủ có nguồn, bật Tự đo và kết nối Internet. Hệ thống lưu mốc đầu và cuối của mỗi giờ theo từng lần khởi động. Các bản tin trùng không làm tăng điện năng. Giờ hiển thị theo Việt Nam (UTC+7). Nếu hai mốc nằm ở hai giờ liền nhau và cách nhau tối đa 90 giây, phần chênh được chia theo thời gian ở mỗi giờ.</p>
+     <p>Máy chủ tự đọc bộ đếm Wh mỗi phút qua MQTT, kể cả khi không mở web. Giữ tủ có nguồn, đang đo và có kết nối Internet. Hệ thống lưu mốc đầu và cuối của mỗi giờ theo từng lần khởi động. Các bản tin trùng không làm tăng điện năng. Giờ hiển thị theo Việt Nam (UTC+7). Nếu hai mốc nằm ở hai giờ liền nhau và cách nhau tối đa 90 giây, phần chênh được chia theo thời gian ở mỗi giờ.</p>
      <p>Đoạn qua lần khởi động khác hoặc qua ranh giới giờ mà hai mốc cách nhau hơn 90 giây được bỏ qua. Tủ ngừng gửi hoặc bị tắt trước lượt ghi có thể làm thiếu dữ liệu cuối phiên. Thời gian đủ mẫu do thiết bị ghi nhận. Khoảng trống không được tính là 0 Wh. Dữ liệu được lưu tối đa khoảng 400 ngày khi trạm hoạt động.</p>
      <p>Với giá EVN, mỗi phần điện năng chịu đơn giá của bậc tương ứng. Với giá cố định, VOLTIS nhân tổng kWh với giá quản trị viên đặt. Lựa chọn hiển thị được lưu trên trình duyệt này.</p>
     </details>
@@ -170,12 +170,21 @@
    </section>
    <section data-page="canh-bao" hidden>
     <div class="station-heading"><div><h2>Tình trạng trạm đo</h2><p id="monitorTime">Tình trạng theo số đo mới nhất</p></div><button class="btn" id="refreshEvents">{{refresh-cw}} Tải lại</button></div>
-    <div id="conditions" class="buckets"></div>
+    <article class="paper dryer" id="dryer">
+     <div class="line"><h3>{{bell-ring}} Máy sấy tóc</h3><strong id="dryTime">—</strong></div>
+     <p id="filmStatus" class="advice" hidden></p>
+     <p id="dryMode"></p><progress id="dryBar" value="0" max="900" aria-label="Thời gian chạy đến mốc 15 phút"></progress>
+     <p id="dryAdvice" role="status"></p>
+     <p class="fine" id="dryNote"></p>
+     <details><summary>Mô phỏng trên trình duyệt</summary><p class="fine">Mô phỏng riêng trên trình duyệt. Không gửi Zalo hoặc ghi nhật ký.</p>
+     <button class="btn" id="dryDemo">Chạy mô phỏng</button> <span id="dryExample" aria-live="polite"></span></details>
+    </article>
+    <div id="conditions"  class="buckets"></div>
     <!--settings-->
     <article class="paper journal">
-     <div class="line"><h3>Nhật ký trạm đo</h3><select class="select-st" id="filterEvent" aria-label="Lọc nhật ký"><option value="">Tất cả</option><option value="signal">Kết nối</option><option value="voltage">Điện áp</option><option value="current">Dòng điện</option></select></div>
+     <div class="line"><h3>Nhật ký trạm đo</h3><select class="select-st" id="filterEvent" aria-label="Lọc nhật ký"><option value="">Tất cả</option><option value="dryer">Máy sấy</option><option value="signal">Kết nối</option><option value="voltage">Điện áp</option><option value="current">Dòng điện</option></select></div>
      <div id="logList"></div>
-     <p class="fine">Tối đa 200 sự kiện gần nhất trong 90 ngày. Trang ghi thay đổi trạng thái khi có phiên giám sát kết nối. Khi trạm đóng, một số sự kiện có thể không được ghi nhận.</p>
+     <p class="fine">Tối đa 200 sự kiện gần nhất trong 90 ngày. Khi đóng web, máy chủ kiểm tra mỗi phút. Trong chế độ quay video, máy chủ tiếp tục nghe MQTT giữa các lần kiểm tra. Mất kết nối có thể làm gián đoạn cảnh báo.</p>
     </article>
     <div class="advice">{{info}} <span>Cảnh báo trên web mang tính thông tin. Việc bảo vệ quá dòng và chống rò do RCBO của tủ đảm nhiệm.</span></div>
    </section>

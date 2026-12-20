@@ -2,6 +2,15 @@
 
 [Tra cứu HS-03](https://elsa9999.github.io/voltis-t18-tai-lieu/#hs-03) · [Bảng A.1](https://elsa9999.github.io/voltis-t18-tai-lieu/#bang-a.1) · [Kết quả thực nghiệm](https://elsa9999.github.io/voltis-t18-tai-lieu/#bang-5.10)
 
+## Cập nhật ngày 20/12/2026
+
+- [Mã có chú thích theo tám nhóm chức năng](00-Ma-theo-chuc-nang/) tách giao diện, máy chủ, SQL, firmware, mô hình, MATLAB, phép thử và công cụ đóng gói.
+- [ESP32-S3](VoltisTFT/VoltisTFT.ino) tự đo sau khi khởi động. [Bộ lọc nền](VoltisTFT/NoLoadMeter.h) xử lý số đo trước khi hiển thị, gửi qua MQTT và tính điện năng. [Bộ theo dõi máy sấy](VoltisTFT/DryerWatch.h) đếm thời gian hoạt động.
+- [Web R14](web/worker.mjs) có [quy tắc nhắc](web/dryer.mjs) và [kênh Zalo](web/notify.mjs). Mốc 45 giây cho cả gió mát thuộc chế độ trình diễn. Hệ thống không đo nhiệt độ và không tự ngắt điện.
+- [Bốn hàm MATLAB](matlab/) dùng để phát lại dữ liệu, tính phổ, trích đặc trưng và đối chiếu dự đoán T18. Đọc lần lượt run_t18.m, t18_predict.m, t18_spectrum.m và t18_features.m. Bộ này chạy bằng mã MATLAB, không yêu cầu mô hình Simulink.
+
+Các thay đổi sau đợt đo ngày 18/12 giữ nguyên trọng số T18. [Kiểm tra bổ sung](../du-lieu/Kiem-tra-1912.md) được ghi riêng, không cộng thêm vào 8.249 lượt của báo cáo.
+
 ## Chạy thử trên máy tính
 
 Tải kho bằng **Code → Download ZIP** ở [trang chính](https://github.com/Elsa9999/voltis-t18-tai-lieu). Giải nén, mở cửa sổ lệnh trong thư mục `ma-nguon` và chạy với Python 3.12.
@@ -38,6 +47,11 @@ node --no-warnings history-check.mjs
 node --no-warnings projection-check.mjs
 node --no-warnings tariff-check.mjs
 node --no-warnings roles-check.mjs
+node --no-warnings gate-check.mjs
+node --no-warnings dryer-check.mjs
+node --no-warnings film-check.mjs
+node --no-warnings film-day-check.mjs
+node --no-warnings quota-check.mjs
 ```
 
 ## Phạm vi của bản công khai

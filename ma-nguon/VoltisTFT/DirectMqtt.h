@@ -148,7 +148,7 @@ inline bool connectClient(){
  if(esp_mqtt_client_start(client)!=ESP_OK){destroy();return false;}return true;
 }
 inline void worker(void*){
- nilmnet_policy::PilotRate rate{};
+ nilmnet_policy::PilotRate rate{};uint8_t priorTest=0;
  pairwifi::Policy network{};
  uint32_t lastConnect=millis()-5000,lastHealth=0;
  nilm_iot::Snapshot pending{};bool have=false;static char json[nilm_iot::MAX_PACKET];
@@ -203,9 +203,10 @@ inline void worker(void*){
   if(xQueueReceive(mailbox,&pending,0)==pdTRUE)have=true;
   if(!connected.load()||!have||esp_mqtt_client_get_outbox_size(client)>0)continue;
   if(!nilmnet_policy::fresh(mono(),pending.end_us)){have=false;continue;}
-  if(!rate.ready(pending,millis()))continue;
+  const uint8_t testLevel=pending.dryTest?1+pending.dryLevel:0;
+  if(testLevel==priorTest&&!rate.ready(pending,millis()))continue;
   if(nilm_iot::encode(pending,device,boot,mono(),ESP.getFreeHeap(),uxTaskGetStackHighWaterMark(nullptr),WiFi.RSSI(),json,sizeof json)){
-   if(esp_mqtt_client_enqueue(client,topic,json,0,1,0,true)>=0){rate.pushed(pending,millis());have=false;}
+   if(esp_mqtt_client_enqueue(client,topic,json,0,1,0,true)>=0){priorTest=testLevel;rate.pushed(pending,millis());have=false;}
   }
  }
 }
@@ -237,6 +238,7 @@ inline void sampleEnd(){endUs=mono();}
 template<class S> inline void finish(const S& s,unsigned count,unsigned valid,unsigned skipped,unsigned warmup,unsigned clipped,bool automatic){
  {nilm_iot::Snapshot p{};p.sequence=++sequence;p.start_us=startUs;p.end_us=endUs;
   timeval tv{};gettimeofday(&tv,nullptr);if(tv.tv_sec>=1704067200){const uint64_t now=mono();p.utc_ms=uint64_t(tv.tv_sec)*1000+tv.tv_usec/1000-(now-endUs)/1000;}
+  if(automatic && s.dryerClock.known){p.dryKnown=true;p.dryTest=s.dryerClock.quick;p.dryLevel=s.dryerClock.level();p.drySession=s.dryerClock.session;p.drySeconds=s.dryerClock.seconds;}
   p.contextFan=s.contextFan;
   p.firstFanEdge=s.firstFanEdge;
   p.fanShadow=s.fanShadow;p.fanShadowScore=s.fanShadowScore;
@@ -247,6 +249,16 @@ template<class S> inline void finish(const S& s,unsigned count,unsigned valid,un
   p.count=count;p.valid=valid;p.skipped=skipped;p.warmup_errors=warmup;p.clipped=clipped;p.inference_ms=s.inferenceMs;
   p.heap=ESP.getFreeHeap();p.min_heap=ESP.getMinFreeHeap();p.largest_block=heap_caps_get_largest_free_block(MALLOC_CAP_8BIT);p.stack_free=uxTaskGetStackHighWaterMark(nullptr);
   p.energy=energy.add(p.sequence,p.end_us,p.P,automatic && p.start_us<p.end_us && nilm_iot::quality(p));
+  // USB audit in integer units, only with a host attached. No added MQTT packets.
+  // seq, decision, raw uA/mW, committed uA/mW, cumulative uWh, accepted on-mask (-1 = unknown).
+  if(Serial && automatic && nilm_iot::quality(p)){
+    const auto& a=s.zeroAudit;
+    Serial.printf("Z1 %llu %u %ld %ld %ld %ld %llu %d\n",
+      (unsigned long long)p.sequence,unsigned(a.decision),
+      lround(double(a.rawA)*1e6),lround(double(a.rawW)*1e3),
+      lround(double(p.I)*1e6),lround(double(p.P)*1e3),
+      (unsigned long long)(p.energy.wh*1e6+.5),p.ai_ok&&p.accepted==15u?int(p.on):-1);
+  }
   if(mailbox){if(uxQueueMessagesWaiting(mailbox))++dropped;p.dropped=dropped;xQueueOverwrite(mailbox,&p);}
  }busy=false;
  if(networkTask)xTaskNotifyGive(networkTask);

@@ -218,7 +218,7 @@ function paintOutlook(view,tariff,price){
  by('projectionWait').hidden=ready
  by('projectionWait').textContent=limited?'Tạm ẩn ước tính vì dữ liệu truy vấn chưa đầy đủ.':count<3?
   'Dự báo sẽ hiện khi có 3 ngày đã kết thúc, mỗi ngày đo được ít nhất 22 giờ 48 phút.':
-  'Chưa có ngày đủ mẫu trong 3 ngày gần nhất. Hãy kiểm tra Tự đo và kết nối của tủ.'
+  'Chưa có ngày đủ mẫu trong 3 ngày gần nhất. Kiểm tra trạng thái đo và kết nối của tủ.'
  by('monthBase').textContent=limited?'':actual===null?'Chưa có khoảng đo hợp lệ trong tháng này.':
    'Tháng này tủ đã ghi nhận '+displayWh(actual)+' trong '+duration(seconds)+'.'
  by('forecastRate').textContent=tariff==='evn'?'Nhánh bốn tải · EVN 5 bậc, chưa gồm VAT':
@@ -260,13 +260,13 @@ function energyUI(request,getPrice){
  const now=()=>Date.now()
  const active=()=>document.body.dataset.route==='dien-nang'
  const dateLabel=()=>isoDate(stamp).slice(0,mode==='day'?10:mode==='month'?7:4)
- const choice=by('tariffChoice'),tariffSetting='voltis.energy.tariff.v1'
+ const choice=by('tariffChoice'),key='voltis.energy.tariff.v1'
  let selected=null
- try{selected=localStorage.getItem(tariffSetting)}catch{}
+ try{selected=localStorage.getItem(key)}catch{}
  const tariff=()=>['evn','flat'].includes(selected)?selected:(getPrice()>0?'flat':'evn')
  choice.onchange=()=>{
   selected=choice.value
-  try{localStorage.setItem(tariffSetting,selected)}catch{}
+  try{localStorage.setItem(key,selected)}catch{}
   paint()
  }
  by('hoursPerDay').addEventListener('input',()=>paintOutlook(outlook,tariff(),getPrice()))

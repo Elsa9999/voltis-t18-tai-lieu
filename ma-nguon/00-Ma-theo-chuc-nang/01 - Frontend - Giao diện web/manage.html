@@ -1,0 +1,29 @@
+<!-- Frontend · Giao diện web   /   Bản 19/12   /   manage.html -->
+<!-- Giao diện tài khoản và cấu hình. Quyền cho phép thao tác phải được xác nhận ở máy chủ. -->
+<!-- Màn hình trình bày dữ liệu. Khi một giá trị sai, kiểm tra bản tin đầu vào trước khi thay đổi cách vẽ hoặc định dạng. -->
+<dialog id="users" aria-labelledby="accounts-title">
+<div class="line"><h2 id="accounts-title">Quản lý tài khoản</h2><button type="button" id="exit-users" aria-label="Đóng">Đóng</button></div>
+<section id="account-list">
+<p class="explain">Quản trị viên tạo tài khoản và phân quyền truy cập trạm.</p>
+<div class="members" id="members"></div>
+<button type="button" id="add-member" class="primary">+ Thêm tài khoản</button>
+<dl class="permissions">
+<dt>Chỉ xem</dt><dd>Xem số đo, lịch sử, cảnh báo và tải tệp CSV.</dd>
+<dt>Thu mẫu</dt><dd>Có thêm quyền mở trạm thu USB trên máy đã cài phần mềm.</dd>
+<dt>Quản trị</dt><dd>Có cả hai quyền trên và quản lý tài khoản, ngưỡng cảnh báo, đơn giá.</dd>
+</dl></section>
+<form id="account-edit" hidden method="post" action="/api/users">
+<p id="editing" class="explain"></p>
+<label for="account-name">Tên đăng nhập</label>
+<input id="account-name" maxlength="32" minlength="3" required pattern="[a-z0-9][a-z0-9._\-]{2,31}" autocapitalize="none" autocomplete="off" spellcheck="false" aria-describedby="name-tip">
+<small id="name-tip">3–32 ký tự. Dùng chữ thường không dấu, số, dấu chấm, gạch ngang hoặc gạch dưới.</small>
+<div id="assign"><label for="access-level">Quyền truy cập</label><select id="access-level"><option value="viewer">Chỉ xem</option><option value="collector">Thu mẫu</option></select>
+<label class="switch"><input id="allow" type="checkbox"> Cho phép đăng nhập</label></div>
+<label for="next-pass">Mật khẩu mới</label>
+<input id="next-pass" type="password" minlength="15" maxlength="96" autocomplete="new-password" aria-describedby="pass-tip"><small id="pass-tip"></small>
+<label for="repeat-pass">Nhập lại mật khẩu mới</label><input id="repeat-pass" type="password" maxlength="96" autocomplete="new-password">
+<label for="admin-confirm">Mật khẩu hiện tại của quản trị viên</label>
+<input id="admin-confirm" type="password" required maxlength="96" autocomplete="current-password">
+<div class="tools"><button id="save-member" type="submit" class="primary">Lưu thay đổi</button><button id="cancel-member" type="button">Quay lại</button></div>
+</form><p id="account-info" role="status" aria-live="polite"></p>
+</dialog><script defer src="/manage.js"></script>
