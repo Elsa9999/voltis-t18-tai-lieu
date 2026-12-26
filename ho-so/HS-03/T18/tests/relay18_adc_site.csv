@@ -1,0 +1,9 @@
+﻿src,ep,n,mismatch,duplicates_checked,g4c,n17,t18,t18r3,hidden,forced_errors,wrong_shown,wrong_on
+DEFG,A,5429,0,4,8,8,8,8,0,8,8,0
+DEFG,B,840,0,4,3,3,3,3,0,3,3,0
+DEFG,C,420,0,4,5,5,5,5,0,5,5,0
+ABCFG,D,420,0,4,1,1,1,1,0,1,1,0
+ABCFG,E,420,0,4,4,4,4,4,1,4,3,3
+ABCFG,H,252,0,4,48,2,1,1,0,1,1,0
+ABCDE,F,252,0,4,2,2,2,2,0,2,2,2
+ABCDE,G,216,0,4,4,4,4,4,0,4,4,0

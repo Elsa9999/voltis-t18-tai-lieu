@@ -1,0 +1,8 @@
+../models/DEFG.bin 5429
+../models/DEFG.bin 840
+../models/DEFG.bin 420
+../models/ABCFG.bin 420
+../models/ABCFG.bin 420
+../models/ABCDE.bin 252
+../models/ABCDE.bin 216
+../models/ABCFG.bin 252

@@ -1,0 +1,205 @@
+﻿Loại,Số mới,Tên,Trang in,Trang PDF,Hồ sơ và tệp liên quan,Nguồn số,Số trong bản 75 trang,Đường dẫn từ gốc sau khi giải nén
+Bảng,1.1,Quy ước bốn vị trí trong mã tải FLTD,4,21,"HS-01, HS-03",,1.1,"ho-so/HS-03/samples/labels.csv
+ho-so/HS-01/Excel-de-doc/labels.xlsx"
+Bảng,1.2,Cơ sở lựa chọn tín hiệu và phương pháp nhận dạng,5,22,,"[1], [7]",,
+Bảng,1.3,Số mã cần phân biệt theo trạng thái quạt và máy sấy,6,23,HS-03,,,ho-so/HS-03/samples/labels.csv
+Bảng,2.1,Các thành phần dòng điện khi quạt và bộ sạc cùng hoạt động,13,30,HS-03,,,"ho-so/HS-03/cpp/spectrum.hpp
+ho-so/HS-03/samples/ADC-A-H.npz"
+Bảng,2.2,Hệ số đỉnh và tỷ lệ biên độ hài dòng khi bật riêng từng tải,14,31,HS-03,,,"ho-so/HS-03/cpp/spectrum.hpp
+ho-so/HS-03/samples/ADC-A-H.npz"
+Bảng,2.3,Tỷ lệ biên độ các hài dòng trong hai bản ghi máy sấy,15,32,HS-03,,,"ho-so/HS-03/cpp/spectrum.hpp
+ho-so/HS-03/samples/ADC-A-H.npz"
+Bảng,2.4,Phân bố dòng tổng ở hai nấc quạt theo tải chạy kèm,16,33,HS-03,,,"
+ho-so/HS-03/samples/ADC-A-H.npz"
+Bảng,2.5,Tần số cơ bản và khoảng tần số của hài bậc 19,18,35,HS-01,,,ho-so/HS-01/Tach-noi-do-8249.csv
+Bảng,3.1,Thiết bị trong mạch động lực và mạch cấp nguồn,20,37,HS-02,[16],3.1,"ho-so/HS-02/VOLTIS-R6-PTIT-05.pdf#page=4
+ho-so/HS-02/VOLTIS-Anh-nguyen-mau.pdf#page=5"
+Bảng,3.2,"Thông số của các khối đo, xử lý và hiển thị",22,39,"HS-02, HS-03","[18], [19], [20], [21], [22]",3.2,"ho-so/HS-02/Anh/Bo-R6.png
+ho-so/HS-02/PCB-R6-3D.pdf"
+Bảng,3.3,Cấu hình thu mẫu trên nguyên mẫu,27,44,HS-03,,3.3,ho-so/HS-03/02-Cap-nhat-1912/01-ESP32-S3/VoltisTFT/VoltisTFT.ino
+Bảng,3.4,Phạm vi sử dụng mẫu trong một bản ghi hai giây,28,45,HS-03,,,"ho-so/HS-03/02-Cap-nhat-1912/01-ESP32-S3/VoltisTFT/VoltisTFT.ino
+ho-so/HS-03/02-Cap-nhat-1912/01-ESP32-S3/VoltisTFT/PowerMeter.h"
+Bảng,3.5,Hệ số dùng để tính các đại lượng điện trên tủ,30,47,"HS-03, HS-04",,3.4,"ho-so/HS-03/02-Cap-nhat-1912/01-ESP32-S3/VoltisTFT/PowerMeter.h
+ho-so/HS-04/VOLTIS-PZEM-1812.xlsx
+ho-so/HS-04/Doi-chieu-1812/ket-qua.json"
+Bảng,3.6,Bốn tình huống kiểm tra bộ lọc nền bằng phần mềm,31,48,"HS-01, HS-03",,,"ho-so/HS-01/08-Loc-nen-S3-1912/03-Tinh-huong-kiem-tra.csv
+ho-so/HS-03/02-Cap-nhat-1912/01-ESP32-S3/VoltisTFT/NoLoadMeter.h"
+Bảng,3.7,Giới hạn mã quan sát được trên hai kênh AD7606,32,49,HS-03,,,"ho-so/HS-03/02-Cap-nhat-1912/01-ESP32-S3/VoltisTFT/PowerMeter.h
+ho-so/HS-03/samples/ADC-A-H.npz"
+Bảng,3.8,"Số bản ghi cần dải điện áp trên 5 V nếu chọn độ lợi 10,1",33,50,HS-03,,,"ho-so/HS-03/02-Cap-nhat-1912/01-ESP32-S3/VoltisTFT/PowerMeter.h
+ho-so/HS-03/samples/ADC-A-H.npz"
+Bảng,3.9,Bản tin nhận tại máy chủ khi trạng thái tải ổn định,35,52,HS-01,,3.5,ho-so/HS-01/Do-thoi-gian-va-dien-nang/Nhip-gui-MQTT.csv
+Bảng,3.10,Quyền thao tác của từng loại tài khoản trên VOLTIS,37,54,HS-03,,3.6,"ho-so/HS-03/02-Cap-nhat-1912/02-Web-R14/roles-check.mjs
+ho-so/HS-03/02-Cap-nhat-1912/02-Web-R14/worker.mjs"
+Bảng,4.1,Các phép kiểm tra tín hiệu trước khi xuất mã tải,44,61,HS-03,,4.1,"ho-so/HS-03/02-Cap-nhat-1912/01-ESP32-S3/VoltisTFT/AcquisitionHealth.h
+ho-so/HS-03/cpp/spectrum.hpp"
+Bảng,4.2,"Tham số đã học, quy tắc quyết định và dữ liệu của phiên đo",47,64,HS-03,,,"ho-so/HS-03/refit.py
+ho-so/HS-03/cpp/classify.hpp"
+Bảng,4.3,Quy tắc đổi điểm nhận dạng thành trạng thái,48,65,HS-03,,4.2,"ho-so/HS-03/cpp/classify.hpp
+ho-so/HS-03/cpp/t18.hpp"
+Bảng,4.4,Từ các điểm nhận dạng đến mã tải ở ba lượt trong đợt D,49,66,HS-01,,4.3,ho-so/HS-01/Tach-noi-do-8249.csv
+Bảng,4.5,Điểm nhận dạng của hai lượt có cùng số đọc dòng điện,49,66,"HS-01, HS-03",,,"ho-so/HS-01/Tach-noi-do-8249.csv
+ho-so/HS-03/samples/ADC-A-H.npz"
+Bảng,4.6,"Bảy tâm học từ các đợt D, E, F và G",50,67,HS-03,,,"ho-so/HS-03/samples/folds/DEFG/weights.npz
+ho-so/HS-03/samples/ADC-A-H.npz"
+Bảng,4.7,Số lượt nhận đúng trạng thái máy sấy theo số tọa độ sử dụng,51,68,"HS-01, HS-03",,,"ho-so/HS-01/Tach-noi-do-8249.csv
+ho-so/HS-03/cpp/classify.hpp
+ho-so/HS-03/samples/ADC-A-H.npz"
+Bảng,4.8,Chín lượt góp dấu lệch khi xử lý lượt thứ 58 của đợt H,52,69,HS-03,,,"ho-so/HS-03/study/points_H.csv
+ho-so/HS-03/check/oracle_ref.csv"
+Bảng,4.9,Điểm quạt và ngưỡng phân biệt hai nấc khi máy sấy ở chế độ 6,54,71,"HS-01, HS-03",,,"ho-so/HS-01/Tach-noi-do-8249.csv
+ho-so/HS-03/cpp/t18.hpp"
+Bảng,4.10,Hai bước xác định trạng thái quạt ở bản ghi 8.054,55,72,"HS-01, HS-03",,,"ho-so/HS-01/Tach-noi-do-8249.csv
+ho-so/HS-03/cpp/t18.hpp
+ho-so/HS-03/study/points_H.csv"
+Bảng,4.11,Dung lượng của các vùng dữ liệu dùng khi chạy T18,56,73,HS-03,,4.4,"ho-so/HS-03/02-Cap-nhat-1912/01-ESP32-S3/VoltisTFT/VoltisTFT.ino
+ho-so/HS-03/cpp/spectrum.hpp
+ho-so/HS-03/T18-Hai-WiFi/01-Firmware/VoltisTFT/T18Board.h"
+Bảng,5.1,Số bản ghi ở từng địa điểm và thời điểm thu,58,75,"HS-01, HS-03",,5.1,"ho-so/HS-03/samples/labels.csv
+ho-so/HS-01/Excel-de-doc/labels.xlsx
+ho-so/HS-01/Tach-noi-do-8249.csv"
+Bảng,5.2,Số lượt dùng để tính hệ số và chấm tại từng địa điểm,59,76,"HS-01, HS-03",,,"ho-so/HS-03/samples/labels.csv
+ho-so/HS-01/Excel-de-doc/labels.xlsx
+ho-so/HS-01/Tach-noi-do-8249.csv
+ho-so/HS-03/refit.py"
+Bảng,5.3,Kết quả khi lần lượt giữ lại một địa điểm để kiểm tra,60,77,HS-01,,5.2,"ho-so/HS-01/Tach-noi-do-8249.csv
+ho-so/HS-01/Excel-de-doc/Tach-noi-do-8249.xlsx"
+Bảng,5.4,Tỷ lệ đúng khi tính theo lượt đo và theo địa điểm,60,77,HS-01,,,"ho-so/HS-01/Tach-noi-do-8249.csv
+ho-so/HS-01/Excel-de-doc/Tach-noi-do-8249.xlsx"
+Bảng,5.5,Kết quả theo số tải đang hoạt động trên cùng nhánh,61,78,HS-01,,5.3,"ho-so/HS-01/Tach-noi-do-8249.csv
+ho-so/HS-01/Excel-de-doc/Tach-noi-do-8249.xlsx"
+Bảng,5.6,Các lượt sai trạng thái bật/tắt hoặc không có mã,61,78,"HS-01, HS-03",,5.4,"ho-so/HS-01/Tach-noi-do-8249.csv
+ho-so/HS-01/Excel-de-doc/Tach-noi-do-8249.xlsx"
+Bảng,5.7,Số lượt đúng nấc quạt khi dùng ngưỡng dòng và khi dùng T18,62,79,"HS-01, HS-03",,,ho-so/HS-01/Tach-noi-do-8249.csv
+Bảng,5.8,Đối chiếu kết quả chọn nấc quạt trên 4.837 lượt có tải kèm,63,80,"HS-01, HS-03",,,ho-so/HS-01/Tach-noi-do-8249.csv
+Bảng,5.9,Số lượt nhầm nấc quạt theo trạng thái máy sấy,64,81,HS-01,,,"ho-so/HS-01/Tach-noi-do-8249.csv
+ho-so/HS-01/Excel-de-doc/Tach-noi-do-8249.xlsx"
+Bảng,5.10,Số lượt chưa đúng đủ mã trên tổng số lượt của từng tổ hợp,65,82,HS-01,,,"ho-so/HS-01/Tach-noi-do-8249.csv
+ho-so/HS-01/Excel-de-doc/Tach-noi-do-8249.xlsx"
+Bảng,5.11,Trạng thái quạt do T18 nhận dạng theo trạng thái đặt,65,82,HS-01,,,"ho-so/HS-01/Tach-noi-do-8249.csv
+ho-so/HS-01/Excel-de-doc/Tach-noi-do-8249.xlsx"
+Bảng,5.12,Tỷ lệ nhầm nấc quạt ở chế độ sấy 6 theo địa điểm và bộ sạc,66,83,HS-01,,,"ho-so/HS-01/Tach-noi-do-8249.csv
+ho-so/HS-01/Excel-de-doc/Tach-noi-do-8249.xlsx"
+Bảng,5.13,Đối chiếu các mã cùng nấc quạt và trạng thái đèn ở chế độ sấy 6,66,83,HS-01,,,"ho-so/HS-01/Tach-noi-do-8249.csv
+ho-so/HS-01/Excel-de-doc/Tach-noi-do-8249.xlsx"
+Bảng,5.14,Chiều nhầm nấc theo khoảng cách đến ngưỡng ở chế độ sấy 6,67,84,"HS-01, HS-03",,,ho-so/HS-01/Tach-noi-do-8249.csv
+Bảng,5.15,Số lượt đúng trước và sau khi xét lịch sử trong phép tách địa điểm,68,85,"HS-01, HS-03",,,"ho-so/HS-01/Tach-noi-do-8249.csv
+ho-so/HS-03/cpp/t18.hpp
+ho-so/HS-01/09-Tai-lap/kiem_bang_515.py"
+Bảng,5.16,Kết quả phát lại đợt H khi thay đổi thời điểm xóa bộ nhớ,69,86,HS-03,,5.5,"ho-so/HS-03/cpp/t18.hpp
+ho-so/HS-03/study/points_H.csv
+ho-so/HS-03/check/oracle_ref.csv"
+Bảng,5.17,Độ nhạy của T18 khi thay đổi tín hiệu đầu vào,69,86,HS-01,,5.6,"ho-so/HS-01/09-Tai-lap/kiem_bang_517.cpp
+ho-so/HS-01/03-Do-nhay/Do-nhay.csv"
+Bảng,5.18,"Đối chiếu mã, cờ trạng thái và điểm nhận dạng giữa ba chương trình",71,88,HS-03,,,"ho-so/Doi-chieu-T18.csv
+ho-so/HS-03/replay.py
+ho-so/HS-03/matlab/run_t18.m"
+Bảng,5.19,Các bước đối chiếu VOLTIS với PZEM-004T,72,89,HS-04,,5.7,"ho-so/HS-04/Xem-nhanh/PZEM - Chọn 21 trong 68 lượt.csv
+ho-so/HS-04/Doi-chieu-1812/ket-qua.json"
+Bảng,5.20,Sai lệch so với PZEM trên 21 lượt có tải ổn định,72,89,HS-04,,5.8,"ho-so/HS-04/VOLTIS-PZEM-1812.xlsx
+ho-so/HS-04/Doi-chieu-1812/ket-qua.json"
+Bảng,5.21,Sai lệch tuyệt đối trung bình theo từng bước hiệu chỉnh,73,90,HS-04,,,"ho-so/HS-04/VOLTIS-PZEM-1812.xlsx
+ho-so/HS-04/Doi-chieu-1812/ket-qua.json"
+Bảng,5.22,Sai lệch công suất của từng trạng thái so với PZEM,74,91,HS-04,,,"ho-so/HS-04/VOLTIS-PZEM-1812.xlsx
+ho-so/HS-04/Doi-chieu-1812/ket-qua.json"
+Bảng,5.23,Công suất trên tủ trước và sau khi lọc nền,75,92,"HS-01, HS-03",,5.9,"ho-so/HS-03/02-Cap-nhat-1912/01-ESP32-S3/VoltisTFT/NoLoadMeter.h
+ho-so/HS-01/08-Loc-nen-S3-1912/01-Khong-tai-USB-MQTT.csv
+ho-so/HS-01/08-Loc-nen-S3-1912/04-Chuyen-tai-USB-MQTT.csv
+ho-so/HS-01/08-Loc-nen-S3-1912/05-Kiem-tra-tai-nho-USB-MQTT.csv"
+Bảng,5.24,Thời gian quan sát trên trang Tổng quan khi không tải,75,92,HS-01,,5.10,ho-so/HS-01/Do-thoi-gian-va-dien-nang/62-luot-do-tren-tu.csv
+Bảng,5.25,Thời gian xử lý một lượt và khoảng cập nhật trung bình,76,93,HS-01,,,ho-so/HS-01/Do-thoi-gian-va-dien-nang/62-luot-do-tren-tu.csv
+Bảng,5.26,Điện năng tăng thêm giữa hai mốc của cùng phiên,76,93,HS-01,,5.11,"ho-so/HS-01/Do-thoi-gian-va-dien-nang/Ket-qua.json
+ho-so/HS-01/Do-thoi-gian-va-dien-nang/Luu-khi-dong-web.json"
+Bảng,5.27,Hai mốc máy chủ đã lưu khi đóng trang giám sát,77,94,HS-01,,,ho-so/HS-01/Do-thoi-gian-va-dien-nang/Luu-khi-dong-web.json
+Bảng,A.1,Vị trí các hồ sơ kèm theo đồ án,83,100,"HS-01, HS-02, HS-03, HS-04",,A.1,
+Bảng,B.1,Linh kiện trên bo R6 theo từng đường tín hiệu,86,103,HS-02,,B.1,"ho-so/HS-02/R6-A4-2-trang.pdf#page=1
+ho-so/HS-02/R6-A4-2-trang.pdf#page=2"
+Bảng,C.1,Năm số đọc PZEM trong lượt thứ nhất của mã 2106,88,105,HS-04,,C.1,"ho-so/HS-04/VOLTIS-PZEM-1812.xlsx
+ho-so/HS-04/Doi-chieu-1812/ket-qua.json"
+Bảng,C.2,Trung vị của tỷ số giữa PZEM và tủ trước hiệu chỉnh,89,106,HS-04,,C.2,"ho-so/HS-04/VOLTIS-PZEM-1812.xlsx
+ho-so/HS-04/Doi-chieu-1812/ket-qua.json"
+Bảng,C.3,Ba lượt đo trực tiếp khi đặt mã 2106,89,106,HS-04,,C.3,"ho-so/HS-04/VOLTIS-PZEM-1812.xlsx
+ho-so/HS-04/Doi-chieu-1812/ket-qua.json"
+Bảng,D.1,Tệp dùng để kiểm tra từng bước nhận dạng,90,107,HS-03,,D.1,"ho-so/HS-03/refit.py
+ho-so/HS-03/cpp/classify.hpp
+ho-so/HS-03/replay.py
+ho-so/HS-03/matlab/run_t18.m
+ho-so/HS-03/samples/ADC-A-H.npz"
+Bảng,D.2,Cách xác định nấc quạt tại hai thời điểm của đợt H,91,108,HS-03,,D.2,"ho-so/HS-03/cpp/t18.hpp
+ho-so/HS-03/study/points_H.csv"
+Hình,1.1,Tủ VOLTIS và bốn phụ tải trên cùng một nhánh điện,2,19,HS-02,,,ho-so/HS-02/VOLTIS-Anh-nguyen-mau.pdf#page=3
+Hình,1.2,Trạng thái trên màn hình tủ trước và sau khi bật đèn LED,3,20,HS-02,,,"ho-so/HS-02/Anh/TFT-1000-18W.jpg
+ho-so/HS-02/Anh/TFT-1100-56W.jpg"
+Hình,2.1,Dạng sóng dòng điện của quạt và đèn LED khi chạy riêng,11,28,"HS-01, HS-03",,2.1,"ho-so/HS-03/samples/labels.csv
+ho-so/HS-01/Excel-de-doc/labels.xlsx
+ho-so/HS-03/samples/ADC-A-H.npz"
+Hình,2.2,Biên độ các thành phần hài dòng điện của quạt và đèn LED,12,29,"HS-01, HS-03",,2.2,"ho-so/HS-03/samples/labels.csv
+ho-so/HS-01/Excel-de-doc/labels.xlsx
+ho-so/HS-03/cpp/spectrum.hpp
+ho-so/HS-03/samples/ADC-A-H.npz"
+Hình,2.3,Dạng dòng tổng khi bộ sạc chạy cùng quạt nấc 1 hoặc nấc 2,13,30,HS-03,,,"
+ho-so/HS-03/samples/ADC-A-H.npz"
+Hình,2.4,Dạng dòng điện của máy sấy ở chế độ 2 và chế độ 3,15,32,HS-03,,,"
+ho-so/HS-03/samples/ADC-A-H.npz"
+Hình,2.5,Dòng tổng đã sắp theo thứ tự khi quạt chạy cùng bộ sạc,16,33,HS-03,,,"
+ho-so/HS-03/samples/ADC-A-H.npz"
+Hình,3.1,Sơ đồ khối thiết bị VOLTIS,19,36,"HS-02, HS-03",,3.1,"ho-so/HS-03/02-Cap-nhat-1912/01-ESP32-S3/VoltisTFT/VoltisTFT.ino
+ho-so/HS-02/VOLTIS-R6-PTIT-05.pdf#page=6
+ho-so/HS-02/So-do-va-luu-do-T18.pdf#page=1"
+Hình,3.2,Mạch động lực và vị trí biến dòng trên dây cấp cho bốn tải,20,37,HS-02,,3.2,ho-so/HS-02/VOLTIS-R6-PTIT-05.pdf#page=4
+Hình,3.3,Bố trí thiết bị trên tấm gá và ảnh chụp bên trong tủ,21,38,HS-02,,3.3,ho-so/HS-02/VOLTIS-Anh-nguyen-mau.pdf#page=5
+Hình,3.4,Mặt linh kiện của bo R6 và ảnh bo đã gắn các mô-đun,22,39,HS-02,,3.4,"ho-so/HS-02/Anh/Bo-R6.png
+ho-so/HS-02/PCB-R6-3D.pdf"
+Hình,3.5,Đường tín hiệu điện áp từ mô-đun ZMPT101B đến AD7606,23,40,HS-02,,3.5,"ho-so/HS-02/Hai-kenh-do/VOLTIS-R6-Hinh-3-2.pdf
+ho-so/HS-02/R6-A4-2-trang.pdf#page=1"
+Hình,3.6,Mạch tạo điện áp phân cực và đường tín hiệu dòng đến AD7606,24,41,HS-02,,3.6,"ho-so/HS-02/Hai-kenh-do/VOLTIS-R6-Hinh-3-2.pdf
+ho-so/HS-02/R6-A4-2-trang.pdf#page=1"
+Hình,3.7,"Phân bổ chân GPIO cho bộ chuyển đổi, màn hình và cảm ứng",26,43,"HS-02, HS-03",,3.7,"ho-so/HS-02/VOLTIS-R6-PTIT-05.pdf#page=7
+ho-so/HS-03/02-Cap-nhat-1912/01-ESP32-S3/VoltisTFT/VoltisTFT.ino"
+Hình,3.8,"Trình tự thu mẫu, kiểm tra bản ghi và cập nhật kết quả",29,46,"HS-02, HS-03",,3.8,"ho-so/HS-03/02-Cap-nhat-1912/01-ESP32-S3/VoltisTFT/VoltisTFT.ino
+ho-so/HS-02/So-do-va-luu-do-T18.pdf#page=2"
+Hình,3.9,Điện áp kênh dòng và yêu cầu biên độ khi tăng độ lợi,33,50,HS-03,,,"ho-so/HS-03/02-Cap-nhat-1912/01-ESP32-S3/VoltisTFT/PowerMeter.h
+ho-so/HS-03/samples/ADC-A-H.npz"
+Hình,3.10,Kết quả hiển thị khi quạt và bộ sạc cùng hoạt động,34,51,HS-02,,3.9,ho-so/HS-02/Anh/HA-06-TFT-T18.png
+Hình,3.11,Các đường truyền dữ liệu từ tủ đến người dùng,35,52,"HS-02, HS-03",,3.10,"ho-so/HS-02/VOLTIS-R6-PTIT-05.pdf#page=8
+ho-so/HS-02/So-do-va-luu-do-T18.pdf#page=3"
+Hình,3.12,Cập nhật màn hình và xử lý bản tin giám sát,36,53,"HS-02, HS-03",,3.11,"ho-so/HS-03/02-Cap-nhat-1912/01-ESP32-S3/VoltisTFT/VoltisTFT.ino
+ho-so/HS-02/So-do-va-luu-do-T18.pdf#page=4"
+Hình,3.13,Giao diện đăng nhập VOLTIS,37,54,HS-03,,3.12,ho-so/HS-03/02-Cap-nhat-1912/02-Web-R14/worker.mjs
+Hình,3.14,Trang giám sát VOLTIS khi mã tải là 2000,38,55,HS-03,,3.13,ho-so/HS-03/02-Cap-nhat-1912/02-Web-R14/worker.mjs
+Hình,3.15,Trạng thái máy sấy trên web và lời nhắc qua Zalo,38,55,HS-03,,,"ho-so/HS-03/02-Cap-nhat-1912/02-Web-R14/notify.mjs
+ho-so/HS-03/02-Cap-nhat-1912/02-Web-R14/dryer.mjs"
+Hình,3.16,Điện năng đã ghi và ước tính theo số giờ sử dụng mỗi ngày,39,56,HS-03,,3.14,"ho-so/HS-03/02-Cap-nhat-1912/02-Web-R14/worker.mjs
+ho-so/HS-03/02-Cap-nhat-1912/02-Web-R14/tariff-check.mjs"
+Hình,3.17,Vị trí hai biến dòng và hai đường thu dữ liệu về máy tính,40,57,"HS-02, HS-04",[30],3.15,"ho-so/HS-02/So-do-va-luu-do-T18.pdf#page=5
+ho-so/HS-04/Doi-chieu-1812/ket-qua.json"
+Hình,3.18,Các mốc yêu cầu đọc PZEM trong một lượt đo,41,58,"HS-02, HS-04",,3.16,"ho-so/HS-02/So-do-va-luu-do-T18.pdf#page=6
+ho-so/HS-04/Doi-chieu-1812/ket-qua.json"
+Hình,4.1,Trình tự nhận dạng bốn tải trong T18,43,60,"HS-02, HS-03",,4.1,"ho-so/HS-02/So-do-va-luu-do-T18.pdf#page=7
+ho-so/HS-03/cpp/classify.hpp"
+Hình,4.2,"Kiểm tra dữ liệu và tính phổ điện áp, dòng điện",45,62,"HS-02, HS-03",,4.2,"ho-so/HS-03/cpp/spectrum.hpp
+ho-so/HS-02/So-do-va-luu-do-T18.pdf#page=8"
+Hình,4.3,Trình tự huấn luyện và kiểm tra T18 trên máy tính,46,63,"HS-02, HS-03",,4.3,"ho-so/HS-02/So-do-va-luu-do-T18.pdf#page=9
+ho-so/HS-03/refit.py"
+Hình,4.4,Vị trí các lượt đo tại công ty so với bảy tâm đã học,50,67,"HS-01, HS-03",,,"ho-so/HS-01/Tach-noi-do-8249.csv
+ho-so/HS-03/samples/folds/DEFG/weights.npz
+ho-so/HS-03/samples/ADC-A-H.npz"
+Hình,4.5,Xử lý bản ghi lặp và quyết định nấc quạt theo lịch sử đo,53,70,"HS-02, HS-03",,4.4,"ho-so/HS-02/So-do-va-luu-do-T18.pdf#page=10
+ho-so/HS-03/cpp/t18.hpp"
+Hình,4.6,Ngưỡng chọn nấc quạt trước và sau khi xét lịch sử ở bản ghi 8.054,55,72,"HS-01, HS-03",,,"ho-so/HS-01/Tach-noi-do-8249.csv
+ho-so/HS-03/cpp/t18.hpp
+ho-so/HS-03/study/points_H.csv"
+Hình,5.1,Bốn thiết bị sử dụng trong phép thử nhận dạng,57,74,HS-02,,5.1,ho-so/HS-02/VOLTIS-Anh-nguyen-mau.pdf#page=3
+Hình,5.2,Tủ đo và các tải trên bàn thí nghiệm,58,75,HS-02,,5.2,ho-so/HS-02/VOLTIS-Anh-nguyen-mau.pdf#page=4
+Hình,5.3,Tỷ lệ nhận đúng nấc quạt theo tải chạy kèm,63,80,HS-01,,,"ho-so/HS-01/Tach-noi-do-8249.csv
+ho-so/HS-01/Excel-de-doc/Tach-noi-do-8249.xlsx"
+Hình,5.4,Điểm quạt trong hai chuỗi đo ở nấc 2 tại đợt C,67,84,HS-01,,,"ho-so/HS-01/Tach-noi-do-8249.csv
+ho-so/HS-01/Excel-de-doc/Tach-noi-do-8249.xlsx"
+Hình,5.5,Dòng tổng đo và dòng dựng từ các tải đo riêng ở mã 1004,70,87,"HS-01, HS-03",,5.3,"ho-so/HS-03/matlab/run_t18.m
+ho-so/HS-03/samples/ADC-A-H.npz"
+Hình,5.6,Sai lệch lớn nhất giữa VOLTIS và PZEM theo trạng thái tải,73,90,"HS-02, HS-04",,5.4,"ho-so/HS-02/So-do-va-luu-do-T18.pdf#page=11
+ho-so/HS-04/VOLTIS-PZEM-1812.xlsx
+ho-so/HS-04/Doi-chieu-1812/ket-qua.json"
+Hình,B.1,"Kết nối ESP32-S3, AD7606 và hai kênh đo trên R6",84,101,HS-02,,B.1,ho-so/HS-02/R6-A4-2-trang.pdf#page=1
+Hình,B.2,"Nguồn cấp, màn hình, cảm ứng và đèn báo trên R6",85,102,HS-02,,B.2,ho-so/HS-02/R6-A4-2-trang.pdf#page=2
+Hình,C.1,Bố trí tủ VOLTIS và bộ đo đối chiếu trong buổi thực nghiệm,87,104,HS-04,,C.1,ho-so/HS-04/Ban-do-PZEM-VOLTIS-1812.png

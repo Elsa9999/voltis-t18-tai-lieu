@@ -1,0 +1,56 @@
+{
+  "timezone": "UTC+07:00",
+  "checks": [
+    {
+      "checked": "2026-12-18 22:24:02",
+      "tick": "2026-12-18 22:23:42",
+      "background_sample": "2026-12-18 22:23:42",
+      "outcome": "ok",
+      "background_count": 2,
+      "last_write": "2026-12-18 22:23:42",
+      "meter_wh": 6.62624828,
+      "covered_s": 1002.136,
+      "gaps": 2,
+      "pairs": 494
+    },
+    {
+      "checked": "2026-12-18 22:24:33",
+      "tick": "2026-12-18 22:23:42",
+      "background_sample": "2026-12-18 22:23:42",
+      "outcome": "ok",
+      "background_count": 2,
+      "last_write": "2026-12-18 22:23:42",
+      "meter_wh": 6.62624828,
+      "covered_s": 1002.136,
+      "gaps": 2,
+      "pairs": 494
+    },
+    {
+      "checked": "2026-12-18 22:25:04",
+      "tick": "2026-12-18 22:24:42",
+      "background_sample": "2026-12-18 22:24:42",
+      "outcome": "ok",
+      "background_count": 3,
+      "last_write": "2026-12-18 22:24:42",
+      "meter_wh": 7.023190851,
+      "covered_s": 1062.256,
+      "gaps": 2,
+      "pairs": 524
+    },
+    {
+      "checked": "2026-12-18 22:25:23",
+      "tick": "2026-12-18 22:24:42",
+      "background_sample": "2026-12-18 22:24:42",
+      "outcome": "ok",
+      "background_count": 3,
+      "last_write": "2026-12-18 22:24:42",
+      "meter_wh": 7.023190851,
+      "covered_s": 1062.256,
+      "gaps": 2,
+      "pairs": 524
+    }
+  ],
+  "increase_wh": 0.396942571,
+  "intervals": 30,
+  "new_gaps": 0
+}

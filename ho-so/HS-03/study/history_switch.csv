@@ -1,0 +1,4 @@
+﻿policy,n,g4c_correct,n17_correct,t18_correct,t18_wrong,extra,extra_fix,extra_harm,extra_same,fan_on_called_off,wrong_speed_when_on
+observed,252,205,250,251,1,0,0,0,0,0,1
+groups3,252,205,205,209,43,18,4,0,14,23,20
+fanD6,24,0,0,0,24,0,0,0,0,23,1

@@ -1,0 +1,50 @@
+{
+  "model": "ed5e2d580d263ccf42402980fe416f98a89d84abb070cd0b165f451d1966e150",
+  "app": "f084a5f48fa5fd4e5ae3046263cc839682634c53618782cc822a044f4e312dfa",
+  "profile": "b7cd1c924eff501e5e4f860b0444496a0582835083368f193de54b0f4654c872",
+  "adc": 67,
+  "modbus": {
+    "A": 75,
+    "L": 15,
+    "B": 110,
+    "C": 123,
+    "D": 15
+  },
+  "modbus_total": 338,
+  "board_replay_same": 8249,
+  "compare_fields": [
+    "i",
+    "reason",
+    "g4c",
+    "n17",
+    "t18",
+    "forced",
+    "neg",
+    "pos",
+    "extra"
+  ],
+  "speed": [
+    {
+      "phien": "20261218-123618-073045",
+      "n": 343,
+      "median_ms": 63.0,
+      "max_ms": 79.0,
+      "thay_doi": {
+        "100": 9,
+        "137": 13,
+        "500": 13
+      }
+    },
+    {
+      "phien": "20261218-123752-705427",
+      "n": 342,
+      "median_ms": 63.0,
+      "max_ms": 79.0,
+      "thay_doi": {
+        "100": 16,
+        "137": 15,
+        "500": 14
+      }
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "khung_CRC": 120,
+  "trung_UIP": 12,
+  "C_D": 24,
+  "C_D_co_tai": 21,
+  "so_to_hop": 7,
+  "lap_lai": 10,
+  "lap_lai_co_tai": 8,
+  "hoi_dap": 685,
+  "hoi_dap_ms": [
+    63.0
+  ],
+  "KI_kiem_tra": 19.829935507536668,
+  "KI_do": 20.233492902386967,
+  "chenh_so_voi_KI_moi_pct": 1.9945018726978732,
+  "chenh_so_voi_KI_cu_pct": 2.0350918171010752
+}

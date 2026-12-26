@@ -1,0 +1,202 @@
+{
+  "requests": 343,
+  "valid": 343,
+  "errors": 0,
+  "roundtrip_ms": {
+    "count": 343,
+    "p10": 62.0,
+    "median": 63.0,
+    "p90": 63.0,
+    "maximum": 79.0
+  },
+  "phases": {
+    "100": {
+      "requests": 161,
+      "valid": 161,
+      "polls_ms": {
+        "count": 160,
+        "p10": 125.0,
+        "median": 125.0,
+        "p90": 125.0,
+        "maximum": 141.0
+      },
+      "changes": {
+        "UIP": 9,
+        "U": 7,
+        "I": 2,
+        "P": 4,
+        "PF": 4,
+        "f": 4
+      },
+      "change_gaps_ms": {
+        "UIP": {
+          "count": 8,
+          "p10": 1245.5,
+          "median": 1875.0,
+          "p90": 3852.6,
+          "maximum": 3875.0
+        },
+        "U": {
+          "count": 6,
+          "p10": 1242.5,
+          "median": 2555.0,
+          "p90": 5109.0,
+          "maximum": 6343.0
+        },
+        "I": {
+          "count": 1,
+          "p10": 1250.0,
+          "median": 1250.0,
+          "p90": 1250.0,
+          "maximum": 1250.0
+        },
+        "P": {
+          "count": 3,
+          "p10": 1250.0,
+          "median": 1250.0,
+          "p90": 7412.4,
+          "maximum": 8953.0
+        },
+        "PF": {
+          "count": 3,
+          "p10": 1250.0,
+          "median": 1250.0,
+          "p90": 7412.4,
+          "maximum": 8953.0
+        },
+        "f": {
+          "count": 3,
+          "p10": 487.2,
+          "median": 500.0,
+          "p90": 500.0,
+          "maximum": 500.0
+        }
+      }
+    },
+    "137": {
+      "requests": 142,
+      "valid": 142,
+      "polls_ms": {
+        "count": 141,
+        "p10": 125.0,
+        "median": 141.0,
+        "p90": 156.0,
+        "maximum": 157.0
+      },
+      "changes": {
+        "UIP": 13,
+        "U": 13,
+        "I": 0,
+        "P": 4,
+        "PF": 4,
+        "f": 37
+      },
+      "change_gaps_ms": {
+        "UIP": {
+          "count": 12,
+          "p10": 1206.2,
+          "median": 1273.0,
+          "p90": 1406.9,
+          "maximum": 2656.0
+        },
+        "U": {
+          "count": 12,
+          "p10": 1206.2,
+          "median": 1273.0,
+          "p90": 1406.9,
+          "maximum": 2656.0
+        },
+        "I": null,
+        "P": {
+          "count": 3,
+          "p10": 1209.4,
+          "median": 1235.0,
+          "p90": 2396.6,
+          "maximum": 2687.0
+        },
+        "PF": {
+          "count": 3,
+          "p10": 1209.4,
+          "median": 1235.0,
+          "p90": 2396.6,
+          "maximum": 2687.0
+        },
+        "f": {
+          "count": 36,
+          "p10": 156.5,
+          "median": 406.5,
+          "p90": 914.5,
+          "maximum": 2657.0
+        }
+      }
+    },
+    "500": {
+      "requests": 40,
+      "valid": 40,
+      "polls_ms": {
+        "count": 39,
+        "p10": 500.0,
+        "median": 515.0,
+        "p90": 516.0,
+        "maximum": 516.0
+      },
+      "changes": {
+        "UIP": 13,
+        "U": 13,
+        "I": 0,
+        "P": 2,
+        "PF": 2,
+        "f": 19
+      },
+      "change_gaps_ms": {
+        "UIP": {
+          "count": 12,
+          "p10": 1001.6,
+          "median": 1500.0,
+          "p90": 1547.0,
+          "maximum": 5141.0
+        },
+        "U": {
+          "count": 12,
+          "p10": 1001.6,
+          "median": 1500.0,
+          "p90": 1547.0,
+          "maximum": 5141.0
+        },
+        "I": null,
+        "P": {
+          "count": 1,
+          "p10": 1515.0,
+          "median": 1515.0,
+          "p90": 1515.0,
+          "maximum": 1515.0
+        },
+        "PF": {
+          "count": 1,
+          "p10": 1515.0,
+          "median": 1515.0,
+          "p90": 1515.0,
+          "maximum": 1515.0
+        },
+        "f": {
+          "count": 18,
+          "p10": 500.0,
+          "median": 758.0,
+          "p90": 1331.7,
+          "maximum": 2047.0
+        }
+      },
+      "pairs": 39,
+      "same_UIP": 26
+    }
+  },
+  "com": "COM9",
+  "status": "complete",
+  "reason": "",
+  "start": "2026-12-18T05:36:18.073+00:00",
+  "end": "2026-12-18T05:37:18.512+00:00",
+  "duration_per_phase_s": 20,
+  "baudrate": 9600,
+  "request": "01040000000a700d",
+  "measured": "host transactions and observed register changes only"
+}

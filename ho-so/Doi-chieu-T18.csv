@@ -1,0 +1,4 @@
+﻿Chế độ,Phép thử,Số lượt,Đúng bật/tắt,Đúng đủ mã,Không xuất mã,C++ khác Python (mã T18),MATLAB khác Python (mã T18),"Độ lệch tuyệt đối lớn nhất trong f, u, x, lamp, pc, p"
+site,Tách theo địa điểm,8249,8244,8221,1,0,0,1.5767e-09
+session,Tách theo đợt,8249,8241,8204,1,0,0,2.2597e-09
+ref,Hệ số cố định,8249,8244,8237,1,0,0,1.5922e-09

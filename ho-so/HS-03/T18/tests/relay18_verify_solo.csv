@@ -1,0 +1,17 @@
+﻿suite,src,ep,scenario,replay,n,difference,g4c,n17,t18,t18r3
+solo,ABC,D,origin,replay,420,0,35,40,40,37
+solo,ABC,E,origin,replay,420,0,42,42,42,42
+solo,ABC,H,origin,replay,252,0,48,13,13,18
+solo,ABC,F,origin,replay,252,0,22,22,22,22
+solo,ABC,G,origin,replay,216,0,29,29,29,29
+solo,DEH,A,origin,replay,5429,0,590,590,590,590
+solo,DEH,B,origin,replay,840,0,109,109,109,109
+solo,DEH,C,origin,replay,420,0,70,70,70,70
+solo,DEH,F,origin,replay,252,0,11,11,11,11
+solo,DEH,G,origin,replay,216,0,19,19,19,19
+solo,FG,A,origin,replay,5429,0,247,247,247,247
+solo,FG,B,origin,replay,840,0,93,93,93,93
+solo,FG,C,origin,replay,420,0,35,35,35,35
+solo,FG,D,origin,replay,420,0,29,29,29,29
+solo,FG,E,origin,replay,420,0,9,9,9,9
+solo,FG,H,origin,replay,252,0,55,9,9,9

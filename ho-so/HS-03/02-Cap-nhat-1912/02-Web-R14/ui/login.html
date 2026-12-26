@@ -1,0 +1,10 @@
+<dialog id="access" aria-labelledby="signInTitle">
+<button type="button" class="iconbtn close" id="closeLogin" aria-label="Đóng đăng nhập">{{x}}</button>
+<form id="login" method="post" action="/login">
+<div class="brand"><img class="ptit" src="/ptit.png" alt="PTIT"><span></span><img class="mark" src="/favicon.svg" alt="">VOLTIS</div>
+<h2 id="signInTitle">Đăng nhập</h2><p>Truy cập trạm giám sát điện năng.</p>
+<label for="user">Tài khoản</label><div class="input">{{user-round}}<input name="user" id="user" autocomplete="username" placeholder="Tên đăng nhập" required maxlength="32" autocapitalize="none" spellcheck="false"></div>
+<label for="pwd">Mật khẩu</label><div class="input">{{key-round}}<input id="pwd" name="password" type="password" placeholder="Nhập mật khẩu" autocomplete="current-password" maxlength="96" required><button id="peek" type="button" class="iconbtn" aria-label="Hiện mật khẩu">{{eye}}</button></div>
+<p class="err" role="alert" id="error"></p>
+<button class="btn primary" id="submit">Đăng nhập {{arrow-right}}</button></form>
+</dialog>

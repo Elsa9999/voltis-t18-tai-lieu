@@ -1,0 +1,7 @@
+{
+  "projection-check": "OK: 3-day gate, 95%, 7 of 14, stale, cross-month, leap day, missing vs zero, tariff reuse, usage scenario",
+  "collect-check": "OK: cron MQTT QoS1, retained, fragmented, stale, offline, repeated/late tick, SQLite and Wh deduplication",
+  "history-check": "OK · 711/714/717/721, shared sessions, midnight UTC+7, hour/day/month/year, zero vs missing, long gap and restart, threshold and signal transitions",
+  "tariff-check": "Tariff boundaries, carry-over, partial kWh, year reset, flat price and missing data OK",
+  "roles-check": "OK: admin, collector, viewer, cross-origin, role guard, revision, lock, logout, passwords, expiry"
+}

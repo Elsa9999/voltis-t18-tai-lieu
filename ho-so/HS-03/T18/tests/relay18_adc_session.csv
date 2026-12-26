@@ -1,0 +1,9 @@
+﻿src,ep,n,mismatch,duplicates_checked,g4c,n17,t18,t18r3,hidden,forced_errors,wrong_shown,wrong_on
+BCDEFG,A,5429,0,4,21,21,21,21,0,21,21,0
+ACDEFG,B,840,0,4,3,3,3,3,0,3,3,1
+ABDEFG,C,420,0,4,8,8,8,8,0,8,8,1
+ABCEFG,D,420,0,4,3,3,3,3,0,3,3,1
+ABCDFG,E,420,0,4,7,7,7,7,1,7,6,3
+ABCDEG,F,252,0,4,2,2,2,2,0,2,2,2
+ABCDEF,G,216,0,4,0,0,0,0,0,0,0,0
+ABCDEFG,H,252,0,4,47,2,1,1,0,1,1,0

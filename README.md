@@ -1,36 +1,35 @@
 # VOLTIS T18
 
-Một điểm đo dùng để nhận dạng trạng thái của quạt, đèn LED, sạc máy tính và máy sấy tóc. T18 xử lý dòng điện và điện áp tổng trên ESP32-S3.
+Từ một điểm đo trên nhánh điện, VOLTIS nhận dạng trạng thái quạt bàn, đèn LED, bộ sạc máy tính và máy sấy tóc. Mô hình T18 xử lý điện áp và dòng điện trên ESP32-S3.
 
-**[Mở trang tra cứu](https://elsa9999.github.io/voltis-t18-tai-lieu/)** · [Mã nguồn và cách chạy](ma-nguon/) · [Phụ lục A](https://elsa9999.github.io/voltis-t18-tai-lieu/#phu-luc-a) · [Bảng A.1](https://elsa9999.github.io/voltis-t18-tai-lieu/#bang-a.1)
+## Hồ sơ thực nghiệm
 
-## Bản ngày 20/12/2026
+**[Mở trang tra cứu](https://elsa9999.github.io/voltis-t18-tai-lieu/#ho-so)** · **[Tải bộ ZIP có dữ liệu ADC](https://github.com/Elsa9999/voltis-t18-tai-lieu/releases/download/t18-hs-2026-12-26/VOLTIS-T18-HS01-HS04.zip)** · [Tải riêng ADC-A-H.npz](https://github.com/Elsa9999/voltis-t18-tai-lieu/releases/download/t18-hs-2026-12-26/ADC-A-H.npz)
 
-### Hai kênh đo của bo R6
+Đọc theo Bảng A.1, trang in 83, trang PDF 100 của bản 108 trang. Khi dùng điện thoại, có thể tìm bằng số hình, số bảng hoặc chỉ số i dưới chú thích.
 
-| Hình | Đường tín hiệu | Trang in | Trang PDF |
-|---|---|---:|---:|
-| [3.2a · Kênh điện áp](https://elsa9999.github.io/voltis-t18-tai-lieu/#hinh-3.2a) | [ZMPT101B → TP4 → V1](du-lieu/R6-ZMPT101B.png) | 14 | 28 |
-| [3.2b · Kênh dòng điện](https://elsa9999.github.io/voltis-t18-tai-lieu/#hinh-3.2b) | [SCT013 → mạch đệm → TP5 → V2](du-lieu/R6-SCT013.png) | 15 | 29 |
+| Mã | Minh chứng của nhóm | Mở nhanh |
+|---|---|---|
+| [HS-01](ho-so/HS-01/) | Kết quả T18, nhật ký tủ, điện năng và tin MQTT | [Excel](ho-so/HS-01/VOLTIS-T18-So-lieu.xlsx) · [8.249 lượt](ho-so/HS-01/Tach-noi-do-8249.csv) |
+| [HS-02](ho-so/HS-02/) | Tủ điện, sơ đồ nguyên lý, ảnh thật và bản vẽ R6 | [8 trang bản vẽ](ho-so/HS-02/VOLTIS-R6-PTIT-05.pdf) · [Ảnh](ho-so/HS-02/VOLTIS-Anh-nguyen-mau.pdf) |
+| [HS-03](ho-so/HS-03/) | Tín hiệu ADC, nhãn, hệ số T18, mã Python, C++ và MATLAB | [Cách chạy](ho-so/HS-03/README.md) · [Bảng nhãn](ho-so/HS-03/samples/labels.csv) |
+| [HS-04](ho-so/HS-04/) | Đối chiếu PZEM-004T, 68 lượt thử và 21 lượt có tải ổn định | [Excel](ho-so/HS-04/VOLTIS-PZEM-1812.xlsx) · [Nhật ký](ho-so/HS-04/Doi-chieu-1812/Nhat-ky/) |
 
-[Hai sơ đồ và điểm đo trên khổ A3](du-lieu/VOLTIS-R6-Hinh-3-2.pdf) · [Bảng 3.1 về cấu hình thu mẫu](https://elsa9999.github.io/voltis-t18-tai-lieu/#bang-3.1)
+**Cần đủ dữ liệu để chạy lại?** Tải [VOLTIS-T18-HS01-HS04.zip](https://github.com/Elsa9999/voltis-t18-tai-lieu/releases/download/t18-hs-2026-12-26/VOLTIS-T18-HS01-HS04.zip) từ mục Releases, giải nén rồi mở **index.html**. Tệp ADC gốc nằm trong **ho-so/HS-03/samples/** của gói này. Nếu tải bằng Code → Download ZIP của GitHub, cần tải riêng [ADC-A-H.npz](https://github.com/Elsa9999/voltis-t18-tai-lieu/releases/download/t18-hs-2026-12-26/ADC-A-H.npz) và đặt vào đúng thư mục đó.
 
-[Mã theo chức năng](ma-nguon/00-Ma-theo-chuc-nang/) · [MATLAB](ma-nguon/matlab/) · [Web R14](ma-nguon/web/) · [Kiểm tra không tải và tải nhỏ](du-lieu/Kiem-tra-1912.md)
+[40 hình và 63 bảng](https://elsa9999.github.io/voltis-t18-tai-lieu/#tra-cuu) · [Tra lượt i = 8.054](https://elsa9999.github.io/voltis-t18-tai-lieu/#luot-8054) · [34 tài liệu tham khảo](https://elsa9999.github.io/voltis-t18-tai-lieu/#nguon) · [Mã kiểm tra và mô tả bản phát hành](https://github.com/Elsa9999/voltis-t18-tai-lieu/releases/tag/t18-hs-2026-12-26)
 
-Chương trình trên tủ tự đo khi khởi động. Web có thể nhắc qua Zalo khi máy sấy hoạt động lâu. Các phép thử sau báo cáo được tách riêng để đối chiếu với kết quả của T18.
+## Đọc một kết quả
 
-## Đọc cùng báo cáo
+Ở [Hình 2.1](https://elsa9999.github.io/voltis-t18-tai-lieu/#hinh-2.1), chọn [i = 6.833](https://elsa9999.github.io/voltis-t18-tai-lieu/#luot-6833) để xem quạt nấc 2 và [i = 6.755](https://elsa9999.github.io/voltis-t18-tai-lieu/#luot-6755) để xem đèn LED. Mỗi bản ghi gồm 4.000 cặp mẫu điện áp và dòng điện. Trang tra cứu hiển thị 60 ms đầu của kênh dòng và có thể xuất đoạn sóng đó ra CSV.
 
-| Nội dung cần tìm | Nơi tra cứu |
-|---|---|
-| HS-01 · Dữ liệu nhận dạng | [Tra từng tổ hợp phụ tải](https://elsa9999.github.io/voltis-t18-tai-lieu/#to-hop) và [bảng kết quả](du-lieu/) |
-| HS-02 · Phần cứng | [Bản vẽ và ảnh tủ đo](du-lieu/Hinh-3-5.png) · [Xem 33 hình theo số trang báo cáo](https://elsa9999.github.io/voltis-t18-tai-lieu/#hinh) |
-| HS-03 · Mã nguồn | [Python, hệ số T18, ESP32-S3, web và chương trình đối chiếu](ma-nguon/) |
-| HS-04 · Kiểm tra đo điện | [21 cặp số đo ổn định](du-lieu/pzem-21.csv) và [phạm vi các lượt đã đo](du-lieu/pzem-68.csv) |
-| Tài liệu tham khảo | [46 nguồn bên ngoài và vị trí trích dẫn trong hai bản](https://elsa9999.github.io/voltis-t18-tai-lieu/#nguon) |
+Khi tách theo địa điểm, T18 nhận dạng đúng bật/tắt cả bốn tải trong 8.244 trên 8.249 lượt. Trong đó, 8.221 lượt khớp cả nấc quạt và chế độ máy sấy. Ba điểm đo dùng cùng tủ và bốn thiết bị. Nhóm đã dùng đợt H trong quá trình chọn quy tắc lịch sử. Đọc [Bảng 5.3](https://elsa9999.github.io/voltis-t18-tai-lieu/#bang-5.3) và [đối chiếu ba cách đánh giá](ho-so/Doi-chieu-T18.csv).
 
-Khi lần lượt tách từng địa điểm để đánh giá, T18 nhận dạng đúng trạng thái bật hoặc tắt của cả bốn tải trong 8.244 trên 8.249 lượt. Trong đó, 8.221 lượt đúng cả nấc quạt và chế độ sấy. Ba nơi dùng cùng bộ thiết bị. Đợt H đã được phân tích khi thiết kế quy tắc dùng lịch sử. [Xem giới hạn khi khởi động và thay đổi điều kiện đo](https://elsa9999.github.io/voltis-t18-tai-lieu/#kiem-tra).
+## Cách tìm và kiểm tra hồ sơ
 
-## Phạm vi chia sẻ
+- [Mã QR in trong báo cáo](VOLTIS-T18-QR.png) vẫn mở [thư mục mã nguồn](ma-nguon/). Liên kết ở đầu README của thư mục này đưa tới bốn mã hồ sơ.
+- [Chỉ mục hình và bảng](ho-so/Tra-hinh-va-bang.csv) kèm số trang in, trang PDF và số mục cũ khi có đối chiếu. [Danh mục tài liệu](ho-so/Tai-lieu-tham-khao.csv) dẫn tới công trình và tài liệu kỹ thuật bên ngoài.
+- [SHA256SUMS.txt](SHA256SUMS.txt) ở thư mục gốc dùng cho các tệp của kho. Bản ZIP phát hành có danh sách riêng cho chính các tệp trong gói, gồm cả tín hiệu ADC.
+- Có thể [xem lại trang ngày 20/12](https://elsa9999.github.io/voltis-t18-tai-lieu/tra-cuu-2012.html) để tra các số bảng và tài liệu ở bản trước. Khi đọc bản 108 trang, dùng [trang hiện tại](https://elsa9999.github.io/voltis-t18-tai-lieu/).
 
-Mã QR tại Phụ lục A, trang in 74, mở thẳng [thư mục mã nguồn](ma-nguon/). Có thể [tải hình QR](VOLTIS-T18-QR.png) và [đối chiếu mã băm SHA-256 của từng tệp](SHA256SUMS.txt). Bản nộp đầy đủ, nhật ký vận hành, dữ liệu ADC thô và cấu hình triển khai được lưu riêng. Các tệp CSV dùng UTF-8. Khi mở bằng Excel, đặt kiểu văn bản cho cột mã tải để giữ số 0 ở đầu.
+Bản phát hành chia sẻ hồ sơ kỹ thuật và số liệu thực nghiệm. Báo cáo toàn văn, giấy tờ cá nhân, cấu hình truy cập dịch vụ và khóa riêng được giữ ngoài kho công khai. Phần cứng có sơ đồ nguyên lý, ảnh và bản vẽ. Gói này không cấp tệp đi dây để đưa đi sản xuất.

@@ -1,0 +1,9 @@
+{
+  "resample_policy_tests": true,
+  "rows": 8249,
+  "decision_differences": 0,
+  "display_differences": 0,
+  "partial_frames_rejected": true,
+  "duplicate_no_new_vote": true,
+  "timer_wrap_checked": true
+}

@@ -1,0 +1,8 @@
+../models/BCDEFG.bin 5429
+../models/ACDEFG.bin 840
+../models/ABDEFG.bin 420
+../models/ABCEFG.bin 420
+../models/ABCDFG.bin 420
+../models/ABCDEG.bin 252
+../models/ABCDEF.bin 216
+- 252

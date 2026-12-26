@@ -1,0 +1,11 @@
+{
+  "port": "COM12",
+  "address": "0x600000",
+  "timestamp": "2026-12-18 13:06:01 +0700",
+  "sha256": "f084a5f48fa5fd4e5ae3046263cc839682634c53618782cc822a044f4e312dfa",
+  "previous": "301f4044d8384c95e78408f4e840d02f2197d61d0810f480fa25e1dc310b0e88",
+  "model_sha256": "ed5e2d580d263ccf42402980fe416f98a89d84abb070cd0b165f451d1966e150",
+  "profile_sha256": "b7cd1c924eff501e5e4f860b0444496a0582835083368f193de54b0f4654c872",
+  "write_verified": true,
+  "readback_md5_matches": true
+}

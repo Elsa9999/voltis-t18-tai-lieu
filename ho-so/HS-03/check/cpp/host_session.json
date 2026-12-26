@@ -1,0 +1,20 @@
+{
+  "n": 8249,
+  "i_different": 0,
+  "reason_different": 0,
+  "d_different": 0,
+  "g4c_different": 0,
+  "n17_different": 0,
+  "t18_different": 0,
+  "forced_different": 0,
+  "neg_different": 0,
+  "pos_different": 0,
+  "extra_different": 0,
+  "f_max": 1.4210854715202004e-14,
+  "u_max": 1.5543122344752192e-15,
+  "x_max": 1.3606893389805919e-12,
+  "lamp_max": 4.9540371804823735e-12,
+  "pc_max": 2.2597388751877112e-09,
+  "p_max": 1.1822764989233292e-12,
+  "right": 8204
+}

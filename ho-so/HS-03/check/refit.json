@@ -1,0 +1,4120 @@
+{
+  "numpy": "2.4.4",
+  "python": "3.12.7",
+  "models": {
+    "ABCDEFG": {
+      "exact": 73,
+      "arrays": 73,
+      "max_abs": 0.0,
+      "ok": true,
+      "values": {
+        "centers": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "inv": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "stdT": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "lamp_w": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "lamp_b": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "pc_w": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "pc_b": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "h0k": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "h0B": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "h0c": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "h1k": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "h1B": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "h1c": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "t2_w": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "t2_b": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "u0": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "f0_center": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "f0_scores": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "f0_gram": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan2_t0_mu": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan2_t0_B": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan2_t0_K": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan2_t1_mu": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan2_t1_B": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan2_t1_K": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan6_t0_mu": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan6_t0_B": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan6_t0_K": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan6_t1_mu": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan6_t1_B": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan6_t1_K": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "offT": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "ek": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "ew": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "eb": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s201_K": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s201_b": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s201_gap": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s202_K": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s202_b": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s202_gap": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s211_K": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s211_b": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s211_gap": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s212_K": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s212_b": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s212_gap": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s602_K": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s602_b": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s602_fc": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s602_B": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s612_K": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s612_b": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s612_fc": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s612_B": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "tc": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "ti": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "tu": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "mc": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "mi": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "mu": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "lamp2": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "axis2": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "sp4": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "ga4": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fraction6": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "anchors6_0": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "read6_0_0": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "read6_0_1": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "anchors6_1": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "read6_1_1": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "centers_transfer": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        }
+      },
+      "n_fit": 7994
+    },
+    "ABCDE": {
+      "exact": 73,
+      "arrays": 73,
+      "max_abs": 0.0,
+      "ok": true,
+      "values": {
+        "centers": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "inv": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "stdT": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "lamp_w": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "lamp_b": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "pc_w": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "pc_b": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "h0k": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "h0B": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "h0c": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "h1k": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "h1B": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "h1c": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "t2_w": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "t2_b": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "u0": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "f0_center": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "f0_scores": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "f0_gram": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan2_t0_mu": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan2_t0_B": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan2_t0_K": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan2_t1_mu": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan2_t1_B": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan2_t1_K": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan6_t0_mu": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan6_t0_B": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan6_t0_K": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan6_t1_mu": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan6_t1_B": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan6_t1_K": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "offT": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "ek": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "ew": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "eb": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s201_K": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s201_b": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s201_gap": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s202_K": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s202_b": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s202_gap": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s211_K": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s211_b": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s211_gap": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s212_K": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s212_b": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s212_gap": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s602_K": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s602_b": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s602_fc": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s602_B": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s612_K": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s612_b": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s612_fc": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s612_B": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "tc": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "ti": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "tu": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "mc": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "mi": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "mu": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "lamp2": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "axis2": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "sp4": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "ga4": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fraction6": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "anchors6_0": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "read6_0_0": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "read6_0_1": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "anchors6_1": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "read6_1_1": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "centers_transfer": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        }
+      },
+      "n_fit": 7526
+    },
+    "ABCDEF": {
+      "exact": 73,
+      "arrays": 73,
+      "max_abs": 0.0,
+      "ok": true,
+      "values": {
+        "centers": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "inv": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "stdT": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "lamp_w": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "lamp_b": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "pc_w": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "pc_b": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "h0k": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "h0B": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "h0c": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "h1k": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "h1B": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "h1c": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "t2_w": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "t2_b": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "u0": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "f0_center": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "f0_scores": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "f0_gram": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan2_t0_mu": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan2_t0_B": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan2_t0_K": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan2_t1_mu": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan2_t1_B": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan2_t1_K": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan6_t0_mu": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan6_t0_B": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan6_t0_K": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan6_t1_mu": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan6_t1_B": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan6_t1_K": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "offT": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "ek": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "ew": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "eb": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s201_K": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s201_b": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s201_gap": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s202_K": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s202_b": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s202_gap": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s211_K": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s211_b": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s211_gap": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s212_K": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s212_b": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s212_gap": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s602_K": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s602_b": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s602_fc": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s602_B": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s612_K": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s612_b": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s612_fc": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s612_B": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "tc": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "ti": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "tu": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "mc": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "mi": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "mu": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "lamp2": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "axis2": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "sp4": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "ga4": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fraction6": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "anchors6_0": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "read6_0_0": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "read6_0_1": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "anchors6_1": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "read6_1_1": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "centers_transfer": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        }
+      },
+      "n_fit": 7778
+    },
+    "ABCDEG": {
+      "exact": 73,
+      "arrays": 73,
+      "max_abs": 0.0,
+      "ok": true,
+      "values": {
+        "centers": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "inv": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "stdT": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "lamp_w": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "lamp_b": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "pc_w": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "pc_b": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "h0k": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "h0B": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "h0c": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "h1k": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "h1B": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "h1c": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "t2_w": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "t2_b": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "u0": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "f0_center": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "f0_scores": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "f0_gram": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan2_t0_mu": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan2_t0_B": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan2_t0_K": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan2_t1_mu": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan2_t1_B": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan2_t1_K": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan6_t0_mu": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan6_t0_B": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan6_t0_K": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan6_t1_mu": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan6_t1_B": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan6_t1_K": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "offT": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "ek": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "ew": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "eb": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s201_K": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s201_b": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s201_gap": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s202_K": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s202_b": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s202_gap": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s211_K": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s211_b": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s211_gap": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s212_K": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s212_b": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s212_gap": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s602_K": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s602_b": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s602_fc": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s602_B": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s612_K": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s612_b": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s612_fc": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s612_B": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "tc": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "ti": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "tu": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "mc": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "mi": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "mu": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "lamp2": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "axis2": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "sp4": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "ga4": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fraction6": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "anchors6_0": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "read6_0_0": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "read6_0_1": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "anchors6_1": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "read6_1_1": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "centers_transfer": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        }
+      },
+      "n_fit": 7742
+    },
+    "ABCDFG": {
+      "exact": 73,
+      "arrays": 73,
+      "max_abs": 0.0,
+      "ok": true,
+      "values": {
+        "centers": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "inv": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "stdT": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "lamp_w": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "lamp_b": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "pc_w": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "pc_b": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "h0k": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "h0B": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "h0c": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "h1k": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "h1B": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "h1c": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "t2_w": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "t2_b": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "u0": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "f0_center": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "f0_scores": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "f0_gram": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan2_t0_mu": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan2_t0_B": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan2_t0_K": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan2_t1_mu": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan2_t1_B": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan2_t1_K": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan6_t0_mu": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan6_t0_B": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan6_t0_K": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan6_t1_mu": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan6_t1_B": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan6_t1_K": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "offT": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "ek": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "ew": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "eb": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s201_K": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s201_b": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s201_gap": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s202_K": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s202_b": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s202_gap": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s211_K": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s211_b": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s211_gap": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s212_K": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s212_b": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s212_gap": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s602_K": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s602_b": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s602_fc": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s602_B": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s612_K": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s612_b": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s612_fc": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s612_B": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "tc": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "ti": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "tu": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "mc": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "mi": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "mu": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "lamp2": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "axis2": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "sp4": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "ga4": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fraction6": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "anchors6_0": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "read6_0_0": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "read6_0_1": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "anchors6_1": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "read6_1_1": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "centers_transfer": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        }
+      },
+      "n_fit": 7577
+    },
+    "ABCEFG": {
+      "exact": 73,
+      "arrays": 73,
+      "max_abs": 0.0,
+      "ok": true,
+      "values": {
+        "centers": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "inv": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "stdT": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "lamp_w": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "lamp_b": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "pc_w": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "pc_b": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "h0k": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "h0B": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "h0c": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "h1k": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "h1B": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "h1c": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "t2_w": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "t2_b": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "u0": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "f0_center": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "f0_scores": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "f0_gram": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan2_t0_mu": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan2_t0_B": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan2_t0_K": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan2_t1_mu": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan2_t1_B": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan2_t1_K": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan6_t0_mu": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan6_t0_B": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan6_t0_K": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan6_t1_mu": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan6_t1_B": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan6_t1_K": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "offT": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "ek": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "ew": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "eb": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s201_K": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s201_b": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s201_gap": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s202_K": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s202_b": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s202_gap": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s211_K": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s211_b": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s211_gap": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s212_K": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s212_b": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s212_gap": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s602_K": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s602_b": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s602_fc": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s602_B": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s612_K": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s612_b": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s612_fc": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s612_B": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "tc": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "ti": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "tu": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "mc": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "mi": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "mu": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "lamp2": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "axis2": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "sp4": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "ga4": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fraction6": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "anchors6_0": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "read6_0_0": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "read6_0_1": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "anchors6_1": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "read6_1_1": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "centers_transfer": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        }
+      },
+      "n_fit": 7574
+    },
+    "ABCFG": {
+      "exact": 73,
+      "arrays": 73,
+      "max_abs": 0.0,
+      "ok": true,
+      "values": {
+        "centers": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "inv": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "stdT": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "lamp_w": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "lamp_b": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "pc_w": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "pc_b": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "h0k": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "h0B": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "h0c": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "h1k": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "h1B": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "h1c": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "t2_w": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "t2_b": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "u0": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "f0_center": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "f0_scores": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "f0_gram": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan2_t0_mu": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan2_t0_B": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan2_t0_K": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan2_t1_mu": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan2_t1_B": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan2_t1_K": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan6_t0_mu": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan6_t0_B": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan6_t0_K": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan6_t1_mu": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan6_t1_B": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan6_t1_K": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "offT": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "ek": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "ew": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "eb": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s201_K": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s201_b": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s201_gap": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s202_K": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s202_b": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s202_gap": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s211_K": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s211_b": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s211_gap": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s212_K": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s212_b": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s212_gap": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s602_K": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s602_b": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s602_fc": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s602_B": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s612_K": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s612_b": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s612_fc": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s612_B": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "tc": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "ti": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "tu": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "mc": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "mi": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "mu": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "lamp2": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "axis2": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "sp4": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "ga4": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fraction6": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "anchors6_0": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "read6_0_0": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "read6_0_1": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "anchors6_1": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "read6_1_1": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "centers_transfer": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        }
+      },
+      "n_fit": 7157
+    },
+    "ABDEFG": {
+      "exact": 73,
+      "arrays": 73,
+      "max_abs": 0.0,
+      "ok": true,
+      "values": {
+        "centers": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "inv": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "stdT": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "lamp_w": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "lamp_b": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "pc_w": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "pc_b": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "h0k": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "h0B": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "h0c": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "h1k": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "h1B": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "h1c": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "t2_w": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "t2_b": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "u0": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "f0_center": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "f0_scores": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "f0_gram": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan2_t0_mu": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan2_t0_B": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan2_t0_K": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan2_t1_mu": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan2_t1_B": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan2_t1_K": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan6_t0_mu": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan6_t0_B": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan6_t0_K": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan6_t1_mu": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan6_t1_B": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan6_t1_K": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "offT": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "ek": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "ew": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "eb": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s201_K": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s201_b": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s201_gap": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s202_K": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s202_b": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s202_gap": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s211_K": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s211_b": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s211_gap": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s212_K": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s212_b": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s212_gap": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s602_K": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s602_b": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s602_fc": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s602_B": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s612_K": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s612_b": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s612_fc": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s612_B": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "tc": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "ti": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "tu": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "mc": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "mi": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "mu": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "lamp2": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "axis2": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "sp4": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "ga4": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fraction6": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "anchors6_0": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "read6_0_0": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "read6_0_1": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "anchors6_1": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "read6_1_1": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "centers_transfer": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        }
+      },
+      "n_fit": 7574
+    },
+    "ACDEFG": {
+      "exact": 73,
+      "arrays": 73,
+      "max_abs": 0.0,
+      "ok": true,
+      "values": {
+        "centers": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "inv": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "stdT": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "lamp_w": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "lamp_b": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "pc_w": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "pc_b": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "h0k": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "h0B": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "h0c": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "h1k": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "h1B": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "h1c": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "t2_w": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "t2_b": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "u0": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "f0_center": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "f0_scores": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "f0_gram": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan2_t0_mu": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan2_t0_B": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan2_t0_K": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan2_t1_mu": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan2_t1_B": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan2_t1_K": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan6_t0_mu": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan6_t0_B": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan6_t0_K": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan6_t1_mu": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan6_t1_B": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan6_t1_K": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "offT": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "ek": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "ew": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "eb": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s201_K": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s201_b": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s201_gap": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s202_K": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s202_b": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s202_gap": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s211_K": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s211_b": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s211_gap": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s212_K": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s212_b": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s212_gap": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s602_K": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s602_b": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s602_fc": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s602_B": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s612_K": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s612_b": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s612_fc": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s612_B": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "tc": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "ti": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "tu": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "mc": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "mi": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "mu": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "lamp2": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "axis2": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "sp4": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "ga4": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fraction6": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "anchors6_0": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "read6_0_0": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "read6_0_1": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "anchors6_1": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "read6_1_1": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "centers_transfer": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        }
+      },
+      "n_fit": 7154
+    },
+    "BCDEFG": {
+      "exact": 73,
+      "arrays": 73,
+      "max_abs": 0.0,
+      "ok": true,
+      "values": {
+        "centers": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "inv": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "stdT": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "lamp_w": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "lamp_b": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "pc_w": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "pc_b": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "h0k": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "h0B": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "h0c": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "h1k": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "h1B": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "h1c": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "t2_w": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "t2_b": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "u0": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "f0_center": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "f0_scores": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "f0_gram": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan2_t0_mu": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan2_t0_B": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan2_t0_K": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan2_t1_mu": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan2_t1_B": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan2_t1_K": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan6_t0_mu": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan6_t0_B": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan6_t0_K": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan6_t1_mu": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan6_t1_B": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan6_t1_K": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "offT": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "ek": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "ew": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "eb": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s201_K": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s201_b": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s201_gap": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s202_K": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s202_b": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s202_gap": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s211_K": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s211_b": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s211_gap": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s212_K": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s212_b": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s212_gap": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s602_K": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s602_b": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s602_fc": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s602_B": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s612_K": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s612_b": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s612_fc": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s612_B": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "tc": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "ti": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "tu": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "mc": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "mi": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "mu": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "lamp2": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "axis2": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "sp4": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "ga4": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fraction6": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "anchors6_0": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "read6_0_0": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "read6_0_1": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "anchors6_1": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "read6_1_1": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "centers_transfer": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        }
+      },
+      "n_fit": 2565
+    },
+    "DEFG": {
+      "exact": 73,
+      "arrays": 73,
+      "max_abs": 0.0,
+      "ok": true,
+      "values": {
+        "centers": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "inv": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "stdT": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "lamp_w": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "lamp_b": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "pc_w": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "pc_b": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "h0k": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "h0B": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "h0c": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "h1k": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "h1B": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "h1c": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "t2_w": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "t2_b": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "u0": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "f0_center": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "f0_scores": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "f0_gram": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan2_t0_mu": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan2_t0_B": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan2_t0_K": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan2_t1_mu": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan2_t1_B": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan2_t1_K": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan6_t0_mu": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan6_t0_B": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan6_t0_K": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan6_t1_mu": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan6_t1_B": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fan6_t1_K": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "offT": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "ek": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "ew": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "eb": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s201_K": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s201_b": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s201_gap": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s202_K": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s202_b": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s202_gap": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s211_K": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s211_b": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s211_gap": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s212_K": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s212_b": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s212_gap": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s602_K": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s602_b": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s602_fc": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s602_B": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s612_K": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s612_b": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s612_fc": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "s612_B": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "tc": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "ti": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "tu": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "mc": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "mi": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "mu": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "lamp2": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "axis2": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "sp4": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "ga4": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "fraction6": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "anchors6_0": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "read6_0_0": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "read6_0_1": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "anchors6_1": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "read6_1_1": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        },
+        "centers_transfer": {
+          "exact": true,
+          "max_abs": 0.0,
+          "pass_numeric": true
+        }
+      },
+      "n_fit": 1305
+    }
+  }
+}

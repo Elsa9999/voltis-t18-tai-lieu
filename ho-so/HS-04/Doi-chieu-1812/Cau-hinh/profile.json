@@ -1,0 +1,13 @@
+{
+  "version": "T18-R3-PZEM-20261218",
+  "method": "last-2000-detrend-hilbert",
+  "polarity": -1,
+  "phase_unit": "degree",
+  "source_sha256": "e826fdfb3754cb22b27497e2624826d65dbb53494fd71c78c5f0f88496370558",
+  "session": "20261218-124530-751348",
+  "reference": "PZEM",
+  "previous": "59c09bb9d4640320bcd758e340d9b0827c317d045ed2e17f547fbcf8eb76c598",
+  "KV": 614.2518462490182,
+  "KI": 20.233492902386967,
+  "phase": 28.03
+}

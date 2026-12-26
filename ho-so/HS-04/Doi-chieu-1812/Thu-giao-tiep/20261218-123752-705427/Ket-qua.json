@@ -1,0 +1,190 @@
+{
+  "requests": 342,
+  "valid": 342,
+  "errors": 0,
+  "roundtrip_ms": {
+    "count": 342,
+    "p10": 62.0,
+    "median": 63.0,
+    "p90": 63.0,
+    "maximum": 79.0
+  },
+  "phases": {
+    "100": {
+      "requests": 161,
+      "valid": 161,
+      "polls_ms": {
+        "count": 160,
+        "p10": 125.0,
+        "median": 125.0,
+        "p90": 125.0,
+        "maximum": 141.0
+      },
+      "changes": {
+        "UIP": 16,
+        "U": 14,
+        "I": 10,
+        "P": 14,
+        "PF": 3,
+        "f": 0
+      },
+      "change_gaps_ms": {
+        "UIP": {
+          "count": 15,
+          "p10": 1168.6,
+          "median": 1250.0,
+          "p90": 1368.6,
+          "maximum": 2625.0
+        },
+        "U": {
+          "count": 13,
+          "p10": 1237.2,
+          "median": 1250.0,
+          "p90": 1475.0,
+          "maximum": 3875.0
+        },
+        "I": {
+          "count": 9,
+          "p10": 1246.8,
+          "median": 1250.0,
+          "p90": 4125.0,
+          "maximum": 5125.0
+        },
+        "P": {
+          "count": 13,
+          "p10": 1250.0,
+          "median": 1250.0,
+          "p90": 2275.0,
+          "maximum": 2625.0
+        },
+        "PF": {
+          "count": 2,
+          "p10": 2146.8,
+          "median": 5734.0,
+          "p90": 9321.2,
+          "maximum": 10218.0
+        },
+        "f": null
+      }
+    },
+    "137": {
+      "requests": 142,
+      "valid": 142,
+      "polls_ms": {
+        "count": 141,
+        "p10": 140.0,
+        "median": 141.0,
+        "p90": 141.0,
+        "maximum": 157.0
+      },
+      "changes": {
+        "UIP": 15,
+        "U": 12,
+        "I": 8,
+        "P": 10,
+        "PF": 1,
+        "f": 0
+      },
+      "change_gaps_ms": {
+        "UIP": {
+          "count": 14,
+          "p10": 1165.6,
+          "median": 1266.0,
+          "p90": 1422.0,
+          "maximum": 1437.0
+        },
+        "U": {
+          "count": 11,
+          "p10": 1203.0,
+          "median": 1281.0,
+          "p90": 1437.0,
+          "maximum": 3672.0
+        },
+        "I": {
+          "count": 7,
+          "p10": 1275.0,
+          "median": 1437.0,
+          "p90": 4265.6,
+          "maximum": 5156.0
+        },
+        "P": {
+          "count": 9,
+          "p10": 1152.8,
+          "median": 1282.0,
+          "p90": 3259.4,
+          "maximum": 6421.0
+        },
+        "PF": null,
+        "f": null
+      }
+    },
+    "500": {
+      "requests": 39,
+      "valid": 39,
+      "polls_ms": {
+        "count": 38,
+        "p10": 500.0,
+        "median": 515.0,
+        "p90": 516.0,
+        "maximum": 532.0
+      },
+      "changes": {
+        "UIP": 14,
+        "U": 13,
+        "I": 7,
+        "P": 9,
+        "PF": 6,
+        "f": 0
+      },
+      "change_gaps_ms": {
+        "UIP": {
+          "count": 13,
+          "p10": 1015.2,
+          "median": 1515.0,
+          "p90": 1571.6,
+          "maximum": 2531.0
+        },
+        "U": {
+          "count": 12,
+          "p10": 1016.0,
+          "median": 1515.5,
+          "p90": 2435.7,
+          "maximum": 2532.0
+        },
+        "I": {
+          "count": 6,
+          "p10": 1523.0,
+          "median": 2063.0,
+          "p90": 3539.0,
+          "maximum": 3547.0
+        },
+        "P": {
+          "count": 8,
+          "p10": 1010.5,
+          "median": 1531.5,
+          "p90": 2986.2,
+          "maximum": 4046.0
+        },
+        "PF": {
+          "count": 5,
+          "p10": 1215.0,
+          "median": 1531.0,
+          "p90": 2569.2,
+          "maximum": 2594.0
+        },
+        "f": null
+      },
+      "pairs": 38,
+      "same_UIP": 24
+    }
+  },
+  "com": "COM9",
+  "status": "complete",
+  "reason": "",
+  "start": "2026-12-18T05:37:52.705+00:00",
+  "end": "2026-12-18T05:38:52.719+00:00",
+  "duration_per_phase_s": 20,
+  "baudrate": 9600,
+  "request": "01040000000a700d",
+  "measured": "host transactions and observed register changes only"
+}

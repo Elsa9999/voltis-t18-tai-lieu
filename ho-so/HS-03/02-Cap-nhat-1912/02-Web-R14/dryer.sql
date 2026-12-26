@@ -1,0 +1,23 @@
+-- R9 additive tables. Never mix a demonstration with live measurements.
+CREATE TABLE IF NOT EXISTS dryer_config(
+ id INTEGER PRIMARY KEY CHECK(id=1),
+ rev INTEGER NOT NULL DEFAULT 1,
+ first_min INTEGER NOT NULL DEFAULT 5 CHECK(first_min BETWEEN 1 AND 9),
+ destination TEXT,
+ film_from INTEGER NOT NULL DEFAULT 0,
+ film_until INTEGER NOT NULL DEFAULT 0,
+ last_test INTEGER NOT NULL DEFAULT 0
+);
+INSERT OR IGNORE INTO dryer_config(id) VALUES(1);
+CREATE TABLE IF NOT EXISTS dryer_state(
+ id INTEGER PRIMARY KEY CHECK(id=1), rev INTEGER NOT NULL DEFAULT 0,
+ snapshot TEXT NOT NULL DEFAULT '{}'
+);
+INSERT OR IGNORE INTO dryer_state(id) VALUES(1);
+CREATE TABLE IF NOT EXISTS dryer_sends(
+ ref TEXT PRIMARY KEY, at INTEGER NOT NULL, state TEXT NOT NULL, test INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS dryer_recent ON dryer_sends(at DESC);
+
+CREATE TABLE IF NOT EXISTS dryer_pair(id INTEGER PRIMARY KEY CHECK(id=1),digest TEXT,expires INTEGER,rev INTEGER,last_seen INTEGER,reason TEXT);
+INSERT OR IGNORE INTO dryer_pair(id) VALUES(1);

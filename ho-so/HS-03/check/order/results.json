@@ -1,0 +1,122 @@
+{
+  "ref": {
+    "prediction_sha256": "e45bdedbff65f66334f4a444f6863c9633c2cfab55a6c276114be8e010a68205",
+    "differences": {
+      "i": 0,
+      "ep": 0,
+      "src": 0,
+      "reason": 0,
+      "d": 0,
+      "g4c": 0,
+      "n17": 0,
+      "t18": 0,
+      "forced": 0,
+      "neg": 0,
+      "pos": 0,
+      "extra": 0,
+      "shown": 0
+    },
+    "max_abs": {
+      "f": 0.0,
+      "u": 0.0,
+      "x": 0.0,
+      "lamp": 0.0,
+      "pc": 0.0,
+      "p": 0.0
+    },
+    "archive": {
+      "n": 8249,
+      "right": 8237,
+      "wrong_shown": 11,
+      "hidden": 1,
+      "forced": 8237
+    },
+    "chrono": {
+      "n": 8249,
+      "right": 8237,
+      "wrong_shown": 11,
+      "hidden": 1,
+      "forced": 8237
+    }
+  },
+  "site": {
+    "prediction_sha256": "fb0d3178712e62b20f134522063f034e5b7c21192b9b5a1038c1286945cfdee5",
+    "differences": {
+      "i": 0,
+      "ep": 0,
+      "src": 0,
+      "reason": 0,
+      "d": 0,
+      "g4c": 0,
+      "n17": 0,
+      "t18": 0,
+      "forced": 0,
+      "neg": 0,
+      "pos": 0,
+      "extra": 0,
+      "shown": 0
+    },
+    "max_abs": {
+      "f": 0.0,
+      "u": 0.0,
+      "x": 4.496403249731884e-14,
+      "lamp": 0.0,
+      "pc": 0.0,
+      "p": 4.451994328746878e-14
+    },
+    "archive": {
+      "n": 8249,
+      "right": 8221,
+      "wrong_shown": 27,
+      "hidden": 1,
+      "forced": 8221
+    },
+    "chrono": {
+      "n": 8249,
+      "right": 8221,
+      "wrong_shown": 27,
+      "hidden": 1,
+      "forced": 8221
+    }
+  },
+  "session": {
+    "prediction_sha256": "166c4631eab15f75396b15cd047b110767948ff6ff49fe9cac9c41c1719e4b53",
+    "differences": {
+      "i": 0,
+      "ep": 0,
+      "src": 0,
+      "reason": 0,
+      "d": 0,
+      "g4c": 0,
+      "n17": 0,
+      "t18": 0,
+      "forced": 0,
+      "neg": 0,
+      "pos": 0,
+      "extra": 0,
+      "shown": 0
+    },
+    "max_abs": {
+      "f": 0.0,
+      "u": 0.0,
+      "x": 4.463096558993129e-14,
+      "lamp": 0.0,
+      "pc": 0.0,
+      "p": 4.0023540037736893e-14
+    },
+    "archive": {
+      "n": 8249,
+      "right": 8204,
+      "wrong_shown": 44,
+      "hidden": 1,
+      "forced": 8204
+    },
+    "chrono": {
+      "n": 8249,
+      "right": 8204,
+      "wrong_shown": 44,
+      "hidden": 1,
+      "forced": 8204
+    }
+  }
+}

@@ -1,0 +1,254 @@
+[
+ {
+  "version": "goc",
+  "protocol": "ref",
+  "n": 8249,
+  "diff": {
+   "i": 0,
+   "reason": 0,
+   "d": 0,
+   "g4c": 0,
+   "n17": 0,
+   "t18": 0,
+   "forced": 0,
+   "neg": 0,
+   "pos": 0,
+   "extra": 0
+  },
+  "max_abs": {
+   "f": 0.0,
+   "u": 0.0,
+   "x": 0.0,
+   "lamp": 0.0,
+   "pc": 0.0,
+   "p": 0.0
+  },
+  "host_seconds": 7.25,
+  "host_memory": "n=8249 state=81456 work=137600 input=24000 const=62096",
+  "spectrum_sha256": "2803b4e54583f495da81a62e842cefce84da173b0900bea600953811561c3454"
+ },
+ {
+  "version": "goc",
+  "protocol": "site",
+  "n": 8249,
+  "diff": {
+   "i": 0,
+   "reason": 0,
+   "d": 0,
+   "g4c": 0,
+   "n17": 0,
+   "t18": 0,
+   "forced": 0,
+   "neg": 0,
+   "pos": 0,
+   "extra": 0
+  },
+  "max_abs": {
+   "f": 0.0,
+   "u": 0.0,
+   "x": 0.0,
+   "lamp": 0.0,
+   "pc": 0.0,
+   "p": 0.0
+  },
+  "host_seconds": 7.313,
+  "host_memory": "n=8249 state=81456 work=137600 input=24000 const=62096",
+  "spectrum_sha256": "2803b4e54583f495da81a62e842cefce84da173b0900bea600953811561c3454"
+ },
+ {
+  "version": "goc",
+  "protocol": "session",
+  "n": 8249,
+  "diff": {
+   "i": 0,
+   "reason": 0,
+   "d": 0,
+   "g4c": 0,
+   "n17": 0,
+   "t18": 0,
+   "forced": 0,
+   "neg": 0,
+   "pos": 0,
+   "extra": 0
+  },
+  "max_abs": {
+   "f": 0.0,
+   "u": 0.0,
+   "x": 0.0,
+   "lamp": 0.0,
+   "pc": 0.0,
+   "p": 0.0
+  },
+  "host_seconds": 7.062,
+  "host_memory": "n=8249 state=81456 work=137600 input=24000 const=62096",
+  "spectrum_sha256": "2803b4e54583f495da81a62e842cefce84da173b0900bea600953811561c3454"
+ },
+ {
+  "version": "lap",
+  "protocol": "ref",
+  "n": 8249,
+  "diff": {
+   "i": 0,
+   "reason": 0,
+   "d": 0,
+   "g4c": 0,
+   "n17": 0,
+   "t18": 0,
+   "forced": 0,
+   "neg": 0,
+   "pos": 0,
+   "extra": 0
+  },
+  "max_abs": {
+   "f": 1.4210854715202004e-14,
+   "u": 3.4416913763379853e-15,
+   "x": 2.9123370381967106e-12,
+   "lamp": 1.0435874386871546e-11,
+   "pc": 4.382809615233185e-09,
+   "p": 2.6662005936373134e-12
+  },
+  "host_seconds": 4.125,
+  "host_memory": "n=8249 state=81456 work=173624 input=24000 const=62096",
+  "spectrum_sha256": "f43f0d015b50ada44183d8b49504e3abbef93b662d07e6898773678427bed1b2"
+ },
+ {
+  "version": "lap",
+  "protocol": "site",
+  "n": 8249,
+  "diff": {
+   "i": 0,
+   "reason": 0,
+   "d": 0,
+   "g4c": 0,
+   "n17": 0,
+   "t18": 0,
+   "forced": 0,
+   "neg": 0,
+   "pos": 0,
+   "extra": 0
+  },
+  "max_abs": {
+   "f": 1.4210854715202004e-14,
+   "u": 3.4416913763379853e-15,
+   "x": 2.894573469802708e-12,
+   "lamp": 7.918554700836467e-12,
+   "pc": 4.728258423680742e-09,
+   "p": 3.579414542542736e-12
+  },
+  "host_seconds": 4.563,
+  "host_memory": "n=8249 state=81456 work=173624 input=24000 const=62096",
+  "spectrum_sha256": "f43f0d015b50ada44183d8b49504e3abbef93b662d07e6898773678427bed1b2"
+ },
+ {
+  "version": "lap",
+  "protocol": "session",
+  "n": 8249,
+  "diff": {
+   "i": 0,
+   "reason": 0,
+   "d": 0,
+   "g4c": 0,
+   "n17": 0,
+   "t18": 0,
+   "forced": 0,
+   "neg": 0,
+   "pos": 0,
+   "extra": 0
+  },
+  "max_abs": {
+   "f": 1.4210854715202004e-14,
+   "u": 3.4416913763379853e-15,
+   "x": 2.9123370381967106e-12,
+   "lamp": 1.0477729794899915e-11,
+   "pc": 4.571301399913796e-09,
+   "p": 2.6662005936373134e-12
+  },
+  "host_seconds": 4.172,
+  "host_memory": "n=8249 state=81456 work=173624 input=24000 const=62096",
+  "spectrum_sha256": "f43f0d015b50ada44183d8b49504e3abbef93b662d07e6898773678427bed1b2"
+ },
+ {
+  "version": "hon-hop",
+  "protocol": "ref",
+  "n": 8249,
+  "diff": {
+   "i": 0,
+   "reason": 0,
+   "d": 0,
+   "g4c": 0,
+   "n17": 0,
+   "t18": 0,
+   "forced": 0,
+   "neg": 0,
+   "pos": 0,
+   "extra": 0
+  },
+  "max_abs": {
+   "f": 1.4210854715202004e-14,
+   "u": 3.4416913763379853e-15,
+   "x": 5.501616784794883e-06,
+   "lamp": 6.106766154617693e-06,
+   "pc": 3.6203921660593608e-06,
+   "p": 2.998334555900928e-06
+  },
+  "host_seconds": 4.719,
+  "host_memory": "n=8249 state=81456 work=173928 input=24000 const=62096",
+  "spectrum_sha256": "bde96f20bc5689037a11eada8168884974428eeb3ed2ebd978d26305f8149ec6"
+ },
+ {
+  "version": "hon-hop",
+  "protocol": "site",
+  "n": 8249,
+  "diff": {
+   "i": 0,
+   "reason": 0,
+   "d": 0,
+   "g4c": 0,
+   "n17": 0,
+   "t18": 0,
+   "forced": 0,
+   "neg": 0,
+   "pos": 0,
+   "extra": 0
+  },
+  "max_abs": {
+   "f": 1.4210854715202004e-14,
+   "u": 3.4416913763379853e-15,
+   "x": 9.500347677549037e-06,
+   "lamp": 5.212032349932727e-06,
+   "pc": 3.5092980308348842e-06,
+   "p": 4.687588488316852e-06
+  },
+  "host_seconds": 4.468,
+  "host_memory": "n=8249 state=81456 work=173928 input=24000 const=62096",
+  "spectrum_sha256": "bde96f20bc5689037a11eada8168884974428eeb3ed2ebd978d26305f8149ec6"
+ },
+ {
+  "version": "hon-hop",
+  "protocol": "session",
+  "n": 8249,
+  "diff": {
+   "i": 0,
+   "reason": 0,
+   "d": 0,
+   "g4c": 0,
+   "n17": 0,
+   "t18": 0,
+   "forced": 0,
+   "neg": 0,
+   "pos": 0,
+   "extra": 0
+  },
+  "max_abs": {
+   "f": 1.4210854715202004e-14,
+   "u": 3.4416913763379853e-15,
+   "x": 5.568178558779807e-06,
+   "lamp": 5.976040036881347e-06,
+   "pc": 3.3859560946147838e-06,
+   "p": 3.0249193844478217e-06
+  },
+  "host_seconds": 4.484,
+  "host_memory": "n=8249 state=81456 work=173928 input=24000 const=62096",
+  "spectrum_sha256": "bde96f20bc5689037a11eada8168884974428eeb3ed2ebd978d26305f8149ec6"
+ }
+]

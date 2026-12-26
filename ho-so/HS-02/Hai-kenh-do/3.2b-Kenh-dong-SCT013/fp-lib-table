@@ -1,0 +1,1 @@
+(fp_lib_table (version 7) (lib (name "NILM_Carrier") (type "KiCad") (uri "${KIPRJMOD}/NILM_Carrier.pretty") (options "") (descr "Simple THT carrier local library")))

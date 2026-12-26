@@ -1,0 +1,53 @@
+{
+  "thu_tu": 2584,
+  "kiem_tra": "Đúng số sai mã và số sai bật/tắt quạt so với toàn bộ 2.584 kịch bản gốc",
+  "sai_ma": {
+    "min": 1,
+    "median": 2.0,
+    "mean": 4.080882352941177,
+    "max": 27,
+    "sum": 10545
+  },
+  "sai_bat_quat": {
+    "min": 0,
+    "median": 0.0,
+    "mean": 2.248452012383901,
+    "max": 23,
+    "sum": 5810
+  },
+  "bao_don": {
+    "min": 0,
+    "median": 0.0,
+    "mean": 3.803792569659443,
+    "max": 36,
+    "sum": 9829
+  },
+  "bao": {
+    "min": 0,
+    "median": 0.0,
+    "mean": 2.0893962848297214,
+    "max": 25,
+    "sum": 5399
+  },
+  "bao_khi_dung": {
+    "min": 0,
+    "median": 0.0,
+    "mean": 0.17143962848297215,
+    "max": 1,
+    "sum": 443
+  },
+  "bao_khi_sai_ma": {
+    "min": 0,
+    "median": 0.0,
+    "mean": 1.9179566563467492,
+    "max": 24,
+    "sum": 4956
+  },
+  "bao_khi_sai_bat_quat": {
+    "min": 0,
+    "median": 0.0,
+    "mean": 1.859907120743034,
+    "max": 23,
+    "sum": 4806
+  }
+}

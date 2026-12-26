@@ -1,0 +1,1 @@
+ALTER TABLE dryer_config ADD COLUMN film_from INTEGER NOT NULL DEFAULT 0;

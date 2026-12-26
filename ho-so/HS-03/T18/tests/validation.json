@@ -1,0 +1,54 @@
+{
+  "primary": "t18",
+  "variant": "last3 = t18r3",
+  "interpretation": "All counts are from replay. Model-named columns in relay18_adc files count failures, including hidden outputs. H informed research. Multiple uses of the same recordings are not new validation data.",
+  "train": "ABCDEFG",
+  "profile": "extra_0.5_2",
+  "adc": {
+    "ref": {
+      "n": 8249,
+      "mismatch": 0,
+      "duplicates_checked": 32,
+      "g4c": 58,
+      "n17": 13,
+      "t18": 12,
+      "t18r3": 12,
+      "hidden": 1,
+      "forced_errors": 12,
+      "wrong_shown": 11,
+      "wrong_on": 5
+    },
+    "site": {
+      "n": 8249,
+      "mismatch": 0,
+      "duplicates_checked": 32,
+      "g4c": 75,
+      "n17": 29,
+      "t18": 28,
+      "t18r3": 28,
+      "hidden": 1,
+      "forced_errors": 28,
+      "wrong_shown": 27,
+      "wrong_on": 5
+    },
+    "session": {
+      "n": 8249,
+      "mismatch": 0,
+      "duplicates_checked": 32,
+      "g4c": 91,
+      "n17": 46,
+      "t18": 45,
+      "t18r3": 45,
+      "hidden": 1,
+      "forced_errors": 45,
+      "wrong_shown": 44,
+      "wrong_on": 8
+    }
+  },
+  "score_rows_cross_checked": 1303188,
+  "raw_replays": 24747,
+  "spec_sha256": "1b0ab1e6fb2106a4cc45d5941551ad514f126f259045cd9abb7f86163cc7ae63",
+  "matrix_reference_sha256": "46e583df045e0691f93af2952ee5c60c17a16d7fc13d16ae814e924eb40cdd8e",
+  "numpy": "2.4.4",
+  "python": "3.12.7"
+}

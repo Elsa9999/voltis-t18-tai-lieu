@@ -1,0 +1,11 @@
+{
+  "target": "esp32:esp32:esp32s3:FlashSize=16M,PSRAM=opi,CDCOnBoot=cdc,USBMode=hwcdc",
+  "cpp": "-std=gnu++17 -fno-fast-math -ffp-contract=off -fstack-usage",
+  "app_bytes": 1774960,
+  "app_sha256": "7df22c51d6a2e0af44bbd14ec71c9e9660ca43a0a3982a2d78d05414fe34d546",
+  "partition_sha256": "3490cc2a5f3dd8d92e7f5b43521213375c0f9c4c3f17386f4d14462c1389cb95",
+  "parameters_unchanged": true,
+  "trained_sha256": "f1c27a04d7f200a588c520d1af0340b0124e9225d5c174c72ba2277c5ea9aa79",
+  "uploaded": false,
+  "dsp": "bde96f20bc5689037a11eada8168884974428eeb3ed2ebd978d26305f8149ec6"
+}
