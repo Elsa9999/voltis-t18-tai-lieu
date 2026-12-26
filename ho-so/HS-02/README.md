@@ -1,5 +1,7 @@
 # HS-02 · Phần cứng R6 và nguyên mẫu
 
+**[Xem video thực nghiệm](https://elsa9999.github.io/voltis-t18-tai-lieu/#video)** · [Tra tên tệp và mốc thời gian](Video/)
+
 **[Tải Gerber R6 hai lớp · ZIP, 181 kB](https://elsa9999.github.io/voltis-t18-tai-lieu/ho-so/HS-02/Gerber-R6-2-lop/NILM-R6-100x100-2L-Gerber.zip)** · [Xem hai mặt PCB và kiểm tra tệp](Gerber-R6-2-lop/)
 
 [Xem 8 trang bản vẽ](VOLTIS-R6-PTIT-05.pdf) · [Sơ đồ nguyên lý 2 trang](R6-A4-2-trang.pdf) · [Ảnh thiết bị](VOLTIS-Anh-nguyen-mau.pdf)
@@ -25,4 +27,4 @@ Hai khung hình gốc trích từ video **IMG_7278.MOV** của nhóm. Ảnh minh
 
 PF là hệ số công suất. Mức tăng 38 W là chênh lệch giữa hai số đo công suất của cả nhánh.
 
-Tên thư mục 3.2a và 3.2b được giữ để các tệp dự án tìm đúng thư viện. Hai hình mang số 3.5 và 3.6 trong bản 108 trang. Gói Gerber và hai ảnh minh họa nằm riêng trong HS-02, bổ sung cho bản ZIP dữ liệu đã phát hành.
+Tên thư mục 3.2a và 3.2b được giữ để các tệp dự án tìm đúng thư viện. Hai hình mang số 3.5 và 3.6 trong bản 108 trang. Bộ ZIP kèm video đã có gói Gerber, ảnh chụp và hai ảnh minh họa.

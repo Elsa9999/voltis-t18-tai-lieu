@@ -128,8 +128,11 @@ ho-so/HS-03/matlab/run_t18.m
 ho-so/HS-03/samples/ADC-A-H.npz"
 Bảng,D.2,Cách xác định nấc quạt tại hai thời điểm của đợt H,91,108,HS-03,,D.2,"ho-so/HS-03/cpp/t18.hpp
 ho-so/HS-03/study/points_H.csv"
-Hình,1.1,Tủ VOLTIS và bốn phụ tải trên cùng một nhánh điện,2,19,HS-02,,,ho-so/HS-02/VOLTIS-Anh-nguyen-mau.pdf#page=3
-Hình,1.2,Trạng thái trên màn hình tủ trước và sau khi bật đèn LED,3,20,HS-02,,,"ho-so/HS-02/Anh/TFT-1000-18W.jpg
+Hình,1.1,Tủ VOLTIS và bốn phụ tải trên cùng một nhánh điện,2,19,HS-02,,,"ho-so/HS-02/Video/Hinh-1.1-Tu-va-bon-tai.mp4
+ho-so/HS-02/VOLTIS-Anh-nguyen-mau.pdf#page=3
+ho-so/HS-02/Anh/Tu-va-bon-tai.jpg"
+Hình,1.2,Trạng thái trên màn hình tủ trước và sau khi bật đèn LED,3,20,HS-02,,,"ho-so/HS-02/Video/Hinh-1.2-Bat-them-den.mp4
+ho-so/HS-02/Anh/TFT-1000-18W.jpg
 ho-so/HS-02/Anh/Minh-hoa-AI-1000-18W.png
 ho-so/HS-02/Anh/TFT-1100-56W.jpg
 ho-so/HS-02/Anh/Minh-hoa-AI-1100-56W.png"
@@ -173,8 +176,11 @@ Hình,3.12,Cập nhật màn hình và xử lý bản tin giám sát,36,53,"HS-0
 ho-so/HS-02/So-do-va-luu-do-T18.pdf#page=4"
 Hình,3.13,Giao diện đăng nhập VOLTIS,37,54,HS-03,,3.12,ho-so/HS-03/02-Cap-nhat-1912/02-Web-R14/worker.mjs
 Hình,3.14,Trang giám sát VOLTIS khi mã tải là 2000,38,55,HS-03,,3.13,ho-so/HS-03/02-Cap-nhat-1912/02-Web-R14/worker.mjs
-Hình,3.15,Trạng thái máy sấy trên web và lời nhắc qua Zalo,38,55,HS-03,,,"ho-so/HS-03/02-Cap-nhat-1912/02-Web-R14/notify.mjs
-ho-so/HS-03/02-Cap-nhat-1912/02-Web-R14/dryer.mjs"
+Hình,3.15,Trạng thái máy sấy trên web và lời nhắc qua Zalo,38,55,"HS-02, HS-03",,,"ho-so/HS-02/Video/Hinh-3.15-Web-va-Zalo.mp4
+ho-so/HS-03/02-Cap-nhat-1912/02-Web-R14/notify.mjs
+ho-so/HS-03/02-Cap-nhat-1912/02-Web-R14/dryer.mjs
+ho-so/HS-02/Anh/Web-0011.png
+ho-so/HS-02/Anh/Zalo-45s.png"
 Hình,3.16,Điện năng đã ghi và ước tính theo số giờ sử dụng mỗi ngày,39,56,HS-03,,3.14,"ho-so/HS-03/02-Cap-nhat-1912/02-Web-R14/worker.mjs
 ho-so/HS-03/02-Cap-nhat-1912/02-Web-R14/tariff-check.mjs"
 Hình,3.17,Vị trí hai biến dòng và hai đường thu dữ liệu về máy tính,40,57,"HS-02, HS-04",[30],3.15,"ho-so/HS-02/So-do-va-luu-do-T18.pdf#page=5

@@ -1,6 +1,6 @@
 # HS-03 · Tín hiệu, hệ số và cách chạy lại T18
 
-[Tải cả bộ kèm ADC](https://github.com/Elsa9999/voltis-t18-tai-lieu/releases/download/t18-hs-2026-12-26/VOLTIS-T18-HS01-HS04.zip) · [Tải riêng tín hiệu](https://github.com/Elsa9999/voltis-t18-tai-lieu/releases/download/t18-hs-2026-12-26/ADC-A-H.npz) · [Bảng nhãn](samples/labels.csv) · [Kết quả so sánh](../Doi-chieu-T18.csv)
+[Tải cả bộ kèm ADC](https://github.com/Elsa9999/voltis-t18-tai-lieu/releases/download/t18-video-2026-12-26/VOLTIS-T18-HS01-HS04.zip) · [Tải riêng tín hiệu](https://github.com/Elsa9999/voltis-t18-tai-lieu/releases/download/t18-hs-2026-12-26/ADC-A-H.npz) · [Bảng nhãn](samples/labels.csv) · [Kết quả so sánh](../Doi-chieu-T18.csv)
 
 **Bắt đầu từ bản ZIP hồ sơ.** Giải nén vào một thư mục mới. Nếu dùng chức năng Download ZIP của mã nguồn GitHub, cần tải thêm ADC-A-H.npz từ mục phát hành và đặt trong samples. Thư mục cần chạy các lệnh dưới đây là ho-so/HS-03. Dùng bản sao khi thử nghiệm vì vài lệnh tạo lại các bảng kết quả.
 

@@ -4,7 +4,11 @@ Từ một điểm đo trên nhánh điện, VOLTIS nhận dạng trạng thái 
 
 ## Hồ sơ thực nghiệm
 
-**[Mở trang tra cứu](https://elsa9999.github.io/voltis-t18-tai-lieu/#ho-so)** · **[Tải bộ ZIP có dữ liệu ADC](https://github.com/Elsa9999/voltis-t18-tai-lieu/releases/download/t18-hs-2026-12-26/VOLTIS-T18-HS01-HS04.zip)** · [Tải riêng ADC-A-H.npz](https://github.com/Elsa9999/voltis-t18-tai-lieu/releases/download/t18-hs-2026-12-26/ADC-A-H.npz)
+### [Mở hồ sơ VOLTIS T18](https://elsa9999.github.io/voltis-t18-tai-lieu/)
+
+Xem ba video, tìm nguồn của 40 hình và 63 bảng, tra 8.249 lượt đo hoặc chọn một trong bốn hồ sơ ở Phụ lục A.
+
+**[Tải ZIP kèm video và dữ liệu ADC](https://github.com/Elsa9999/voltis-t18-tai-lieu/releases/download/t18-video-2026-12-26/VOLTIS-T18-HS01-HS04.zip)** · [Tải riêng ADC-A-H.npz](https://github.com/Elsa9999/voltis-t18-tai-lieu/releases/download/t18-hs-2026-12-26/ADC-A-H.npz)
 
 **[Tải Gerber R6 hai lớp · ZIP, 181 kB](https://elsa9999.github.io/voltis-t18-tai-lieu/ho-so/HS-02/Gerber-R6-2-lop/NILM-R6-100x100-2L-Gerber.zip)** · [Xem hai mặt bo và cách đối chiếu](ho-so/HS-02/Gerber-R6-2-lop/) · [Hình 1.2, ảnh gốc và minh họa](https://elsa9999.github.io/voltis-t18-tai-lieu/#hinh-1.2)
 
@@ -13,13 +17,13 @@ Từ một điểm đo trên nhánh điện, VOLTIS nhận dạng trạng thái 
 | Mã | Minh chứng của nhóm | Mở nhanh |
 |---|---|---|
 | [HS-01](ho-so/HS-01/) | Kết quả T18, nhật ký tủ, điện năng và tin MQTT | [Excel](ho-so/HS-01/VOLTIS-T18-So-lieu.xlsx) · [8.249 lượt](ho-so/HS-01/Tach-noi-do-8249.csv) |
-| [HS-02](ho-so/HS-02/) | Tủ điện, sơ đồ nguyên lý, ảnh thật và bản vẽ R6 | [Gerber hai lớp](ho-so/HS-02/Gerber-R6-2-lop/) · [8 trang bản vẽ](ho-so/HS-02/VOLTIS-R6-PTIT-05.pdf) · [Ảnh](ho-so/HS-02/VOLTIS-Anh-nguyen-mau.pdf) |
+| [HS-02](ho-so/HS-02/) | Tủ điện, bản vẽ R6, ảnh thật và [ba video thực nghiệm](https://elsa9999.github.io/voltis-t18-tai-lieu/#video) | [Gerber hai lớp](ho-so/HS-02/Gerber-R6-2-lop/) · [8 trang bản vẽ](ho-so/HS-02/VOLTIS-R6-PTIT-05.pdf) · [Ảnh](ho-so/HS-02/VOLTIS-Anh-nguyen-mau.pdf) |
 | [HS-03](ho-so/HS-03/) | Tín hiệu ADC, nhãn, hệ số T18, mã Python, C++ và MATLAB | [Cách chạy](ho-so/HS-03/README.md) · [Bảng nhãn](ho-so/HS-03/samples/labels.csv) |
 | [HS-04](ho-so/HS-04/) | Đối chiếu PZEM-004T, 68 lượt thử và 21 lượt có tải ổn định | [Excel](ho-so/HS-04/VOLTIS-PZEM-1812.xlsx) · [Nhật ký](ho-so/HS-04/Doi-chieu-1812/Nhat-ky/) |
 
-**Cần đủ dữ liệu để chạy lại?** Tải [VOLTIS-T18-HS01-HS04.zip](https://github.com/Elsa9999/voltis-t18-tai-lieu/releases/download/t18-hs-2026-12-26/VOLTIS-T18-HS01-HS04.zip) từ mục Releases, giải nén rồi mở **index.html**. Tệp ADC gốc nằm trong **ho-so/HS-03/samples/** của gói này. Nếu tải bằng Code → Download ZIP của GitHub, cần tải riêng [ADC-A-H.npz](https://github.com/Elsa9999/voltis-t18-tai-lieu/releases/download/t18-hs-2026-12-26/ADC-A-H.npz) và đặt vào đúng thư mục đó.
+**Cần đủ dữ liệu để chạy lại?** Tải [VOLTIS-T18-HS01-HS04.zip](https://github.com/Elsa9999/voltis-t18-tai-lieu/releases/download/t18-video-2026-12-26/VOLTIS-T18-HS01-HS04.zip) từ mục Releases, giải nén rồi mở **index.html**. Tệp ADC gốc nằm trong **ho-so/HS-03/samples/** của gói này. Nếu tải bằng Code → Download ZIP của GitHub, cần tải riêng [ADC-A-H.npz](https://github.com/Elsa9999/voltis-t18-tai-lieu/releases/download/t18-hs-2026-12-26/ADC-A-H.npz) và đặt vào đúng thư mục đó.
 
-[40 hình và 63 bảng](https://elsa9999.github.io/voltis-t18-tai-lieu/#tra-cuu) · [Tra lượt i = 8.054](https://elsa9999.github.io/voltis-t18-tai-lieu/#luot-8054) · [34 tài liệu tham khảo](https://elsa9999.github.io/voltis-t18-tai-lieu/#nguon) · [Mã kiểm tra và mô tả bản phát hành](https://github.com/Elsa9999/voltis-t18-tai-lieu/releases/tag/t18-hs-2026-12-26)
+[40 hình và 63 bảng](https://elsa9999.github.io/voltis-t18-tai-lieu/#tra-cuu) · [Tra lượt i = 8.054](https://elsa9999.github.io/voltis-t18-tai-lieu/#luot-8054) · [34 tài liệu tham khảo](https://elsa9999.github.io/voltis-t18-tai-lieu/#nguon) · [Mã kiểm tra và mô tả bản phát hành](https://github.com/Elsa9999/voltis-t18-tai-lieu/releases/tag/t18-video-2026-12-26)
 
 ## Đọc một kết quả
 
