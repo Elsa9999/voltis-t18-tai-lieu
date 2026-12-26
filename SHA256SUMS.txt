@@ -1,6 +1,6 @@
 8f94a4d0c54c70656542e8c58d187ea99922202c5d4390c7936cab9ef343dbb4  .gitignore
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  .nojekyll
-d16d9783dc87ae67685075b174340256c006b43965d722a28c1b256dbc235338  README.md
+e30f62c497c75d341561597860e47e5a3f6552b1adfeb7b2c59290c0f09b7157  README.md
 f2d20945f5e625b34d5da8698957b37b9990edeb357e1a370faccfd2b247ed54  VOLTIS-T18-QR.png
 534b17dc3ca3f75f8e8cb433a8bfed29a3fe50f67e0b9317710791bbf181a426  du-lieu/62-luot-do-tren-tu.csv
 1f3b6b1608ad26bcb33ce358f59911262f55484e8d8218ab8f403654f840ddb5  du-lieu/Hinh-3-5.png
@@ -120,6 +120,8 @@ f38227350aa00061f5bb8822798d6d97e10ae6edbd2d6e674b481f56cb03554d  ho-so/HS-02/An
 38bdf5fc71075c379f9974aef49ae5c8dafe37ce4883ab2772c276cb9018c90f  ho-so/HS-02/Anh/HA-04-Chu-thich.png
 1f3b6b1608ad26bcb33ce358f59911262f55484e8d8218ab8f403654f840ddb5  ho-so/HS-02/Anh/HA-05-Bo-tri-tu.png
 2846f20d1dd265c119b5aaf7d6bddeb3c466d5f8d8d2c067e48e32c6d089c8c8  ho-so/HS-02/Anh/HA-06-TFT-T18.png
+d59b01a9a307b5876236a33865f032c195c0a13f5b47f6f794e9e3bb8f10e7e6  ho-so/HS-02/Anh/Minh-hoa-AI-1000-18W.png
+4c2993c04193da7ad496597c1ae809ca1484ee5603783c8724ae63acdcf98406  ho-so/HS-02/Anh/Minh-hoa-AI-1100-56W.png
 ff8eacaecbd4908bc14d3de9490f356cc446a3df109cfc8ff8012e3df906978d  ho-so/HS-02/Anh/TFT-1000-18W.jpg
 5eb7cbdf85b3181c302a30a3c38c572359aa48e7bbb75e1ffc0a965b37794eb4  ho-so/HS-02/Anh/TFT-1100-56W.jpg
 615e900f32904ea75e327dbfdecbfcc8b0108cff7a061255aad6e788c46a9402  ho-so/HS-02/Ban-ve/A1.png
@@ -129,6 +131,10 @@ d206715a0529c729ac653296278f2b025e8a70b55ad841149d7bb25ad62a74f6  ho-so/HS-02/Ba
 dbfa04ef87d9d0969dad6cc6e90eab982274b79a98986097b3924949af62b1c6  ho-so/HS-02/Ban-ve/A7.png
 6f3424027697e9e3d27a0a59cf4d53a0847c0dff2fb1570319c2bc6f536776de  ho-so/HS-02/Ban-ve/VOLTIS-Anh-nguyen-mau.dxf
 a3f6c41ea65b9a3c4392200579e9950f966051589a5cab0ec86d1699ff9f1579  ho-so/HS-02/Ban-ve/VOLTIS-R6-PTIT-05.dxf
+561d69ec40737af733eede1a21304e240d3cae2145e41e351c5ff6bb03313768  ho-so/HS-02/Gerber-R6-2-lop/Mat-sau-R6-2L.png
+2600330efba518f0e134197bea2e5ce8547bebecd6eca7aef0cb623bf4770b1d  ho-so/HS-02/Gerber-R6-2-lop/NILM-R6-100x100-2L-Gerber.zip
+b8a97e2b5a5425d8727423c6bc752b8f4cf49d1a990528c0401bc015b2f31868  ho-so/HS-02/Gerber-R6-2-lop/README.md
+3c422d1400e5abc11ffca2689c1417fcec7be2914c9df803118727cfad729639  ho-so/HS-02/Gerber-R6-2-lop/Xem-truoc-R6-2L.png
 04ae14de9fead383e0bfc3f54230e4be4a74865d979b3d59f210170e0ca40f36  ho-so/HS-02/Hai-kenh-do/3.2a-Kenh-ap-ZMPT101B/NILM_Carrier.pretty/AD7606_CN2.kicad_mod
 966d61d80a9ec86234310d296d0ff60c836eabe5cac55dd34d6a5f13897bc201  ho-so/HS-02/Hai-kenh-do/3.2a-Kenh-ap-ZMPT101B/NILM_Carrier.pretty/C_FILM_100n.kicad_mod
 072dcb5ff1bbfa0233046c6c8e36147614faf515af74a4940ace1df42f69ef69  ho-so/HS-02/Hai-kenh-do/3.2a-Kenh-ap-ZMPT101B/NILM_Carrier.pretty/Header1.kicad_mod
@@ -173,9 +179,9 @@ b8bad7eb5108365460b41ad4652e9031ecf2b190ca5453b5bb0b207007f73277  ho-so/HS-02/Ki
 8e70248d341e6080e44538b7529b6f8f2425a713ea2503b6444136a18caf4b58  ho-so/HS-02/KiCad-R6-A4/NILM_Perfboard.kicad_sym
 51313b0e31b49cc618b054b381369943229df320bab7ed7fdd8547ee7e0ec666  ho-so/HS-02/KiCad-R6-A4/fp-lib-table
 b60a39cc6718c933dc0a2d3b400fd9a0d69a2623af2629e2598463f31e368625  ho-so/HS-02/KiCad-R6-A4/sym-lib-table
-a4567fddd6488e4d7a833efde19eff65383e09d886a83872bf65adbcfdfdfc72  ho-so/HS-02/PCB-R6-3D.pdf
+0824739beef524401de2f7d64ea556066db9cb1b7927f0b06927ec065b15d2f7  ho-so/HS-02/PCB-R6-3D.pdf
 18f9d149743bfe6baaf3484c0043c1c9979137f27707624341fdd1841748e687  ho-so/HS-02/R6-A4-2-trang.pdf
-bef85e4dcdb5634ae316bfd08853b9907524650f21b2937da2eab67f5d017a75  ho-so/HS-02/README.md
+e4a8551ab31a03daf7ae51696da8d0d16baba9cfff4be6df61cc68a7d9ccbf08  ho-so/HS-02/README.md
 c2660cee94ff72c2cc37658508fb14c511584d637117deddc397e7a09abe2221  ho-so/HS-02/So-do-va-luu-do-T18.pdf
 d10a4451bd77d774e1fcd594343c1a86e96208a74428743987d39f7dd6a3a06e  ho-so/HS-02/VOLTIS-Anh-nguyen-mau.pdf
 9535c9005315f0102be9de481f2f4a272247482ed000b2830899f0d8731093df  ho-so/HS-02/VOLTIS-R6-PTIT-05.pdf
@@ -669,10 +675,10 @@ feb8a96704a9f0db8faf4a325ce044fd0c61303399d1e0573306b67f5e43a61b  ho-so/HS-04/Do
 9564bd3be73cffae20bb4ab5b36d2a97e8bbae2ec043266bbbeb29ef9986e7ab  ho-so/HS-04/Xem-nhanh/03 - PZEM và VOLTIS - 21 lượt.xlsx
 71086e6e9c804e73e936bc7ff93ecfdec7ec074f4fe28d688b7271b71aea7703  ho-so/HS-04/Xem-nhanh/03 - Đối chiếu PZEM 21 lượt.csv
 950f287e63b328a46be63caa6d1b10071565c8ba879c15bbbe4416ab80120162  ho-so/HS-04/Xem-nhanh/PZEM - Chọn 21 trong 68 lượt.csv
-e68d8225df766dbd23feb323008766d6f72dcf4e05ded6c175deeb809b2be69c  ho-so/README.md
+266cda8c3a7d6352ce656b3b175a0f9aaa0a5eb4a7d394de3c55f6bf9df18b03  ho-so/README.md
 145027822fef238f542b2cd27c0ee52b48e434955cf21ca58ea2b9792fe17b1b  ho-so/Tai-lieu-tham-khao.csv
-a4f8f565fe069f7e4583a5b74931b6764f147a7b38d66308c0d928ecc610b133  ho-so/Tra-hinh-va-bang.csv
-0f466f9baf2d2e4af7be57e6c74c56a8aed3d3b99c46c9db6fee7ea4271cf10e  index.html
+32f9bfe064ba5ebf86f8582f3197eccd7ac802873158293fd1916a8090d7d403  ho-so/Tra-hinh-va-bang.csv
+345494dca8147cab9611b130cf2198212ebe7a9467a43c96c4d1a20d964a275c  index.html
 6ab64bbaf3b786897351f727ed340f47db63c3b3e511a1b45b32ba0a4a4d64e3  ma-nguon/00-Ma-theo-chuc-nang/01 - Frontend - Giao diện web/account.html
 16f891d23efbc05cfc3a20c22748a2f7d8c8d4019a7f9d422a798a562be0ace2  ma-nguon/00-Ma-theo-chuc-nang/01 - Frontend - Giao diện web/capture.html
 7a06d1b237775948a5ee96b91b21f061a391aa17d8ac6d783a1a159122071f0e  ma-nguon/00-Ma-theo-chuc-nang/01 - Frontend - Giao diện web/common.js
@@ -797,7 +803,7 @@ cdaee83f57aac2afcf36fd62737bda5679ca178f71df14c8403c461ab72e83d1  ma-nguon/00-Ma
 ef12c95a748e7827cfc8cbc692ce3b88b4254ae8720511788f9a3958a3b613ed  ma-nguon/00-Ma-theo-chuc-nang/README.md
 ed5e2d580d263ccf42402980fe416f98a89d84abb070cd0b165f451d1966e150  ma-nguon/LOCK-T18.json
 35ba023fa63fb3a8d738c6e3a72b5c9ac4da13b87e3cfebe0bb3ce0493bd2993  ma-nguon/LOCK-T18.sha256
-641d4cf793214650d44ae2b8549c984f185cef26c0464521916bdc361e14fb8f  ma-nguon/README.md
+5826a89640c8d24e094f4f4a67f236e091563c0a6d102ec22ca48c19e5974d2b  ma-nguon/README.md
 4f6b5ea4fc6b5f746651a0d93b355c2f6c62a13ee91c9bdc2fb1189bc65ffb2a  ma-nguon/T18/inference.py
 a436352d0177392d52d6fd1e20f42e713f7a5a96091e0ddd67342ffb09587d63  ma-nguon/T18/relay18_online.py
 fb588db5d0e3217e57baca79b34f11f818606df2024f4fc616dcfea93d55f218  ma-nguon/T18/transfer.npz

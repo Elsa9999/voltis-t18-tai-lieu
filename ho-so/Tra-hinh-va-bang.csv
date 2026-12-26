@@ -113,7 +113,8 @@ ho-so/HS-01/Do-thoi-gian-va-dien-nang/Luu-khi-dong-web.json"
 Bảng,5.27,Hai mốc máy chủ đã lưu khi đóng trang giám sát,77,94,HS-01,,,ho-so/HS-01/Do-thoi-gian-va-dien-nang/Luu-khi-dong-web.json
 Bảng,A.1,Vị trí các hồ sơ kèm theo đồ án,83,100,"HS-01, HS-02, HS-03, HS-04",,A.1,
 Bảng,B.1,Linh kiện trên bo R6 theo từng đường tín hiệu,86,103,HS-02,,B.1,"ho-so/HS-02/R6-A4-2-trang.pdf#page=1
-ho-so/HS-02/R6-A4-2-trang.pdf#page=2"
+ho-so/HS-02/R6-A4-2-trang.pdf#page=2
+ho-so/HS-02/Gerber-R6-2-lop/NILM-R6-100x100-2L-Gerber.zip"
 Bảng,C.1,Năm số đọc PZEM trong lượt thứ nhất của mã 2106,88,105,HS-04,,C.1,"ho-so/HS-04/VOLTIS-PZEM-1812.xlsx
 ho-so/HS-04/Doi-chieu-1812/ket-qua.json"
 Bảng,C.2,Trung vị của tỷ số giữa PZEM và tủ trước hiệu chỉnh,89,106,HS-04,,C.2,"ho-so/HS-04/VOLTIS-PZEM-1812.xlsx
@@ -129,7 +130,9 @@ Bảng,D.2,Cách xác định nấc quạt tại hai thời điểm của đợt
 ho-so/HS-03/study/points_H.csv"
 Hình,1.1,Tủ VOLTIS và bốn phụ tải trên cùng một nhánh điện,2,19,HS-02,,,ho-so/HS-02/VOLTIS-Anh-nguyen-mau.pdf#page=3
 Hình,1.2,Trạng thái trên màn hình tủ trước và sau khi bật đèn LED,3,20,HS-02,,,"ho-so/HS-02/Anh/TFT-1000-18W.jpg
-ho-so/HS-02/Anh/TFT-1100-56W.jpg"
+ho-so/HS-02/Anh/Minh-hoa-AI-1000-18W.png
+ho-so/HS-02/Anh/TFT-1100-56W.jpg
+ho-so/HS-02/Anh/Minh-hoa-AI-1100-56W.png"
 Hình,2.1,Dạng sóng dòng điện của quạt và đèn LED khi chạy riêng,11,28,"HS-01, HS-03",,2.1,"ho-so/HS-03/samples/labels.csv
 ho-so/HS-01/Excel-de-doc/labels.xlsx
 ho-so/HS-03/samples/ADC-A-H.npz"
@@ -149,7 +152,10 @@ ho-so/HS-02/So-do-va-luu-do-T18.pdf#page=1"
 Hình,3.2,Mạch động lực và vị trí biến dòng trên dây cấp cho bốn tải,20,37,HS-02,,3.2,ho-so/HS-02/VOLTIS-R6-PTIT-05.pdf#page=4
 Hình,3.3,Bố trí thiết bị trên tấm gá và ảnh chụp bên trong tủ,21,38,HS-02,,3.3,ho-so/HS-02/VOLTIS-Anh-nguyen-mau.pdf#page=5
 Hình,3.4,Mặt linh kiện của bo R6 và ảnh bo đã gắn các mô-đun,22,39,HS-02,,3.4,"ho-so/HS-02/Anh/Bo-R6.png
-ho-so/HS-02/PCB-R6-3D.pdf"
+ho-so/HS-02/PCB-R6-3D.pdf
+ho-so/HS-02/Gerber-R6-2-lop/NILM-R6-100x100-2L-Gerber.zip
+ho-so/HS-02/Gerber-R6-2-lop/Xem-truoc-R6-2L.png
+ho-so/HS-02/Gerber-R6-2-lop/Mat-sau-R6-2L.png"
 Hình,3.5,Đường tín hiệu điện áp từ mô-đun ZMPT101B đến AD7606,23,40,HS-02,,3.5,"ho-so/HS-02/Hai-kenh-do/VOLTIS-R6-Hinh-3-2.pdf
 ho-so/HS-02/R6-A4-2-trang.pdf#page=1"
 Hình,3.6,Mạch tạo điện áp phân cực và đường tín hiệu dòng đến AD7606,24,41,HS-02,,3.6,"ho-so/HS-02/Hai-kenh-do/VOLTIS-R6-Hinh-3-2.pdf
